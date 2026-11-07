@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>АиСД Коллоквиум — Конспекты билетов</title>
+    <meta name="description" content="Структурированные академические конспекты всех 29 билетов программы коллоквиума по курсу «Алгоритмы и структуры данных» (1 семестр набора 2026 года, поток А. Кулапина).">
+    <meta name="theme-color" content="#1e293b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css?v=3.1">
+
+    <!-- MathJax for KaTeX/LaTeX math rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="tex2jax_process">
+    <!-- Reading Progress Bar (Fixed Top) -->
+    <div id="readingProgress" class="reading-progress-bar"></div>
+
+    <!-- Mobile Backdrop Overlay -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- =====================================================================
+         1. LEFT SIDEBAR: 29 TICKETS CATALOG & SEARCH
+         ===================================================================== -->
+    <aside class="app-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <span>📚 АиСД Коллоквиум</span>
+            </div>
+            <div class="sidebar-sub">1 семестр набора 2026 · Поток А. Кулапина</div>
+        </div>
+
+        <div class="sidebar-materials">
+            <a href="https://youtube.com/playlist?list=PLAM8d56z42bY&si=38UDroVBtadbTEy3" target="_blank" rel="noopener" class="sidebar-link-btn" title="Смотреть видеолекции курса АиСД на YouTube">
+                ▶ Видеолекции курса
+            </a>
+            <div class="sidebar-drive-grid">
+                <a href="https://drive.google.com/drive/folders/1GRKVkyYCk9nyZl75-m70Ugd2w-BOqJSU?usp=sharing" target="_blank" rel="noopener" class="sidebar-drive-btn" title="Google Диск: лекции 2026 года">
+                    📁 Диск 2026
+                </a>
+                <a href="https://drive.google.com/drive/folders/1y43gZ1cgyBBDyZ6r37FAlNu-2P7ZViZm?usp=drive_link" target="_blank" rel="noopener" class="sidebar-drive-btn" title="Google Диск: лекции 2025 года">
+                    📁 Диск 2025
+                </a>
+            </div>
+            <a href="colloc.pdf" target="_blank" rel="noopener" class="sidebar-link-btn" style="margin-top: 6px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: var(--text-primary); font-weight: 600;" title="Официальная программа коллоквиума и правила проведения (PDF)">
+                📋 Программа коллоквиума (PDF)
+            </a>
+        </div>
+
+        <div class="sidebar-search">
+            <input type="text" id="ticketSearch" placeholder="🔍 Поиск по 29 билетам..." autocomplete="off">
+        </div>
+
+        <nav class="ticket-list">
+            <!-- Модуль 1 -->
+            <div class="module-header">Модуль 1: Анализ, Поиск и Теория чисел</div>
+            <a class="ticket-item" data-ticket="1" href="#ticket-1">
+                <span class="ticket-num">01</span>
+                <span class="ticket-name">Сложность алгоритма, O, Θ, Ω</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="2" href="#ticket-2">
+                <span class="ticket-num">02</span>
+                <span class="ticket-name">Бинарный поиск и вещественный бинпоиск</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="3" href="#ticket-3">
+                <span class="ticket-num">03</span>
+                <span class="ticket-name">Префиксные суммы и обобщения</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="4" href="#ticket-4">
+                <span class="ticket-num">04</span>
+                <span class="ticket-name">Факторизация, функция Эйлера, Zm</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="5" href="#ticket-5">
+                <span class="ticket-num">05</span>
+                <span class="ticket-name">Классическое и линейное решето Эратосфена</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+
+            <!-- Модуль 2 -->
+            <div class="module-header">Модуль 2: Сортировки и Пирамиды</div>
+            <a class="ticket-item" data-ticket="6" href="#ticket-6">
+                <span class="ticket-num">06</span>
+                <span class="ticket-name">Нижняя граница сортировок, стабильность</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="7" href="#ticket-7">
+                <span class="ticket-num">07</span>
+                <span class="ticket-name">Сортировка слиянием, число инверсий</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="8" href="#ticket-8">
+                <span class="ticket-num">08</span>
+                <span class="ticket-name">Бинарная пирамида: базовые операции</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="9" href="#ticket-9">
+                <span class="ticket-num">09</span>
+                <span class="ticket-name">Heapify и пирамидальная сортировка</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="10" href="#ticket-10">
+                <span class="ticket-num">10</span>
+                <span class="ticket-name">Быстрая сортировка, Partition O(1)</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="11" href="#ticket-11">
+                <span class="ticket-num">11</span>
+                <span class="ticket-name">Порядковая статистика со случайным пивотом</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="12" href="#ticket-12">
+                <span class="ticket-num">12</span>
+                <span class="ticket-name">Алгоритм медианы медиан</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="13" href="#ticket-13">
+                <span class="ticket-num">13</span>
+                <span class="ticket-name">QuickSort с медианой медиан</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="14" href="#ticket-14">
+                <span class="ticket-num">14</span>
+                <span class="ticket-name">Порядковая статистика с медианой медиан</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="15" href="#ticket-15">
+                <span class="ticket-num">15</span>
+                <span class="ticket-name">Сортировка подсчетом, алгоритм LSD</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+
+            <!-- Модуль 3 -->
+            <div class="module-header">Модуль 3: Амортизация и Базовые контейнеры</div>
+            <a class="ticket-item" data-ticket="16" href="#ticket-16">
+                <span class="ticket-num">16</span>
+                <span class="ticket-name">Амортизация: метод монеток, push_back</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="17" href="#ticket-17">
+                <span class="ticket-num">17</span>
+                <span class="ticket-name">Амортизация: метод потенциалов</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="18" href="#ticket-18">
+                <span class="ticket-num">18</span>
+                <span class="ticket-name">Линейные контейнеры, очередь со стеками</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+
+            <!-- Модуль 4 -->
+            <div class="module-header">Модуль 4: Деревья поиска</div>
+            <a class="ticket-item" data-ticket="19" href="#ticket-19">
+                <span class="ticket-num">19</span>
+                <span class="ticket-name">Бинарное дерево поиска (BST): Find, Insert, Erase</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="20" href="#ticket-20">
+                <span class="ticket-num">20</span>
+                <span class="ticket-name">BST: Порядковая статистика, LowerBound</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="21" href="#ticket-21">
+                <span class="ticket-num">21</span>
+                <span class="ticket-name">AVL-дерево: Повороты, балансировка</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item active" data-ticket="22" href="#ticket-22">
+                <span class="ticket-num">22</span>
+                <span class="ticket-name">Декартово дерево (Treap)</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="23" href="#ticket-23">
+                <span class="ticket-num">23</span>
+                <span class="ticket-name">Splay-дерево: zig, zig-zig, zig-zag</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="24" href="#ticket-24">
+                <span class="ticket-num">24</span>
+                <span class="ticket-name">Splay-дерево: Split и Merge через Splay</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+
+            <!-- Модуль 5 -->
+            <div class="module-header">Модуль 5: Запросы на отрезках и Неявные ключи</div>
+            <a class="ticket-item" data-ticket="25" href="#ticket-25">
+                <span class="ticket-num">25</span>
+                <span class="ticket-name">RMQ, RSQ: online/offline, static/dynamic</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="26" href="#ticket-26">
+                <span class="ticket-num">26</span>
+                <span class="ticket-name">Разреженная таблица (Sparse Table)</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="27" href="#ticket-27">
+                <span class="ticket-num">27</span>
+                <span class="ticket-name">Дерево отрезков без групповых операций</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="28" href="#ticket-28">
+                <span class="ticket-num">28</span>
+                <span class="ticket-name">Дерево отрезков с групповым обновлением</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+            <a class="ticket-item" data-ticket="29" href="#ticket-29">
+                <span class="ticket-num">29</span>
+                <span class="ticket-name">Treap по неявному ключу: разворот подотрезка</span>
+                <span class="ticket-badge badge-wip">Не проверено на слоп</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span style="font-size: 11px; color: #94a3b8;">Автор:</span>
+            <a href="https://t.me/ilyashka" target="_blank" rel="noopener" class="author-link" title="Telegram автора">
+                ✈️ @ilyashka
+            </a>
+            <a href="https://github.com/ilyashkaaa" target="_blank" rel="noopener" class="author-link" title="GitHub автора">
+                🐙 @ilyashkaaa
+            </a>
+        </div>
+        <div class="sidebar-resizer" id="sidebarResizer" title="Потяните для изменения ширины меню"></div>
+    </aside>
+
+    <!-- =====================================================================
+         2. MAIN VIEWPORT
+         ===================================================================== -->
+    <main class="main-viewport">
+        <!-- Top Action Bar -->
+        <header class="top-navbar">
+            <div class="nav-left">
+                <button id="sidebarToggle" class="btn-action btn-menu" title="Скрыть / показать каталог билетов">
+                    <span class="btn-icon">☰</span> <span class="btn-text">Меню</span>
+                </button>
+                <button class="mobile-nav-title" id="mobileNavTitle" title="Открыть список всех 29 билетов">
+                    <span class="mobile-nav-badge">Билет <span id="mobileNavNum">01</span></span>
+                    <span class="mobile-nav-total">/ 29 ▾</span>
+                </button>
+                <a href="https://youtube.com/playlist?list=PLAM8d56z42bY&si=38UDroVBtadbTEy3" target="_blank" rel="noopener" class="btn-action btn-video desktop-only" title="Смотреть видеолекции курса на YouTube">
+                    ▶ Видеолекции
+                </a>
+                <a href="https://drive.google.com/drive/folders/1GRKVkyYCk9nyZl75-m70Ugd2w-BOqJSU?usp=sharing" target="_blank" rel="noopener" class="btn-action btn-drive desktop-only" title="Google Диск: лекции 2026 года">
+                    📁 Диск 2026
+                </a>
+                <a href="https://drive.google.com/drive/folders/1y43gZ1cgyBBDyZ6r37FAlNu-2P7ZViZm?usp=drive_link" target="_blank" rel="noopener" class="btn-action btn-drive desktop-only" title="Google Диск: лекции 2025 года">
+                    📁 Диск 2025
+                </a>
+                <a href="colloc.pdf" target="_blank" rel="noopener" class="btn-action desktop-only" title="Официальная программа коллоквиума и правила проведения (PDF)">
+                    📋 Программа
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-action mobile-only" id="mobileSearchBtn" title="Поиск по билетам">
+                    🔍
+                </button>
+                <button class="btn-action mobile-only" id="mobileMaterialsBtn" title="Материалы и ссылки">
+                    📁
+                </button>
+                <button class="btn-action" id="themeToggle" title="Переключить тему оформления">
+                    <span id="themeToggleIcon">🌙</span> <span id="themeToggleText" class="desktop-only">Темная</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Horizontal Ticket Strip (Fast 1-Tap Switching) -->
+        <div class="mobile-ticket-strip" id="mobileTicketStrip" aria-label="Быстрый выбор билета">
+            <!-- Dynamically populated: chips 01 to 29 -->
+        </div>
+
+        <!-- Body Content -->
+        <div class="content-body">
+            
+            <!-- DYNAMIC TICKET CONTAINER (Single-File Architecture) -->
+            <div id="ticketContainer" class="ticket-container">
+                <!-- Loaded dynamically from public/tickets/ticket_XX.html -->
+            </div>
+
+            <!-- ERROR / FALLBACK PLACEHOLDER -->
+            <div id="wip-placeholder" style="display: none; max-width: 720px; width: 100%; text-align: center; padding: 60px 20px;">
+                <div style="font-size: 48px; margin-bottom: 16px;">⚠️</div>
+                <h2 id="wip-title" style="font-size: 22px; font-weight: 800; margin-bottom: 12px; color: var(--text-primary);">
+                    Не удалось загрузить билет
+                </h2>
+                <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px;">
+                    Произошла ошибка при загрузке содержимого билета. Пожалуйста, проверьте подключение к сети или обновите страницу.
+                </p>
+                <a href="#ticket-22" onclick="loadTicket(22);" class="btn-action btn-primary" style="display: inline-flex;">
+                    ← Вернуться к билету 22
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (Thumb-Zone Priority) -->
+    <nav class="mobile-bottom-bar" id="mobileBottomBar">
+        <button class="mobile-bar-btn" id="mobilePrevBtn" title="Предыдущий билет">
+            <span class="bar-icon">‹</span>
+            <span class="bar-label">Назад</span>
+        </button>
+        <button class="mobile-bar-btn" id="mobileTocBtn" title="Содержание билета">
+            <span class="bar-icon">📑</span>
+            <span class="bar-label">Разделы</span>
+        </button>
+        <button class="mobile-bar-btn mobile-bar-center" id="mobileGridBtn" title="Все 29 билетов">
+            <span class="bar-icon">🗂</span>
+            <span class="bar-label">Билеты</span>
+        </button>
+        <button class="mobile-bar-btn" id="mobileMaterialsBtnBottom" title="Материалы и файлы">
+            <span class="bar-icon">📁</span>
+            <span class="bar-label">Материалы</span>
+        </button>
+        <button class="mobile-bar-btn" id="mobileNextBtn" title="Следующий билет">
+            <span class="bar-icon">›</span>
+            <span class="bar-label">Вперёд</span>
+        </button>
+    </nav>
+
+    <!-- Bottom Sheets Backdrop -->
+    <div id="sheetBackdrop" class="sheet-backdrop"></div>
+
+    <!-- 1. TOC Bottom Sheet -->
+    <div id="mobileTocSheet" class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="tocSheetHeading">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+            <div class="sheet-title-box">
+                <span class="sheet-title" id="tocSheetHeading">📑 Разделы билета <span id="sheetTocNum">01</span></span>
+                <span class="sheet-subtitle" id="sheetTocTitle">Быстрый переход к разделам конспекта</span>
+            </div>
+            <button class="sheet-close-btn" id="closeTocSheet" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-body" id="sheetTocContent">
+            <!-- Dynamically populated from active ticket sections -->
+        </div>
+    </div>
+
+    <!-- 2. Grid & Search Bottom Sheet -->
+    <div id="mobileGridSheet" class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="gridSheetHeading">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+            <div class="sheet-title-box">
+                <span class="sheet-title" id="gridSheetHeading">🗂 Все 29 билетов программы</span>
+                <span class="sheet-subtitle">Нажмите на номер или выберите из списка</span>
+            </div>
+            <button class="sheet-close-btn" id="closeGridSheet" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-search-wrap">
+            <input type="text" id="mobileSheetSearchInput" placeholder="🔍 Поиск по номеру, теме, коду..." autocomplete="off">
+            <button id="clearSheetSearch" class="sheet-search-clear" style="display: none;">✕</button>
+        </div>
+        <div class="sheet-body" id="mobileSheetListBody">
+            <!-- Dynamic quick number chips grid + grouped ticket list -->
+        </div>
+    </div>
+
+    <!-- 3. Materials & Actions Bottom Sheet -->
+    <div id="mobileMaterialsSheet" class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="matSheetHeading">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+            <div class="sheet-title-box">
+                <span class="sheet-title" id="matSheetHeading">📚 Материалы и инструменты</span>
+                <span class="sheet-subtitle">Официальные ресурсы и настройки</span>
+            </div>
+            <button class="sheet-close-btn" id="closeMaterialsSheet" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-body">
+            <div class="sheet-materials-grid">
+                <a href="https://youtube.com/playlist?list=PLAM8d56z42bY&si=38UDroVBtadbTEy3" target="_blank" rel="noopener" class="sheet-mat-card">
+                    <span class="sheet-mat-icon red">▶</span>
+                    <div class="sheet-mat-text">
+                        <div class="sheet-mat-heading">Видеолекции курса</div>
+                        <div class="sheet-mat-desc">YouTube плейлист лекций АиСД</div>
+                    </div>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1GRKVkyYCk9nyZl75-m70Ugd2w-BOqJSU?usp=sharing" target="_blank" rel="noopener" class="sheet-mat-card">
+                    <span class="sheet-mat-icon blue">📁</span>
+                    <div class="sheet-mat-text">
+                        <div class="sheet-mat-heading">Google Диск 2026</div>
+                        <div class="sheet-mat-desc">Лекции и материалы текущего потока</div>
+                    </div>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1y43gZ1cgyBBDyZ6r37FAlNu-2P7ZViZm?usp=drive_link" target="_blank" rel="noopener" class="sheet-mat-card">
+                    <span class="sheet-mat-icon sky">📁</span>
+                    <div class="sheet-mat-text">
+                        <div class="sheet-mat-heading">Google Диск 2025</div>
+                        <div class="sheet-mat-desc">Архив конспектов прошлого года</div>
+                    </div>
+                </a>
+                <a href="colloc.pdf" target="_blank" rel="noopener" class="sheet-mat-card">
+                    <span class="sheet-mat-icon amber">📋</span>
+                    <div class="sheet-mat-text">
+                        <div class="sheet-mat-heading">Программа коллоквиума</div>
+                        <div class="sheet-mat-desc">Официальный PDF регламент и билеты</div>
+                    </div>
+                </a>
+            </div>
+            <div class="sheet-author-row">
+                <span>Автор конспектов:</span>
+                <a href="https://t.me/ilyashka" target="_blank" rel="noopener" class="sheet-author-link">✈️ @ilyashka</a>
+                <a href="https://github.com/ilyashkaaa" target="_blank" rel="noopener" class="sheet-author-link">🐙 @ilyashkaaa</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Scroll To Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Наверх" title="Наверх">
+        ↑
+    </button>
+
+    <!-- Swipe Toast Indicator -->
+    <div id="swipeToast" class="swipe-toast"></div>
+
+    <!-- App JavaScript -->
+    <script src="js/app.js?v=3.1"></script>
+</body>
+</html>
