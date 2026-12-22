@@ -1,0 +1,122 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 34 • Экзамен по АиСД
+                        </div>
+                        <h1>Равномерное хеширование и ожидание</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Гипотеза простого равномерного хеширования. Математическое ожидание длины цепочки.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">34</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Вероятностное пространство хеш-функций</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">2. Что стоит за гипотезой SUHA</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Длина цепочки как сумма индикаторов</a>
+<a href="#sec-example" class="nav-item nav-geo">4. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-topic-3" class="nav-subitem nav-geo">– Число сравнений при успешном поиске</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Проверка формулы полным перебором</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Вероятностное пространство хеш-функций</span>
+<p style="margin-top:8px">Рассмотрим конечное множество ключей $U$ мощности $u$ и $m&gt;0$ бакетов. Зафиксируем все хранимые ключи и запрос до выбора функции. Элементарный исход — конкретная функция из $U$ в $\{0,\ldots,m-1\}$. Каждому из $m^u$ исходов приписываем вероятность $m^{-u}$. Событие — подмножество исходов. Например, функции с $h(q)=0$ составляют событие вероятности $1/m$.</p>
+<p style="margin-top:8px">Случайная величина сопоставляет исходу число. Для дискретной величины $X$ математическое ожидание задаётся суммой $\mathbb E X=\sum_x x\Pr[X=x]$. Индикатор $I_A$ равен единице при наступлении события $A$ и нулю иначе. Отсюда $\mathbb E I_A=\Pr[A]$.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Что стоит за гипотезой SUHA</span>
+<p style="margin-top:8px">Для любых различных $x,y$ и заданных бакетов $i,j$ доля функций с $h(x)=i, h(y)=j$ равна $m^{u-2}/m^u=1/m^2$. Совпадение может произойти в любом из $m$ бакетов. События попарно несовместны, их вероятности складываются.</p>
+<p style="margin-top:8px">$$\Pr[h(x)=h(y)]=\sum_{j=0}^{m-1}\Pr[h(x)=j,h(y)=j]=\frac1m.$$</p>
+<p style="margin-top:8px">Одной равномерности отдельных значений мало. Если выбрать случайную ячейку $J$ и положить $h(x)=J$ сразу для всех ключей, то каждый ключ по отдельности равномерно распределён, а коллизия двух разных ключей случается с вероятностью 1. В модели простого равномерного хеширования значения для разных ключей независимы. Повторный запрос того же ключа использует уже выбранное значение.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Длина цепочки как сумма индикаторов</span>
+<p style="margin-top:8px">Зафиксируем множество $S$ из $n$ разных ключей. Для $q$ введём $L_q=\sum_{x\in S} I_{h(x)=h(q)}$. Раскрывая математическое ожидание по всем функциям и меняя порядок двух конечных сумм, получим</p>
+<p style="margin-top:8px">$$\mathbb E L_q=\sum_{x\in S}\mathbb E I_{h(x)=h(q)}=\sum_{x\in S}\Pr[h(x)=h(q)].$$</p>
+<p style="margin-top:8px">Если $q\in S$, нельзя подставить $1/m$ во все слагаемые. У слагаемого с $x=q$ индикатор тождественно равен единице. Таким образом, в обоих случаях верна общая оценка $\mathbb E L_q\le 1+\alpha$.</p>
+
+</section>
+
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для n = 8, m = 4 отсутствующий ключ попадает в цепочку ожидаемой длины 2. Для фиксированного сохранённого ключа получаем 1 + 7/4 = 2.75. Просмотр может завершиться до конца списка.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-topic-3" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Длина цепочки и стоимость успешного поиска</span>
+<p style="margin-top:8px">Предположим, что вставляем различные ключи в голову списка в фиксированном порядке. Ключ, добавленный под номером $i$ от 1 до $n$, окружён спереди только более поздними ключами своего бакета. Для его поиска нужно в среднем $1+(n-i)/m$ сравнений. Если выбирать сохранённый ключ равновероятно, то среднее число сравнений равно $1+(n-1)/(2m)$.</p>
+<p style="margin-top:8px">Эта величина меньше ожидаемой полной длины цепочки. При неуспехе, напротив, просмотр заканчивается только в конце списка. Полностью случайное отображение пришлось бы хранить как таблицу из $u$ адресов по $\lceil\log_2 m\rceil$ бит. Это объясняет, почему гипотеза удобна для анализа, но буквальное хранение всех значений неудобно.</p>
+
+</section>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Проверка формулы полным перебором</span>
+<p style="margin-top:8px">Возьмём два разных ключа и две ячейки. Для нового запроса есть восемь равновероятных троек адресов. В двух исходах оба ключа лежат вне выбранной запросом ячейки, в четырёх — в ней ровно один ключ, в двух — сразу оба. Получаем $\Pr(L=0)=1/4$, $\Pr(L=1)=1/2$, $\Pr(L=2)=1/4$. Отсюда $\mathbb E L=0/4+1/2+2/4=1$.</p>
+<p style="margin-top:8px">Если запрос совпадает с первым ключом, пустой список невозможен. Второй ключ с вероятностью $1/2$ попал к первому. Возможны длины 1 и 2 с одинаковыми вероятностями. Среднее равно $3/2$. Обе величины совпадают с общим выводом, а различие возникает из-за одного детерминированного слагаемого.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Гипотеза простого равномерного хеширования предполагает, что для разных ключей индексы независимы и каждый равномерно распределён по m ячейкам. Коэффициент загрузки α = n/m.</p>
+<p style="margin-top:8px">Для фиксированного запроса q и различных сохранённых ключей kᵢ введём индикатор Iᵢ события h(kᵢ) = h(q). Длина цепочки L есть сумма индикаторов. Математическое ожидание индикатора равно вероятности события.</p>
+<p style="margin-top:8px">По линейности E[L] = Σ E[Iᵢ]. Для kᵢ ≠ q вероятность совпадения равна Σⱼ(1/m)² = 1/m по независимости. Если q отсутствует, E[L] = n/m. Если присутствует, один вклад точно равен 1, откуда 1 + (n−1)/m. Поиск при ограниченной α ожидаемо O(1).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Сформулируйте гипотезу простого равномерного хеширования.</summary><p>Гипотеза простого равномерного хеширования предполагает, что для разных ключей индексы независимы и каждый равномерно распределён по m ячейкам. Коэффициент загрузки α = n/m.</p></details><details><summary>Нужна ли независимость для линейности ожидания?</summary><p>Нет. Здесь независимость хешей разных ключей используется при вычислении вероятности коллизии.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Точная проверка ожидания на маленьком пространстве · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-com">// Перебираем все функции на n ключах и одном новом ключе.</span>
+<span class="tok-com">// q = 0 для успешного запроса, q = n для отсутствующего.</span>
+<span class="tok-type">long</span> sum = <span class="tok-num">0</span>, outcomes = <span class="tok-num">0</span>;
+<span class="tok-type">int</span>[] h = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n + <span class="tok-num">1</span>];
+
+<span class="tok-kw">void</span> enumerate(<span class="tok-type">int</span> i, <span class="tok-type">int</span> q) {
+    <span class="tok-kw">if</span> (i == n + <span class="tok-num">1</span>) {
+        <span class="tok-type">int</span> length = <span class="tok-num">0</span>;
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> j = <span class="tok-num">0</span>; j &lt; n; ++j)
+            <span class="tok-kw">if</span> (h[j] == h[q]) ++length;
+        sum += length;
+        ++outcomes;
+        <span class="tok-kw">return</span>;
+    }
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> bucket = <span class="tok-num">0</span>; bucket &lt; m; ++bucket) {
+        h[i] = bucket;
+        enumerate(i + <span class="tok-num">1</span>, q);
+    }
+}
+
+<span class="tok-type">double</span> expected(<span class="tok-type">int</span> q) {
+    sum = outcomes = <span class="tok-num">0</span>;
+    enumerate(<span class="tok-num">0</span>, q);
+    <span class="tok-kw">return</span> (<span class="tok-type">double</span>) sum / outcomes;
+}
+<span class="tok-com">// n = 2, m = 2. Получаем 1.5 для q = 0 и 1 для q = 2.</span>
+<span class="tok-com">// Полный перебор экспоненциален и нужен только для проверки.</span></code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Вероятностное пространство хеш-функций</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">2. Что стоит за гипотезой SUHA</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Длина цепочки как сумма индикаторов</a>
+<a href="#sec-example" class="nav-item nav-geo">4. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-topic-3" class="nav-subitem nav-geo">– Число сравнений при успешном поиске</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Проверка формулы полным перебором</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

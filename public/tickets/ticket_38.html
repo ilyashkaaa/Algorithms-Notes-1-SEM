@@ -1,0 +1,133 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 38 • Экзамен по АиСД
+                        </div>
+                        <h1>Рюкзак 0–1 по вместимости</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Задача о 0-1 рюкзаке.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">38</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Рюкзак в двух формулировках</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Состояние, база и порядок</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Оптимальность и восстановление</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Таблица для трёх предметов</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Почему время псевдополиномиальное</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Сжатие памяти на конкретной строке</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Рюкзак в двух формулировках</span>
+<p style="margin-top:8px">Набор зададим битовым вектором $b\in\{0,1\}^n$. У предмета $i$ вес $w_i$ и стоимость $c_i$. Из натуральных весов и целой неотрицательной вместимости получаем конечное множество возможных остатков вместимости. Линейно-алгебраическая запись задачи имеет вид</p>
+<p style="margin-top:8px">$$\langle w,b\rangle=\sum_i w_i b_i\le W,\qquad \langle c,b\rangle=\sum_i c_i b_i\longrightarrow\max.$$</p>
+<p style="margin-top:8px">Можно ничего не брать. Разрезать предмет или выбрать его повторно нельзя. Для сравнения рассмотрим вместимость 50 и предметы $(10,60),(20,100),(30,120)$. Выбор по убыванию удельной цены даст первые два с суммой 160. Оптимальны два последних с суммой 220. Значит жадный выбор может закрыть путь к лучшему набору.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Состояние, база и порядок</span>
+<p style="margin-top:8px">Пусть $D(i,s)$ — максимум при ограничении $s$ и доступных предметах с первого по $i$. При $i=0$ доступен только пустой набор, поэтому вся строка равна нулю. При положительных весах и нулевой вместимости первый столбец тоже нулевой. Заполняем строки от 1 до $n$, в каждой рассматриваем все $s$ от 0 до $W$.</p>
+<p style="margin-top:8px">$$D(i,s)=\begin{cases}D(i-1,s),&amp;s&lt;w_i,\\ \max\{D(i-1,s),D(i-1,s-w_i)+c_i\},&amp;s\ge w_i.\end{cases}$$</p>
+<p style="margin-top:8px">У обоих слагаемых в максимуме предыдущая строка. Если выбрали предмет, он больше не доступен. Достаточно запомнить, какое ограничение осталось и какие предметы разрешены. Состав уже взятой части не влияет на доступность первых $i-1$ предметов.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Оптимальность и восстановление</span>
+<p style="margin-top:8px">Разделим допустимые наборы на содержащие $i$ и остальные. Во второй группе лучший ответ равен $D(i-1,s)$. Удаление $i$ устанавливает взаимно однозначное соответствие между первой группой и наборами из первых $i-1$ предметов весом не выше $s-w_i$. Цены отличаются ровно на $c_i$. Поэтому максимумы по двум группам дают искомый переход.</p>
+<p style="margin-top:8px">Начинаем с $(n,W)$. При совпадении с предыдущей строкой разрешено пропустить текущий предмет, даже если существует равный по цене вариант с ним. Иначе он необходим, запоминаем его номер и уменьшаем доступную вместимость. В обоих случаях уменьшаем $i$.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Таблица для трёх предметов</span>
+<div class="exam-table"><table><tr><th>Доступны</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>Ничего</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>(2,3)</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>Ещё (3,4)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td></tr>
+<tr><td>Ещё (4,5)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td></tr>
+</table></div><p style="margin-top:8px">В последней ячейке выгоднее отказаться от третьего предмета. Во второй строке предметов значение 7 больше 3, поэтому берём предмет веса 3 и возвращаемся к вместимости 2. Для неё достаточно первого предмета.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Почему время псевдополиномиальное</span>
+<p style="margin-top:8px">В таблице $O(nW)$ переходов постоянной стоимости. Само число $W$ записывается за $O(\log(W+1))$ бит. Увеличение разрядности на один бит может удвоить число столбцов. При малом числе предметов и большом $W$ полезен альтернативный подход из билета 41.</p>
+<p style="margin-top:8px">Для точного заполнения на вес $W$ нельзя оставлять всю нулевую строку из нулей. Достижим только вес 0, остальным ставим $-\infty$. Недостижимые состояния пропускаем. Это другая постановка с похожим переходом.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">При W = 5 и парах (вес, цена) (2,3), (3,4), (4,5) выгоднее первые два, ответ 7.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Сжатие памяти на конкретной строке</span>
+<p style="margin-top:8px">Пусть дан единственный предмет веса 2 и цены 3, а вместимость 4. Исходная строка равна $[0,0,0,0,0]$. Если обработать вместимости слева направо, то при $s=2$ запишем 3. При $s=4$ увидим уже обновлённое $d[2]=3$ и получим 6. Это стоимость двух экземпляров единственного предмета.</p>
+<p style="margin-top:8px">При обходе от 4 к 2 ячейка $d[2]$ в момент обработки 4 остаётся нулевой, поэтому $d[4]=3$. Строка становится $[0,0,3,3,3]$. Общий инвариант таков — до обновления $s$ ячейки правее относятся к текущему предмету, а сама $s$ и все ячейки левее ещё относятся к предыдущей строке. Именно эту границу использует однострочная реализация.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Из n предметов с положительными целыми весами wᵢ и ценностями cᵢ выбираем каждый не более раза. Максимизируем сумму ценностей при суммарном весе ≤ W.</p>
+<p style="margin-top:8px">d[i,b] — оптимум среди первых i предметов при вместимости b. d[0,b] = 0. Можно пропустить предмет и получить d[i−1,b]. Если wᵢ ≤ b, можно взять его и получить cᵢ + d[i−1,b−wᵢ]. Записываем максимум.</p>
+<p style="margin-top:8px">Два варианта исчерпывают выбор, а оставшаяся часть оптимальна для меньшей задачи, иначе её можно улучшить. Ответ d[n,W]. По таблице идём назад, при улучшении берём предмет и уменьшаем b. Время O(nW) псевдополиномиально, таблица O(nW). Для одной строки идём по b вниз, сохраняя значения предыдущего слоя.</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Сформулируйте задачу о рюкзаке 0–1.</summary><p>Из n предметов с положительными целыми весами wᵢ и ценностями cᵢ выбираем каждый не более раза. Максимизируем сумму ценностей при суммарном весе ≤ W.</p></details><details><summary>Чем опасен проход по вместимости вверх?</summary><p>Можно повторно использовать текущий предмет, прочитав уже обновлённое состояние.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Две реализации при ограничении сверху · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-type">long</span> solve(<span class="tok-type">int</span>[] w, <span class="tok-type">int</span>[] c, <span class="tok-type">int</span> W) {
+    <span class="tok-type">long</span>[] d = zeros(W + <span class="tok-num">1</span>);
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; w.length; ++i)
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> s = W; s &gt;= w[i]; --s)
+            d[s] = max(d[s], d[s-w[i]] + c[i]);
+    <span class="tok-kw">return</span> d[W];
+}
+
+List&lt;<span class="tok-type">int</span>&gt; restore(<span class="tok-type">int</span>[] w, <span class="tok-type">int</span>[] c, <span class="tok-type">int</span> W) {
+    <span class="tok-type">int</span> n = w.length;
+    <span class="tok-type">long</span>[][] d = zeros(n+<span class="tok-num">1</span>, W+<span class="tok-num">1</span>);
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">1</span>; i &lt;= n; ++i) {
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> s = <span class="tok-num">0</span>; s &lt;= W; ++s) {
+            d[i][s] = d[i-<span class="tok-num">1</span>][s];
+            <span class="tok-kw">if</span> (s &gt;= w[i-<span class="tok-num">1</span>])
+                d[i][s] = max(d[i][s],
+                    d[i-<span class="tok-num">1</span>][s-w[i-<span class="tok-num">1</span>]] + c[i-<span class="tok-num">1</span>]);
+        }
+    }
+    List&lt;<span class="tok-type">int</span>&gt; chosen = {};
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = n; i &gt; <span class="tok-num">0</span>; --i) {
+        <span class="tok-kw">if</span> (d[i][W] == d[i-<span class="tok-num">1</span>][W]) <span class="tok-kw">continue</span>;
+        chosen.pushBack(i-<span class="tok-num">1</span>);
+        W -= w[i-<span class="tok-num">1</span>];
+    }
+    <span class="tok-kw">return</span> chosen;
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Рюкзак в двух формулировках</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Состояние, база и порядок</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Оптимальность и восстановление</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Таблица для трёх предметов</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Почему время псевдополиномиальное</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Сжатие памяти на конкретной строке</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

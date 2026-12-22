@@ -1,0 +1,134 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 39 • Экзамен по АиСД
+                        </div>
+                        <h1>Оптимальное перемножение матриц</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Динамическое программирование на подотрезках. Задача об оптимальном перемножении матриц.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">39</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. От динамики на подотрезках к цепочке матриц</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Откуда берётся цена последнего действия</a>
+<a href="#sec-topic-2" class="nav-item nav-thm">3. Переход и база</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Доказательство через последнее умножение</a>
+<a href="#sec-topic-4" class="nav-item nav-geo">5. Стоимость перебора и пример четырёх матриц</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Почему локально дешёвая пара может проиграть</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] От динамики на подотрезках к цепочке матриц</span>
+<p style="margin-top:8px">Сравним две схемы динамики на подотрезках. В задаче о подпоследовательности-палиндроме отбрасывают один или оба конца отрезка. На каждое состояние приходится константное число вариантов. В задаче о скобочной подпоследовательности дополнительно перебирают место разделения. Этот перебор даёт третий множитель в оценке времени. К перемножению матриц применим вторую схему.</p>
+<p style="margin-top:8px">Даны $n\ge1$ совместимых матриц $A_i$ размера $p_{i-1}\times p_i$. Рассматриваем только расстановки скобок в фиксированном произведении. Группировка влияет на объём работы. Менять матрицы местами нельзя, в общем случае даже размеры перестанут быть совместимы.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Откуда берётся цена последнего действия</span>
+<p style="margin-top:8px">При умножении матрицы размера $a\times b$ на матрицу $b\times c$ ответ содержит $ac$ ячеек. Для каждой вычисляем скалярное произведение длины $b$. В принятой модели считаем только скалярные умножения, их ровно $abc$. Выбор скобок определяется одними размерами, содержимое матриц читать не понадобится.</p>
+<p style="margin-top:8px">Для цепочки $A_l\ldots A_r$ результат имеет размер $p_{l-1}\times p_r$. Индукция по числу матриц немедленно даёт это свойство. Умножая две совместимые части, мы удаляем их общую внутреннюю размерность и сохраняем две внешние.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Переход и база</span>
+<p style="margin-top:8px">Обозначим минимальное число умножений через $D(l,r)$. Для $l=r$ оно равно нулю. Для пары соседей при $r=l+1$ возможна единственная граница $k=l$. Больше никаких специальных случаев не нужно.</p>
+<p style="margin-top:8px">$$D(l,r)=\min_{l\le k&lt;r}\{D(l,k)+D(k+1,r)+p_{l-1}p_k p_r\}.$$</p>
+<p style="margin-top:8px">Перебираем длины включительных отрезков $s=2,\ldots,n$. Для заданного $s$ допустимы $l=1,\ldots,n-s+1$ и $r=l+s-1$. Оба состояния в правой части имеют меньшую длину и уже заполнены. Разрез $k=r$ недопустим, поскольку дал бы исходную задачу и пустую правую часть.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Доказательство] Доказательство через последнее умножение</span>
+<p style="margin-top:8px">Любую расстановку скобок можно изобразить полным бинарным деревом с матрицами в листьях. Корень делит исходную последовательность на две непрерывные непустые части. В оптимальном дереве обе части посчитаны оптимально, иначе заменили бы одну из них, сохранив размеры и цену последней операции, и улучшили всё дерево.</p>
+<p style="margin-top:8px">С другой стороны, при каждом $k$ можно склеить оптимальные деревья половин в допустимое дерево. Значит минимум достижим. Сохраняя аргумент минимума $K(l,r)$, получаем не только число операций, но и инструкцию расстановки скобок. Для листа печатаем имя матрицы, для пары поддеревьев — их ответы внутри общей пары скобок.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Стоимость перебора и пример четырёх матриц</span>
+<p style="margin-top:8px">Для размеров $[5,10,3,12,5]$ стоимость соседних пар равна 150, 360 и 180. Для первых трёх получаем $\min(360+600,150+180)=330$. Для последних трёх $\min(180+150,360+600)=330$. Теперь пробуем три разреза для всей цепи.</p>
+<div class="exam-table"><table><tr><th>Разрез</th><th>Левая часть</th><th>Правая часть</th><th>Финал</th><th>Всего</th></tr>
+<tr><td>1</td><td>0</td><td>330</td><td>250</td><td>580</td></tr>
+<tr><td>2</td><td>150</td><td>180</td><td>75</td><td>405</td></tr>
+<tr><td>3</td><td>330</td><td>0</td><td>300</td><td>630</td></tr>
+</table></div><p style="margin-top:8px">Победила расстановка $(A_1A_2)(A_3A_4)$. Точное число рассмотренных разрезов для произвольного $n$ равно $\sum_{s=2}^n(n-s+1)(s-1)=(n^3-n)/6$. Для восстановления потребуется посетить $2n-1$ вершин дерева результата.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для размеров 10×30, 30×5, 5×60 вариант (AB)C стоит 1500 + 3000 = 4500. Вариант A(BC) стоит 9000 + 18000 = 27000.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Почему локально дешёвая пара может проиграть</span>
+<p style="margin-top:8px">Возьмём размеры $2,3,10,4$. Умножение первых двух матриц стоит 60, последних двух — 120. Если выбрать первую пару только из-за меньшей немедленной цены, следующим шагом придётся заплатить $2\cdot10\cdot4=80$. Сумма 140. Альтернатива обходится в $120+2\cdot3\cdot4=144$, то есть на этих числах выбор случайно удачен.</p>
+<p style="margin-top:8px">Поменяем последнюю размерность на 3. Теперь первая операция по-прежнему стоит 60, вторая — 90. Но полные цены равны $60+60=120$ и $90+18=108$. Выгоднее начать с более дорогой пары. Такой пример объясняет необходимость хранить оптимумы для всех подотрезков.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Матрица Aᵢ имеет размер pᵢ₋₁ × pᵢ, индексы с 1. Расставляем скобки в произведении без изменения порядка, минимизируя число скалярных умножений классического алгоритма.</p>
+<p style="margin-top:8px">Пусть d[l,r] — минимум для включительного интервала матриц от l до r. Одна матрица требует 0 операций. Последнее умножение делит цепочку после k, где l ≤ k &lt; r. Цена равна d[l,k] + d[k+1,r] + p[l−1]·p[k]·p[r]. Берём минимум по k.</p>
+<p style="margin-top:8px">Размеры двух результатов определяются границами, поэтому любую неоптимальную половину можно заменить более дешёвой. Перебираем длины от 2 до n. Ответ d[1,n]. Для скобок запоминаем лучший k и рекурсивно восстанавливаем обе части. O(n²) состояний и O(n) переходов на каждое дают O(n³) времени и O(n²) памяти.</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Что оптимизируют при перемножении цепочки матриц?</summary><p>Матрица Aᵢ имеет размер pᵢ₋₁ × pᵢ, индексы с 1. Расставляем скобки в произведении без изменения порядка, минимизируя число скалярных умножений классического алгоритма.</p></details><details><summary>Почему можно менять скобки?</summary><p>Умножение матриц ассоциативно, поэтому скобки влияют на стоимость, сохраняя математический результат.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Заполнение по длине и вывод скобок · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-type">long</span> matrixChain(<span class="tok-type">long</span>[] p) {
+    <span class="tok-type">int</span> n = p.length - <span class="tok-num">1</span>;
+    <span class="tok-type">long</span>[][] d = zeros(n+<span class="tok-num">1</span>, n+<span class="tok-num">1</span>);
+    <span class="tok-type">int</span>[][] cut = zeros(n+<span class="tok-num">1</span>, n+<span class="tok-num">1</span>);
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> len = <span class="tok-num">2</span>; len &lt;= n; ++len) {
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> l = <span class="tok-num">1</span>; l + len - <span class="tok-num">1</span> &lt;= n; ++l) {
+            <span class="tok-type">int</span> r = l + len - <span class="tok-num">1</span>;
+            d[l][r] = INF;
+            <span class="tok-kw">for</span> (<span class="tok-type">int</span> k = l; k &lt; r; ++k) {
+                <span class="tok-type">long</span> t = d[l][k] + d[k+<span class="tok-num">1</span>][r]
+                       + p[l-<span class="tok-num">1</span>] * p[k] * p[r];
+                <span class="tok-kw">if</span> (t &lt; d[l][r]) {
+                    d[l][r] = t;
+                    cut[l][r] = k;
+                }
+            }
+        }
+    }
+    printOrder(cut, <span class="tok-num">1</span>, n);
+    <span class="tok-kw">return</span> d[<span class="tok-num">1</span>][n];
+}
+<span class="tok-kw">void</span> printOrder(<span class="tok-type">int</span>[][] cut, <span class="tok-type">int</span> l, <span class="tok-type">int</span> r) {
+    <span class="tok-kw">if</span> (l == r) { print(&quot;A&quot;, l); <span class="tok-kw">return</span>; }
+    <span class="tok-type">int</span> k = cut[l][r];
+    print(&quot;(&quot;);
+    printOrder(cut, l, k);
+    printOrder(cut, k+<span class="tok-num">1</span>, r);
+    print(&quot;)&quot;);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. От динамики на подотрезках к цепочке матриц</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Откуда берётся цена последнего действия</a>
+<a href="#sec-topic-2" class="nav-item nav-thm">3. Переход и база</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Доказательство через последнее умножение</a>
+<a href="#sec-topic-4" class="nav-item nav-geo">5. Стоимость перебора и пример четырёх матриц</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Почему локально дешёвая пара может проиграть</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

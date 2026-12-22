@@ -1,0 +1,125 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 36 • Экзамен по АиСД
+                        </div>
+                        <h1>НВП за O(n log n)</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Задача о наибольшей возрастающей подпоследовательности. Решение за O(N log N), где N — длина последовательности.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">36</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. От квадратичного перехода к максимуму на префиксе</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. В каком порядке «оживлять» элементы</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему порядок равных принципиален</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Обработка равных элементов на примере</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Восстановление и сложность</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-tails" class="nav-subitem nav-alg">– Другой способ через минимальные хвосты</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] От квадратичного перехода к максимуму на префиксе</span>
+<p style="margin-top:8px">Дан массив $a_0,\ldots,a_{n-1}$. Требуется найти максимально длинную последовательность индексов, в которой растут и сами индексы, и значения на них. Сохраним состояние предыдущего билета. Пусть $d_i$ — лучшая длина строго возрастающей подпоследовательности с концом в позиции $i$.</p>
+<p style="margin-top:8px">$$d_i=1+\max\big(\{0\}\cup\{d_j\mid j&lt;i,\ a_j&lt;a_i\}\big).$$</p>
+<p style="margin-top:8px">Изменим порядок вычислений. Если бы среди доступных в структуре позиций уже выполнялось неравенство по значению, осталось бы проверить лишь $j&lt;i$. Это ровно запрос максимума на префиксе исходного массива.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] В каком порядке «оживлять» элементы</span>
+<p style="margin-top:8px">Записываем для каждого элемента пару $(a_i,i)$. Сортируем по первой координате по возрастанию, а при равенстве по второй по убыванию. Строим дерево отрезков на $n$ нулях. Лист с номером $j$ после обработки содержит $d_j$. Внутренняя вершина хранит максимум своих детей.</p>
+<p style="margin-top:8px">Берём следующую пару $(v,i)$. Узнаём максимум по полуинтервалу $[0,i)$ с нейтральным значением 0. Прибавляем единицу и выполняем точечную запись в позицию $i$. В дерево передаём исходный индекс пары. Её место в отсортированном массиве для запроса не подходит.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Почему порядок равных принципиален</span>
+<p style="margin-top:8px">Когда обрабатываем позицию $i$, все позиции с меньшими значениями уже активны, а с большими ещё нет. Среди равных активны только позиции правее $i$, потому что индексы обрабатываются по убыванию. Запрос префикса исключит их все. Следовательно, ненулевые листья префикса совпадают в точности с допустимыми предшественниками.</p>
+<p style="margin-top:8px">Это даёт индукцию по порядку обработки пар. В пустом дереве максимум равен нулю. Каждый следующий запрос читает только верные результаты меньших подзадач и вычисляет ту же длину, что квадратичная динамика. На массиве $[5,5]$ прямой порядок индексов ошибочно дал бы 2. Ещё один способ исправить это — сначала выполнить все запросы группы равных и лишь затем все её записи.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Обработка равных элементов на примере</span>
+<p style="margin-top:8px">Исходный массив равен $[0,2,1,4,2]$. Сначала активируем 0, затем 1, затем обе двойки с правой к левой. В последнем столбце показаны листья дерева после записи.</p>
+<div class="exam-table"><table><tr><th>Пара</th><th>Максимум слева</th><th>Новая длина</th><th>Листья</th></tr>
+<tr><td>(0,0)</td><td>0</td><td>1</td><td>1 0 0 0 0</td></tr>
+<tr><td>(1,2)</td><td>1</td><td>2</td><td>1 0 2 0 0</td></tr>
+<tr><td>(2,4)</td><td>2</td><td>3</td><td>1 0 2 0 3</td></tr>
+<tr><td>(2,1)</td><td>1</td><td>2</td><td>1 2 2 0 3</td></tr>
+<tr><td>(4,3)</td><td>2</td><td>3</td><td>1 2 2 3 3</td></tr>
+</table></div><p style="margin-top:8px">Обратите внимание на последнюю строку. В корне до запроса уже хранится 3, но она относится к позиции 4 и не попадает в префикс $[0,3)$. Подстановка максимума из корня вместо префиксного дала бы несуществующую длину 4.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Восстановление и сложность</span>
+<p style="margin-top:8px">Храним пару «длина, индекс», при равных длинах выбираем меньший индекс. Нейтральная пара равна $(0,-1)$. Перед записью нового значения запоминаем индекс из запроса как предка. После обработки всех пар берём индекс корневого максимума и восстанавливаем цепочку в обратном порядке. Для пустого массива сразу возвращаем пустую цепочку.</p>
+<p style="margin-top:8px">Сортировка стоит $O(n\log n)$, построение нулевого дерева $O(n)$. На каждую пару приходится один запрос и одно изменение по $O(\log n)$. Таким образом, общие затраты времени $O(n\log n)$, памяти $O(n)$. Не нужно сжимать координаты значений, дерево построено по позициям.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-tails" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Другой способ через минимальные хвосты</span>
+<p style="margin-top:8px">Ищем самую длинную строго возрастающую подпоследовательность. Для каждой достижимой длины k ≥ 1 храним в tails[k−1] минимальный последний элемент среди решений этой длины на обработанном префиксе.</p>
+<p style="margin-top:8px">Для очередного x находим lower_bound — первый индекс p с tails[p] ≥ x. Заменяем эту ячейку на x или добавляем x в конец. При p &gt; 0 хвост предыдущей длины строго меньше x, значит длина p+1 достижима.</p>
+<p style="margin-top:8px">Хвосты строго возрастают, поскольку у каждой цепочки есть более короткий префикс с меньшим концом. Длину больше p+1 получить с x нельзя, иначе существовал бы хвост длины p+1 меньше x. Остальные минимумы не улучшаются. Поиск O(log n) на элемент, всего O(n log n) времени и O(n) памяти. Для восстановления сохраняем индексы хвостов и для каждого x ссылку на предыдущий индекс до замены.</p>
+<p style="margin-top:8px">[2,5,7,1] даёт хвосты [1,5,7], но 1 пришла последней. По ссылкам от 7 восстановим настоящую НВП [2,5,7].</p>
+
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Состояние — длина НВП с концом в позиции i. База пустого префикса равна нулю.</p>
+<p style="margin-top:8px">Сортируем пары по значению вверх и при равенстве по индексу вниз. В листьях дерева храним вычисленные длины. Запрос максимума строго левее позиции даёт длину предшественника.</p>
+<p style="margin-top:8px">После n запросов и n записей берём максимум в корне. Время $O(n\log n)$, память $O(n)$.</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Какой инвариант хранит массив хвостов в поиске НВП?</summary><p>Для каждой достижимой длины хранится минимальный последний элемент возрастающей подпоследовательности этой длины на обработанном префиксе.</p></details><details><summary>Почему берём первый элемент ≥ x, а не &gt; x?</summary><p>Равный x должен заменить хвост той же длины. Иначе повтор увеличит длину строгой НВП.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Обработка пар и дерево максимумов · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>List&lt;<span class="tok-type">int</span>&gt; lis(<span class="tok-type">int</span>[] a) {
+    <span class="tok-type">int</span> n = a.length;
+    <span class="tok-kw">if</span> (n == <span class="tok-num">0</span>) <span class="tok-kw">return</span> {};
+    <span class="tok-type">int</span>[] order = indices(n);
+    sort(order, (i, j) -&gt; a[i] != a[j]
+        ? a[i] &lt; a[j] : i &gt; j);
+    MaxTree tree = <span class="tok-kw">new</span> MaxTree(n, Pair(<span class="tok-num">0</span>, -<span class="tok-num">1</span>));
+    <span class="tok-type">int</span>[] parent = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n];
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i : order) {
+        Pair best = tree.query(<span class="tok-num">0</span>, i); <span class="tok-com">// [0, i)</span>
+        parent[i] = best.index;
+        tree.set(i, Pair(best.length + <span class="tok-num">1</span>, i));
+    }
+    List&lt;<span class="tok-type">int</span>&gt; answer = {};
+    <span class="tok-type">int</span> v = tree.query(<span class="tok-num">0</span>, n).index;
+    <span class="tok-kw">while</span> (v != -<span class="tok-num">1</span>) {
+        answer.pushBack(a[v]);
+        v = parent[v];
+    }
+    reverse(answer);
+    <span class="tok-kw">return</span> answer;
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. От квадратичного перехода к максимуму на префиксе</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. В каком порядке «оживлять» элементы</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему порядок равных принципиален</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Обработка равных элементов на примере</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Восстановление и сложность</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-tails" class="nav-subitem nav-alg">– Другой способ через минимальные хвосты</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

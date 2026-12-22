@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 10 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 10 • Экзамен по АиСД
                         </div>
-                        <h1>Быстрая сортировка (Quick Sort)</h1>
+                        <h1>Метод потенциалов и push_back</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Процедура разбиения Partition за $O(1)$ доп. памяти (двусторонняя схема). Оценка среднего времени $O(n \log n)$ и худшего случая $O(n^2)$. Оптимизация хвостовой рекурсии до $O(\log n)$ памяти.
+                            Амортизированный анализ. Метод потенциалов. Применение на примере push_back в динамическом массиве.
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,248 +14,217 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">10</div>
                     </div>
                 </div>
-
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-qsort-idea" class="nav-item nav-def">1. Идея и схема QuickSort</a>
-                        <a href="#sec-partition" class="nav-item nav-alg">2. Процедура Partition</a>
-                        <a href="#sec-complexity" class="nav-item nav-thm">3. Оценка времени и случайный пивот</a>
-                        <a href="#sec-stack-memory" class="nav-item nav-proof">4. Оценка памяти стека и tail-call</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
-
-                <!-- Main Column -->
-                <div class="ticket-main-col">
-
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
-
-                    <!-- 1. Идея QuickSort -->
-                    <section id="sec-qsort-idea" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Определение] Быстрая сортировка (Divide and Conquer)</span>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-pot-def" class="nav-item nav-def">1. Функция потенциала</a>
+<a href="#sec-telescope" class="nav-item nav-proof">2. Телескопическая сумма</a>
+<a href="#sec-vector-pot" class="nav-item nav-alg">3. Анализ push_back</a>
+<a href="#sec-topic-0" class="nav-item nav-geo">4. Начальное состояние и стоимость записи</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-pot-def" class="vcard vcard-def">
+                        <span class="vcard-title-pill">[Определение] Метод потенциалов (The Potential Method)</span>
                         <p>
-                            <strong>Быстрая сортировка (Quick Sort)</strong> — рекурсивный алгоритм сортировки, использующий парадигму «Разделяй и властвуй».
+                            В отличие от подсчета локальных виртуальных монет, метод потенциалов приписывает всей структуре данных $S$ скалярную величину — <strong>потенциал $\Phi(S)$</strong> (меру «напряжения» или накопленной энергии).
                         </p>
                         <p style="margin-top: 8px;">
-                            <strong>Базовая схема алгоритма для отрезка $[l, r]$:</strong>
+                            <strong>Требования к функции потенциала $\Phi(S)$:</strong>
                         </p>
                         <ol style="margin-left: 20px; margin-top: 4px;">
-                            <li><strong>База рекурсии:</strong> Если $l \ge r$, отрезок пуст или состоит из одного элемента — он уже отсортирован, завершаем работу.</li>
-                            <li><strong>Выбор опорного элемента (Pivot):</strong> Выбирается некоторый элемент $p$ массива (случайно, медиана из трех, крайний или центральный).</li>
-                            <li><strong>Partition (Разбиение):</strong> Элементы массива на отрезке $[l, r]$ переставляются на месте ($O(1)$ доп. памяти) так, что все элементы, меньшие $p$, оказываются слева, а большие — справа.</li>
-                            <li><strong>Рекурсивный шаг:</strong> Алгоритм рекурсивно вызывается для сформированных подмассивов слева и справа от опорного элемента.</li>
+                            <li>$\Phi(S_0) = 0$, где $S_0$ — начальное состояние структуры данных до выполнения операций.</li>
+                            <li>$\Phi(S_i) \ge 0$ в любой момент времени $i \ge 0$. Потенциал никогда не может стать отрицательным.</li>
                         </ol>
-                    </section>
-
-                    <!-- 2. Процедура Partition -->
-                    <section id="sec-partition" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Алгоритм] Процедура Partition с $O(1)$ дополнительной памяти</span>
-                        <p>
-                            Ключевой шаг QuickSort — переставить элементы на месте без выделения вспомогательного массива размера $O(n)$ (в отличие от MergeSort).
+                        <p style="margin-top: 8px;">
+                            <strong>Учетное (амортизированное) время $i$-й операции:</strong>
                         </p>
-
-                        <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 6px; font-size: 14px; color: var(--accent-color);">Двусторонняя схема с двумя указателями</h4>
-                            <p>
-                                Два указателя $i = l$ и $j = r$ двигаются навстречу друг другу:
-                            </p>
-                            <ul style="margin-left: 20px; margin-top: 4px;">
-                                <li>Указатель $i$ сдвигается вправо, пока $A[i] < p$.</li>
-                                <li>Указатель $j$ сдвигается влево, пока $A[j] > p$.</li>
-                                <li>Если $i \le j$, элементы $A[i]$ и $A[j]$ нарушают порядок относительно $p$ — меняем их местами ($\mathrm{swap}(A[i], A[j])$), сдвигаем $i{++}, j{--}$.</li>
-                                <li>Процесс повторяется, пока $i \le j$. В итоге возвращается пара индексов $\{j, i\}$, разбивающих массив на две части: левую $[l, j]$ и правую $[i, r]$.</li>
-                            </ul>
-                            <div style="background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent-color); padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
-                                <strong>Свойства схемы:</strong> Все обмены выполняются in-place за константную дополнительную память $O(1)$. Алгоритм корректно обрабатывает массивы с одинаковыми элементами, не допуская вырождения.
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- 3. Оценка времени работы -->
-                    <section id="sec-complexity" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Теорема] Временная сложность Quick Sort</span>
-                        <p>
-                            Время работы зависит от сбалансированности разбиения, определяемой выбором опорного элемента $\mathrm{pivot}$.
+                        $$t'_i = t_i + \Delta \Phi_i = t_i + \Phi(S_i) - \Phi(S_{i-1})$$
+                        <p style="margin-top: 4px; font-size: 12.5px; opacity: 0.9;">
+                            где $t_i$ — истинное физическое время (число элементарных операций) $i$-го шага, а $\Delta\Phi_i = \Phi(S_i) - \Phi(S_{i-1})$ — изменение потенциала структуры в результате этой операции.
                         </p>
-
-                        <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: #f87171;">1. Худший случай: $O(n^2)$</h4>
-                            <p>
-                                Возникает, когда на каждом шаге выбранный пивот оказывается минимальным или максимальным элементом (например, при фиксированном выборе первого/последнего элемента в уже отсортированном или обратно отсортированном массиве).
-                            </p>
-                            $$T(n) = T(n - 1) + T(0) + \Theta(n) = \sum_{k=1}^n \Theta(k) = \Theta(n^2)$$
-                        </div>
-
-                        <div style="margin-top: 12px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: #4ade80;">2. Несбалансированное, но фиксированное деление ($p : q$)</h4>
-                            <p>
-                                <strong>Утверждение:</strong> Пусть удается выбирать пивот так, что он делит отрезок в пропорции не хуже чем $p : q$, где $p + q = 1$, $p, q > 0$ (например, $1/10$ и $9/10$). Тогда худшее время работы составляет $O(n \log n)$.
-                            </p>
-                            <p style="margin-top: 6px;">
-                                <em>Идея доказательства:</em> Рассмотрим дерево рекурсии. Длина самой длинной ветви ограничена глубиной $\log_{1/q}(n) = O(\log n)$. На каждом уровне дерева рекурсии суммарно обрабатывается не более $n$ элементов, то есть суммарная работа на уровне равна $O(n)$. Следовательно, суммарное время:
-                            </p>
-                            $$T(n) \le O(n) \cdot \log_{1/q}(n) = O(n \log n)$$
-                        </div>
-
-                        <div style="margin-top: 12px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: #38bdf8;">3. Среднее время работы со случайным пивотом (Randomized QuickSort)</h4>
-                            <p>
-                                <strong>Теорема:</strong> При случайном равновероятном выборе опорного элемента $\mathrm{pivot} \in [l, r]$ математическое ожидание времени работы алгоритма Quick Sort составляет:
-                            </p>
-                            $$\mathbb{E}[T(n)] = \Theta(n \log n)$$
-                            <p style="margin-top: 6px; font-size: 12.5px; opacity: 0.9;">
-                                <em>Интуиция:</em> С вероятностью $1/2$ случайный элемент попадает в интервал между 25-м и 75-м процентилями, давая разбиение не хуже $1:3$. В среднем через каждые 2 вызова отрезок делится константно, обеспечивая ожидаемую логарифмическую глубину.
-                            </p>
-                        </div>
                     </section>
-
-                    <!-- 4. Память стека вызовов -->
-                    <section id="sec-stack-memory" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">[Анализ] Затраты памяти стека и Tail Call Optimization</span>
+<section id="sec-telescope" class="vcard vcard-proof">
+                        <span class="vcard-title-pill">[Теорема] Мажорирование реального времени телескопической суммой</span>
                         <p>
-                            Дополнительная память самого массива равна $O(1)$. Однако вызовы функции сохраняются в стеке вызовов (call stack):
+                            <strong>Теорема:</strong> Сумма учетных времен мажорирует сумму реальных времен работы для любой последовательности из $n$ операций:
                         </p>
-                        <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>Наивная реализация:</strong> В худшем случае при перекосе $1$ и $n-1$ глубина рекурсии достигает $O(n)$, что приводит к переполнению стека (Stack Overflow).</li>
-                            <li><strong>Оптимизация хвостовой рекурсии (Tail Recursion Elimination):</strong>
-                                <p style="margin-top: 4px;">
-                                    Сначала рекурсивно вызываем QuickSort от <em>меньшей</em> из двух частей, а для <em>большей</em> части заменяем вызов циклом (сдвигая границу $l$ или $r$).
-                                </p>
+                        $$\sum_{i=1}^n t_i \le \sum_{i=1}^n t'_i$$
+                        <p style="margin-top: 8px;">
+                            <strong>Доказательство:</strong>
+                            Распишем сумму учетных стоимостей:
+                        </p>
+                        $$\sum_{i=1}^n t'_i = \sum_{i=1}^n \left( t_i + \Phi(S_i) - \Phi(S_{i-1}) \right) = \sum_{i=1}^n t_i + \sum_{i=1}^n \left( \Phi(S_i) - \Phi(S_{i-1}) \right)$$
+                        <p style="margin-top: 6px;">
+                            Вторая сумма является <strong>телескопической</strong>: все промежуточные слагаемые взаимно уничтожаются:
+                        </p>
+                        $$\sum_{i=1}^n \left( \Phi(S_i) - \Phi(S_{i-1}) \right) = (\Phi(S_1) - \Phi(S_0)) + (\Phi(S_2) - \Phi(S_1)) + \dots + (\Phi(S_n) - \Phi(S_{n-1})) = \Phi(S_n) - \Phi(S_0)$$
+                        <p style="margin-top: 6px;">
+                            Подставляя граничные условия $\Phi(S_0) = 0$ и $\Phi(S_n) \ge 0$:
+                        </p>
+                        $$\sum_{i=1}^n t'_i = \sum_{i=1}^n t_i + \Phi(S_n) - \Phi(S_0) = \sum_{i=1}^n t_i + \Phi(S_n) \ge \sum_{i=1}^n t_i$$
+                        <p style="margin-top: 6px;">
+                            Разделив на число операций $n$, получаем:
+                        </p>
+                        $$\frac{1}{n} \sum_{i=1}^n t_i \le \frac{1}{n} \sum_{i=1}^n t'_i$$
+                        <p style="margin-top: 4px; font-size: 12.5px; opacity: 0.9;">
+                            Следовательно, среднее учетное время $t'$ сверху ограничивает среднее реальное время выполнения операций.
+                        </p>
+                    </section>
+<section id="sec-vector-pot" class="vcard vcard-alg">
+                        <span class="vcard-title-pill">[Анализ] Применение метода потенциалов к push_back в векторе</span>
+                        <p>
+                            Пусть $s$ — текущее число элементов в массиве ($\mathrm{size}$), а $c$ — выделенная вместимость массива ($\mathrm{capacity}$).
+                            При заполнении ($s = c$) вместимость удваивается: $c_{\mathrm{new}} = 2c$.
+                        </p>
+                        <p style="margin-top: 8px;">
+                            <strong>Выбор функции потенциала:</strong>
+                        </p>
+                        $$\Phi(S) = 2s - c$$
+                        <p style="margin-top: 6px;">
+                            <strong>Проверка условий:</strong>
+                        </p>
+                        <ul style="margin-left: 20px; margin-top: 4px;">
+                            <li>Начальное состояние: при пустом массиве $\Phi(S_0) = 0$.</li>
+                            <li>Неотрицательность: массив всегда заполнен не менее чем наполовину своей вместимости ($s \ge c/2$). Поэтому $2s \ge c \implies \Phi(S) = 2s - c \ge 0$.
+                                После копирования при удвоении до записи нового элемента $s = c/2 \implies \Phi = 0$ (система разряжена).
+                                Непосредственно перед удвоением $s = c \implies \Phi = c > 0$ (система накопила максимальную энергию).
                             </li>
                         </ul>
-                        <div style="background: rgba(34,197,94,0.06); border-left: 3px solid #4ade80; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
-                            <strong>Гарантия памяти:</strong> Так как рекурсия вызывается только для подмассива размером не более $\lfloor n/2 \rfloor$, глубина стека гарантированно не превышает $\lfloor \log_2 n \rfloor$. Следовательно, дополнительная память по стеку <strong>всегда составляет $O(\log n)$</strong> даже при худшем сценарии разбиения!
+
+                        <div style="margin-top: 10px;">
+                            <h4 style="margin: 0 0 6px; font-size: 14px; color: var(--accent-color);">Случай 1: Реаллокация не требуется ($s < c$)</h4>
+                            <p>
+                                Физическое время: $t_i = 1$ (запись нового элемента). Размер увеличился на 1: $s \to s + 1$, вместимость не изменилась: $c \to c$.
+                            </p>
+                            $$\Delta \Phi = (2(s + 1) - c) - (2s - c) = 2$$
+                            $$t'_i = t_i + \Delta \Phi = 1 + 2 = 3$$
+                        </div>
+
+                        <div style="margin-top: 12px;">
+                            <h4 style="margin: 0 0 6px; font-size: 14px; color: var(--accent-color);">Случай 2: Реаллокация требуется ($s = c$)</h4>
+                            <p>
+                                Физическое время: перекопирование $s$ старых элементов и запись 1 нового элемента: $t_i = s + 1$.
+                                Новое состояние: $s' = s + 1$, $c' = 2c = 2s$.
+                            </p>
+                            $$\Phi(S_{i-1}) = 2s - s = s$$
+                            $$\Phi(S_i) = 2(s + 1) - 2s = 2$$
+                            $$\Delta \Phi = \Phi(S_i) - \Phi(S_{i-1}) = 2 - s$$
+                            <p style="margin-top: 6px;">
+                                Вычисляем учетное время дорогой операции:
+                            </p>
+                            $$t'_i = t_i + \Delta \Phi = (s + 1) + (2 - s) = 3$$
+                        </div>
+                        <div style="background: rgba(34,197,94,0.06); border-left: 3px solid #4ade80; padding: 8px 12px; margin-top: 10px; border-radius: 4px; font-size: 12.5px;">
+                            <strong>Итог:</strong> И при обычной вставке, и при реаллокации учетное время $t'_i \equiv 3 = O(1)$ константно! Накопленный потенциал $\Phi = s$ в точности компенсировал дорогие затраты на копирование.
                         </div>
                     </section>
+<section id="sec-topic-0" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Начальное состояние и стоимость записи</span>
+<p style="margin-top:8px">В динамическом массиве отдельно учитываем копирование старых элементов и запись нового. Если в стоимость расширения включить только $s$ копирований, приращение $2-s$ даёт учётную цену 2. С учётом самой записи получаем $s+1+2-s=3$. Это два способа подсчёта одинакового процесса.</p>
+<p style="margin-top:8px">Пустой массив удобно начинать с $(s,c)=(0,0)$. Первый push выделяет одну ячейку, записывает значение и меняет потенциал с 0 до 1. Получается цена 2. После каждой следующей вставки заполнена как минимум половина массива. Это условие проверено для последовательности push_back. Для произвольной серии с удалениями его пришлось бы обосновать заново.</p>
 
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНО
-                         ===================================================== -->
-                    <div id="sec-extra"></div>
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Переход (4,4) → (5,8) стоит 5 записей. Потенциал падает с 4 до 2, поэтому учитываем 5 − 2 = 3.</p>
 
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">[Summary] Сводная карточка QuickSort</span>
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-summary" class="vcard vcard-blitz">
+                        <span class="vcard-title-pill">[Summary] Сводные свойства метода потенциалов</span>
                         <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px;">
                             <thead>
                                 <tr style="border-bottom: 1px solid var(--border-color); text-align: left;">
-                                    <th style="padding: 6px 8px;">Характеристика</th>
-                                    <th style="padding: 6px 8px;">Значение</th>
-                                    <th style="padding: 6px 8px;">Комментарий</th>
+                                    <th style="padding: 6px 8px;">Параметр</th>
+                                    <th style="padding: 6px 8px;">Обычная вставка ($s < c$)</th>
+                                    <th style="padding: 6px 8px;">Вставка с удвоением ($s = c$)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Лучшее время</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                    <td style="padding: 6px 8px;">Деление строго пополам</td>
+                                    <td style="padding: 6px 8px;"><strong>Реальное время $t_i$</strong></td>
+                                    <td style="padding: 6px 8px;">$1$</td>
+                                    <td style="padding: 6px 8px;">$s + 1$</td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Среднее время</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                    <td style="padding: 6px 8px;">При случайном выборе опорного элемента</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Худшее время</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n^2)$</td>
-                                    <td style="padding: 6px 8px;">Вырожденное деление $1$ и $n-1$</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Память стека</strong></td>
-                                    <td style="padding: 6px 8px;">$O(\log n)$</td>
-                                    <td style="padding: 6px 8px;">При рекурсии в меньшую часть (tail-call opt)</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Доп. память массива</strong></td>
-                                    <td style="padding: 6px 8px;">$O(1)$</td>
-                                    <td style="padding: 6px 8px;">In-place разбиение</td>
+                                    <td style="padding: 6px 8px;"><strong>Изменение потенциала $\Delta\Phi$</strong></td>
+                                    <td style="padding: 6px 8px;">$+2$</td>
+                                    <td style="padding: 6px 8px;">$2 - s$</td>
                                 </tr>
                                 <tr>
-                                    <td style="padding: 6px 8px;"><strong>Устойчивость (Stable)</strong></td>
-                                    <td style="padding: 6px 8px;">Нет</td>
-                                    <td style="padding: 6px 8px;">Дальние обмены нарушают относительный порядок</td>
+                                    <td style="padding: 6px 8px;"><strong>Учетное время $t'_i = t_i + \Delta\Phi$</strong></td>
+                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$3$</strong></td>
+                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$3$</strong></td>
                                 </tr>
                             </tbody>
                         </table>
                     </section>
-
-                    <!-- Код на Java++ -->
-                    <section id="sec-code">
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Как определяется амортизированная цена через потенциал?</summary><p>Потенциал Φ описывает запас оплаченной работы в состоянии структуры. Для пустого состояния берём Φ₀ = 0, далее Φ ≥ 0. Амортизированная стоимость равна фактической цене плюс изменение потенциала.</p></details><details><summary>Что ломается при произвольных удалениях без сжатия?</summary><p>Размер может упасть ниже c/2, и этот потенциал станет отрицательным. Доказательство нужно изменить.</p></details>
+</section>
+<section id="sec-code">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                             <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация QuickSort (Двусторонняя схема + Random Pivot + Tail Call Opt) на Java++
+                                💻 Реализация DynamicVector с расчетом потенциала $\Phi$ на Java++
                             </span>
                         </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">QuickSortAlgorithm</span> {
-    <span class="tok-kw">private</span> <span class="tok-type">Random</span> rnd = <span class="tok-kw">new</span> <span class="tok-type">Random</span>();
+                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">PotentialVector</span> {
+    <span class="tok-kw">private int</span>[] data = <span class="tok-kw">new int</span>[<span class="tok-num">1</span>];
+    <span class="tok-kw">private int</span> size = <span class="tok-num">0</span>;
+    <span class="tok-kw">private int</span> capacity = <span class="tok-num">1</span>;
 
-    <span class="tok-com">// Процедура разбиения с двумя указателями (двусторонняя схема)</span>
-    <span class="tok-com">// Возвращает пару граничных индексов [j, i], делящих отрезок на [l, j] и [i, r]</span>
-    <span class="tok-kw">int</span>[] <span class="tok-func">partitionTwoPointers</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
-        <span class="tok-kw">int</span> pivotIdx = l + rnd.<span class="tok-func">nextInt</span>(r - l + <span class="tok-num">1</span>);
-        <span class="tok-kw">int</span> pivot = a[pivotIdx];
-
-        <span class="tok-kw">int</span> i = l;
-        <span class="tok-kw">int</span> j = r;
-
-        <span class="tok-kw">while</span> (i &lt;= j) {
-            <span class="tok-kw">while</span> (a[i] &lt; pivot) { i++; }
-            <span class="tok-kw">while</span> (a[j] &gt; pivot) { j--; }
-
-            <span class="tok-kw">if</span> (i &gt;= j) {
-                <span class="tok-kw">break</span>;
-            }
-            <span class="tok-func">swap</span>(a, i, j);
-            i++;
-            j--;
-        }
-        <span class="tok-kw">return new int</span>[] { j, i };
+    <span class="tok-com">// Функция потенциала: Phi = 2 * size - capacity</span>
+    <span class="tok-kw">int</span> <span class="tok-func">getPotential</span>() {
+        <span class="tok-kw">return</span> <span class="tok-num">2</span> * size - capacity;
     }
 
-    <span class="tok-com">// Быстрая сортировка с оптимизацией хвостовой рекурсии (стек O(log n))</span>
-    <span class="tok-kw">void</span> <span class="tok-func">quickSort</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
-        <span class="tok-kw">while</span> (l &lt; r) {
-            <span class="tok-kw">int</span>[] boundary = <span class="tok-func">partitionTwoPointers</span>(a, l, r);
-            <span class="tok-kw">int</span> j = boundary[<span class="tok-num">0</span>];
-            <span class="tok-kw">int</span> i = boundary[<span class="tok-num">1</span>];
-
-            <span class="tok-com">// Рекурсивно идем в строго меньшую половину</span>
-            <span class="tok-kw">if</span> (j - l &lt; r - i) {
-                <span class="tok-func">quickSort</span>(a, l, j);
-                l = i; <span class="tok-com">// Большую обрабатываем в цикле</span>
-            } <span class="tok-kw">else</span> {
-                <span class="tok-func">quickSort</span>(a, i, r);
-                r = j; <span class="tok-com">// Большую обрабатываем в цикле</span>
+    <span class="tok-kw">void</span> <span class="tok-func">push_back</span>(<span class="tok-kw">int</span> x) {
+        <span class="tok-kw">if</span> (size == capacity) {
+            <span class="tok-kw">int</span> newCapacity = capacity * <span class="tok-num">2</span>;
+            <span class="tok-kw">int</span>[] newData = <span class="tok-kw">new int</span>[newCapacity];
+            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; size; i++) {
+                newData[i] = data[i];
             }
+            data = newData;
+            capacity = newCapacity;
         }
+        data[size] = x;
+        size++;
     }
 
-    <span class="tok-kw">void</span> <span class="tok-func">swap</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> i, <span class="tok-kw">int</span> j) {
-        <span class="tok-kw">int</span> tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    <span class="tok-com">// Удаление с гистерезисом (сжатие только при size <= capacity / 4)</span>
+    <span class="tok-kw">int</span> <span class="tok-func">pop_back</span>() {
+        <span class="tok-kw">int</span> val = data[size - <span class="tok-num">1</span>];
+        size--;
+        <span class="tok-kw">if</span> (size &gt; <span class="tok-num">0</span> &amp;&amp; size &lt;= capacity / <span class="tok-num">4</span>) {
+            <span class="tok-kw">int</span> newCapacity = capacity / <span class="tok-num">2</span>;
+            <span class="tok-kw">int</span>[] newData = <span class="tok-kw">new int</span>[newCapacity];
+            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; size; i++) {
+                newData[i] = data[i];
+            }
+            data = newData;
+            capacity = newCapacity;
+        }
+        <span class="tok-kw">return</span> val;
     }
 }</code></pre>
                     </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-qsort-idea" class="nav-item nav-def">1. Идея QuickSort</a>
-                        <a href="#sec-partition" class="nav-item nav-alg">2. Partition за $O(1)$</a>
-                        <a href="#sec-complexity" class="nav-item nav-thm">3. Оценка времени</a>
-                        <a href="#sec-stack-memory" class="nav-item nav-proof">4. Оценка памяти стека</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-pot-def" class="nav-item nav-def">1. Функция потенциала</a>
+<a href="#sec-telescope" class="nav-item nav-proof">2. Телескопическая сумма</a>
+<a href="#sec-vector-pot" class="nav-item nav-alg">3. Анализ push_back</a>
+<a href="#sec-topic-0" class="nav-item nav-geo">4. Начальное состояние и стоимость записи</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

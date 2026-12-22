@@ -1,0 +1,114 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 43 • Экзамен по АиСД
+                        </div>
+                        <h1>Прямая, отрезок и окружность</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Геометрия. Прямая, отрезок, окружность. Взаимное расположение.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">43</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Координаты и уравнение прямой</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Проекция и расстояние</a>
+<a href="#sec-topic-2" class="nav-item nav-thm">3. Пересечение двух отрезков</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Окружность и параметрическое уравнение</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Два пересечения при обоих концах снаружи</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Координаты и уравнение прямой</span>
+<p style="margin-top:8px">Положим $u\cdot v=u_xv_x+u_yv_y$ и $[u,v]=u_xv_y-u_yv_x$. Скалярное произведение определяет проекцию и знак косинуса угла. Косое произведение равно ориентированной площади параллелограмма. Его знак определяет, в какой полуплоскости относительно направленной прямой находится точка.</p>
+<p style="margin-top:8px">Покажем, как перейти от одного представления прямой к другому. По двум различным точкам $A,B$ находим направление $d=B-A$, нормаль $N=(-d_y,d_x)$ и свободный член $c=-N\cdot A$. Получаем $N\cdot X+c=0$. Обратно, для прямой $ax+by+c=0$ направлением служит $(-b,a)$. Одну точку находим, положив $x=0$ при $b\ne0$, иначе берём $y=0$ и $x=-c/a$.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Проекция и расстояние</span>
+<p style="margin-top:8px">Если $X=A+td$ — проекция точки $P$, то $P-X$ перпендикулярен направлению. Из $(P-A-td)\cdot d=0$ получаем</p>
+<p style="margin-top:8px">$$t=\frac{(P-A)\cdot d}{d\cdot d},\qquad \rho(P,AB_{\rm line})=\frac{|[d,P-A]|}{|d|}.$$</p>
+<p style="margin-top:8px">Для отрезка ограничиваем $t$ отрезком $[0,1]$. Действительно, квадрат расстояния как функция параметра — выпуклая парабола с минимумом в найденной точке. Если минимум вне диапазона, ближайшим будет один из концов. При $A=B$ вычисляем расстояние до $A$ напрямую. Расстояние от точки до окружности равно $\big||P-O|-R\big|$.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Пересечение двух отрезков</span>
+<p style="margin-top:8px">Для непараллельных прямых $A+tu$ и $C+sv$ решим уравнение $tu-sv=C-A$. Взяв косое произведение с $v$, получим $t=[C-A,v]/[u,v]$. Аналогично $s=[C-A,u]/[u,v]$. Для отрезков нужны оба параметра в $[0,1]$.</p>
+<p style="margin-top:8px">Тот же тест можно выразить через полуплоскости. Введём $f(P)=[B-A,P-A]$, $g(P)=[D-C,P-C]$. Требуем $f(C)f(D)\le0$ и $g(A)g(B)\le0$. При коллинеарности все величины нулевые даже для раздельных отрезков, например $[0,1]$ и $[2,3]$ на оси абсцисс. Поэтому дополнительно проверяем пересечение проекций.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Окружность и параметрическое уравнение</span>
+<p style="margin-top:8px">Подставим $A+td$ в уравнение окружности и обозначим $w=A-O$. Получим $at^2+2bt+c=0$ с $a=d\cdot d$, $b=w\cdot d$, $c=w\cdot w-R^2$. При $a&gt;0$ знак $b^2-ac$ различает ноль, одну и две точки. Оставляем корни $t=(-b\pm\sqrt{b^2-ac})/a$ внутри допустимого диапазона.</p>
+<p style="margin-top:8px">Для двух окружностей вычитаем их уравнения. Члены $x^2+y^2$ сокращаются и при разных центрах получается уравнение прямой общих точек. Пересекаем её с первой окружностью. При совпадении центров отдельно сравниваем радиусы. Критерии ниже относятся к положительным радиусам.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Отрезок от (−2,0) до (2,0) пересекает единичную окружность с центром в начале координат в (−1,0) и (1,0), хотя оба конца снаружи.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Два пересечения при обоих концах снаружи</span>
+<p style="margin-top:8px">Расстояние от центра до движущейся по отрезку точки непрерывно. Минимум достигается в проекции, ограниченной концами отрезка, максимум — в одном из концов. Последнее следует из выпуклости квадрата расстояния по параметру $t$. Поэтому окружность пересекает отрезок тогда и только тогда, когда радиус лежит между этими двумя расстояниями включительно.</p>
+<p style="margin-top:8px">Если интересуют сами точки, решаем квадратное уравнение и отбираем корни. Если нужен только факт пересечения, можно сравнивать квадраты расстояний, как сделано в коде. Для окружности и круга критерии различны. Отрезок целиком внутри круга имеет с ним общие точки, а с границей может их не иметь.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Прямая задаётся ax+by+c = 0 с ненулевой нормалью (a,b), отрезок AB — точками A+t(B−A) при 0 ≤ t ≤ 1, окружность — условием |X−O| = R. Ориентация orient(A,B,C) = (B−A) × (C−A), где u × v = uₓvᵧ − uᵧvₓ.</p>
+<p style="margin-top:8px">Для двух прямых ненулевой определитель нормалей даёт единственную точку решением системы. Иначе проверяем принадлежность точки первой прямой второй для различения параллельности и совпадения. Прямая пересекает отрезок, если значения её уравнения на концах разных знаков или одно нулевое. Два нуля означают принадлежность всего отрезка.</p>
+<p style="margin-top:8px">Для двух отрезков нужны пересечение проекций на обе оси и нестрого противоположные знаки ориентаций концов относительно другой прямой в обе стороны. Это проверяет попадание пересечения на оба отрезка, а для коллинеарных остаётся проверка проекций. Точку проверяем отдельно по коллинеарности и границам.</p>
+<p style="margin-top:8px">У прямой и окружности сравниваем d = |aOₓ+bOᵧ+c|/√(a²+b²) с R. При d &gt; R пересечений нет, при равенстве одно, иначе два. От проекции центра откладываем вдоль прямой ±√(R²−d²). Для отрезка оставляем только точки в его границах. Для окружностей с разными центрами две точки при |R₁−R₂| &lt; dцентров &lt; R₁+R₂, одна при равенстве одной границе, иначе ноль. При общем центре и равных радиусах окружности совпадают, иначе не пересекаются. Все проверки O(1).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Как задать прямую на плоскости общим уравнением?</summary><p>ax + by + c = 0, где a и b не равны нулю одновременно.</p></details><details><summary>Как распознать наложение коллинеарных отрезков?</summary><p>На оси с ненулевой длиной проекции сравнить максимум левых границ с минимумом правых. Строгое неравенство «меньше» даёт общий отрезок.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Проверки пересечения без извлечения корня · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-type">int</span> side(<span class="tok-type">Point</span> a, <span class="tok-type">Point</span> b, <span class="tok-type">Point</span> p) {
+    <span class="tok-kw">return</span> sign(cross(b-a, p-a));
+}
+<span class="tok-type">bool</span> overlap(<span class="tok-type">long</span> a, <span class="tok-type">long</span> b, <span class="tok-type">long</span> c, <span class="tok-type">long</span> d) {
+    <span class="tok-kw">return</span> max(min(a,b), min(c,d)) &lt;= min(max(a,b), max(c,d));
+}
+<span class="tok-type">bool</span> meet(<span class="tok-type">Point</span> a, <span class="tok-type">Point</span> b, <span class="tok-type">Point</span> c, <span class="tok-type">Point</span> d) {
+    <span class="tok-kw">return</span> overlap(a.x,b.x,c.x,d.x)
+        &amp;&amp; overlap(a.y,b.y,c.y,d.y)
+        &amp;&amp; side(a,b,c) * side(a,b,d) &lt;= <span class="tok-num">0</span>
+        &amp;&amp; side(c,d,a) * side(c,d,b) &lt;= <span class="tok-num">0</span>;
+}
+<span class="tok-type">bool</span> hitsCircle(<span class="tok-type">Point</span> a, <span class="tok-type">Point</span> b, <span class="tok-type">Point</span> o, Real r) {
+    Vector d = b-a;
+    <span class="tok-kw">if</span> (dot(d,d) == <span class="tok-num">0</span>) <span class="tok-kw">return</span> norm2(a-o) == r*r;
+    Real t = clamp(dot(o-a,d) / dot(d,d), <span class="tok-num">0</span>, <span class="tok-num">1</span>);
+    Real near2 = norm2(a+t*d-o);
+    Real far2 = max(norm2(a-o), norm2(b-o));
+    <span class="tok-kw">return</span> near2 &lt;= r*r &amp;&amp; r*r &lt;= far2;
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Координаты и уравнение прямой</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Проекция и расстояние</a>
+<a href="#sec-topic-2" class="nav-item nav-thm">3. Пересечение двух отрезков</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Окружность и параметрическое уравнение</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Два пересечения при обоих концах снаружи</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

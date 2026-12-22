@@ -1,0 +1,125 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 35 • Экзамен по АиСД
+                        </div>
+                        <h1>НВП за квадратичное время</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Задача о наибольшей возрастающей подпоследовательности. Решение за квадратичное время.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">35</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Подмассив, подпоследовательность и состояние</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Пять вопросов к динамике</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Две стороны доказательства</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Таблица и восстановление по предкам</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Точное число сравнений</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Можно ли хранить только длины</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Подмассив, подпоследовательность и состояние</span>
+<p style="margin-top:8px">Даны вещественные числа $a_1,\ldots,a_n$. Удаление произвольных элементов с сохранением порядка оставшихся даёт подпоследовательность. Для подмассива удалять можно только с краёв. В массиве $[1,9,2,8,3]$ последовательность $1,2,3$ возрастающая, хотя ни одна пара её соседей не стоит рядом в исходном массиве.</p>
+<p style="margin-top:8px">Первый вопрос при построении динамики — какую информацию о прошлом сохранить. Пусть известна только максимальная длина для префикса. У префиксов $[1,9]$ и $[1,2]$ она равна двум. Добавление 3 продолжает вторую цепочку, а первую продолжить нельзя. Поэтому вместе с длиной нужно контролировать конец.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Пять вопросов к динамике</span>
+<p style="margin-top:8px">Зафиксируем последний индекс $i$. Теперь все кандидаты имеют один и тот же последний элемент, и из них достаточно оставить самый длинный. База $d_i=1$ соответствует подпоследовательности из одного элемента. Нулевая длина допустима лишь для пустого ответа.</p>
+<p style="margin-top:8px">$$d_i=1+\max\big(\{0\}\cup\{d_j\mid 1\le j&lt;i,\ a_j&lt;a_i\}\big).$$</p>
+<p style="margin-top:8px">Обрабатываем $i$ по возрастанию. Во внутреннем цикле перебираем только уже вычисленные позиции. Искомая длина равна $\max_i d_i$ при $n&gt;0$. Последний элемент подпоследовательности выбираем сами, поэтому ответ в последней ячейке может оказаться слишком маленьким.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Две стороны доказательства</span>
+<p style="margin-top:8px">Индукция ведётся по последнему индексу. Для первого элемента возможна лишь длина 1. Пусть более ранние значения верны. Возьмём любой допустимый $j$. К оптимальной цепочке с концом $j$ можно приписать $i$, сохранив и порядок позиций, и строгое возрастание. Значит каждый кандидат в максимуме реализуем.</p>
+<p style="margin-top:8px">В обратную сторону рассмотрим оптимальную цепочку с концом $i$ и длиной больше 1. После удаления $i$ её последний индекс $j$ подходит под оба условия, а оставшаяся длина не превосходит $d_j$. Следовательно, исходная длина не выше вычисленного максимума. Совпадение двух границ доказывает переход.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Таблица и восстановление по предкам</span>
+<p style="margin-top:8px">Возьмём массив $[0,2,1,4,2]$ и пронумеруем позиции с нуля. Для каждого улучшения записываем индекс, давший лучший переход. При равной длине оставим первого встретившегося предка.</p>
+<div class="exam-table"><table><tr><th>Индекс</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>Значение</td><td>0</td><td>2</td><td>1</td><td>4</td><td>2</td></tr>
+<tr><td>Длина</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
+<tr><td>Предок</td><td>—</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
+</table></div><p style="margin-top:8px">Из позиции 3 идём к 1, затем к 0. После разворота получаем $[0,2,4]$. От позиции 4 приходит другой оптимум $[0,1,2]$. Предок всегда левее текущей позиции, поэтому цикл восстановления завершится. Он займёт время, равное длине результата.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Точное число сравнений</span>
+<p style="margin-top:8px">Для очередного нулевого индекса $i$ проверяем $i$ кандидатов. Итого $0+1+\ldots+(n-1)=n(n-1)/2$ сравнений значений независимо от упорядоченности входа. На строго убывающем массиве ни одна проверка не улучшит ответ, но все сравнения выполнятся. Память под длины и предков линейна.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для [3,1,2,2,5,0] длины [1,1,2,2,3,1]. Получаем [1,2,5]. Последняя ячейка сама по себе не даёт ответ.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Можно ли хранить только длины</span>
+<p style="margin-top:8px">После вычисления массива $d$ выберем любой индекс $i$ максимальной длины. Если $d_i&gt;1$, ищем слева такой $j$, что $d_j=d_i-1$ и $a_j&lt;a_i$. Переход гарантирует существование хотя бы одного подходящего индекса. Записываем $a_j$ и продолжаем с него. Так восстанавливаем ответ и без отдельного массива предков.</p>
+<p style="margin-top:8px">Время обратного прохода можно сохранить линейным. Двигаемся одним указателем строго влево, после выбора очередного элемента продолжаем с предыдущей позиции. Уже просмотренные правые индексы более не могут быть предками. Проверять только длину недостаточно. В массиве $[1,2,8,3,4]$ для последней четвёрки предок длины 3 должен заканчиваться меньшим числом. Восьмёрка той же длины не подходит.</p>
+<p style="margin-top:8px">Если нужна только длина, нельзя без обоснования заменить весь массив одной предыдущей ячейкой. Для $a_i$ лучшим предком может оказаться элемент в самом начале, а соседний элемент иногда вообще больше текущего.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Наибольшая возрастающая подпоследовательность (LIS) выбирает индексы i₁ &lt; … &lt; iₖ с a[i₁] &lt; … &lt; a[iₖ] и максимальным k. Пропуски разрешены.</p>
+<p style="margin-top:8px">Пусть d[i] — лучшая длина с последним индексом i. Начинаем с 1. Для всех j &lt; i с a[j] &lt; a[i] пробуем d[j]+1, при улучшении запоминаем j в parent[i]. Считаем слева направо.</p>
+<p style="margin-top:8px">У любой нетривиальной подпоследовательности есть предпоследний j. Лучший ответ для него можно продолжить текущим элементом, поэтому переход необходим и достаточен. Ответ — максимум d или 0 на пустом входе. От аргумента максимума идём по parent и разворачиваем результат. Время Θ(n²), память O(n).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Сформулируйте задачу о НВП.</summary><p>Наибольшая возрастающая подпоследовательность (LIS) выбирает индексы i₁ &lt; … &lt; iₖ с a[i₁] &lt; … &lt; a[iₖ] и максимальным k. Пропуски разрешены.</p></details><details><summary>Что изменить для неубывающей подпоследовательности?</summary><p>Разрешить продолжение при a[j] ≤ a[i].</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Восстановление одной строгой НВП · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>List&lt;<span class="tok-type">int</span>&gt; lis(<span class="tok-type">int</span>[] a) {
+    <span class="tok-type">int</span> n = a.length;
+    <span class="tok-type">int</span>[] d = filled(n, <span class="tok-num">1</span>);
+    <span class="tok-type">int</span>[] prev = filled(n, -<span class="tok-num">1</span>);
+    <span class="tok-type">int</span> best = -<span class="tok-num">1</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; n; ++i) {
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> j = <span class="tok-num">0</span>; j &lt; i; ++j) {
+            <span class="tok-kw">if</span> (a[j] &lt; a[i] &amp;&amp; d[j] + <span class="tok-num">1</span> &gt; d[i]) {
+                d[i] = d[j] + <span class="tok-num">1</span>;
+                prev[i] = j;
+            }
+        }
+        <span class="tok-kw">if</span> (best == -<span class="tok-num">1</span> || d[best] &lt; d[i]) best = i;
+    }
+    List&lt;<span class="tok-type">int</span>&gt; ans = <span class="tok-kw">new</span> List&lt;<span class="tok-type">int</span>&gt;();
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = best; i != -<span class="tok-num">1</span>; i = prev[i])
+        ans.pushBack(a[i]);
+    reverse(ans);
+    <span class="tok-kw">return</span> ans;
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Подмассив, подпоследовательность и состояние</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Пять вопросов к динамике</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Две стороны доказательства</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Таблица и восстановление по предкам</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Точное число сравнений</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Можно ли хранить только длины</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

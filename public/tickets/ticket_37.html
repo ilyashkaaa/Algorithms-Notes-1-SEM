@@ -1,0 +1,130 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 37 • Экзамен по АиСД
+                        </div>
+                        <h1>Наибольшая общая подпоследовательность</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Задача о наибольшей общей подпоследовательности.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">37</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Две последовательности и два набора индексов</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Таблица длин префиксов</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему при совпадении достаточно диагонали</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Заполнение таблицы НОП</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Память и восстановление</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как сжать таблицу до одной строки</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Две последовательности и два набора индексов</span>
+<p style="margin-top:8px">Пусть $A=(a_1,\ldots,a_n)$ и $B=(b_1,\ldots,b_m)$. Ищем наибольшее $k$, для которого существуют $i_1&lt;\ldots&lt;i_k$ и $j_1&lt;\ldots&lt;j_k$ такие, что $a_{i_t}=b_{j_t}$ для каждого $t$. Множества индексов могут быть разными. Два одинаковых символа из разных позиций одной строки нельзя сопоставить с одной позицией другой.</p>
+<p style="margin-top:8px">Возьмём $A=[1,3,5,2,1,4]$ и $B=[3,1,5,1,4]$. Элементы 1 и 3 есть в обоих массивах, но первые два элемента одного массива идут в обратном порядке относительно другого. Простое пересечение множеств потеряет и порядок, и кратность.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Таблица длин префиксов</span>
+<p style="margin-top:8px">Выберем состояние $D_{ij}$ для первых $i$ и $j$ элементов. Начальный ряд и столбец нулевые. Переход зависит только от элементов, стоящих в конце этих префиксов.</p>
+<p style="margin-top:8px">$$D_{ij}=\begin{cases}D_{i-1,j-1}+1,&amp;a_i=b_j,\\ \max(D_{i-1,j},D_{i,j-1}),&amp;a_i\ne b_j.\end{cases}$$</p>
+<p style="margin-top:8px">Внешний цикл проходит $i=1,\ldots,n$, внутренний $j=1,\ldots,m$. Первый символ тоже участвует в сравнениях. Обход с двойки при такой базе пропустил бы, например, единственную пару в одинаковых массивах длины один. При индексации входа с нуля сравниваем $A[i-1]$ и $B[j-1]$.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Почему при совпадении достаточно диагонали</span>
+<p style="margin-top:8px">При равенстве концов оптимум более коротких префиксов можно продолжить общей парой. Докажем верхнюю границу. Если выбранные индексы оптимума не используют ни один конец, можно дописать пару и улучшить ответ. Если используется лишь один конец, его партнёр — последняя выбранная позиция второй последовательности. Заменим её последним элементом второго префикса, равным тому же символу. Порядок сохранится.</p>
+<p style="margin-top:8px">Получили оптимум, использующий обе последние позиции как пару. После их удаления остаётся не более $D_{i-1,j-1}$ пар. При несовпадении концов они не могут быть последней парой одновременно. Хотя бы один пропущен, поэтому максимум двух соседних состояний исчерпывает варианты.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Заполнение таблицы НОП</span>
+<div class="exam-table"><table><tr><th>A / B</th><th>∅</th><th>3</th><th>1</th><th>5</th><th>1</th><th>4</th></tr>
+<tr><td>∅</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>3</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>5</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
+<tr><td>4</td><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td></tr>
+</table></div><p style="margin-top:8px">Из правого нижнего угла по диагонали берём 4 и 1. В клетке $(4,3)$ значения 2 и 5 различаются, идём вверх без добавления символа. Далее берём 5 и на развилке можем получить либо 1, либо 3. После разворота один из ответов — $[3,5,1,4]$.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Память и восстановление</span>
+<p style="margin-top:8px">Обратный проход уменьшает хотя бы один индекс на каждом шаге и потому стоит $O(n+m)$. Таблица требует $(n+1)(m+1)$ ячеек. Чтобы узнать лишь длину, достаточно держать предыдущую и текущую строки, поместив более короткий вход по столбцам. Для обычного обратного прохода эти две строки уже не содержат всех необходимых решений.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для ABCD и ACBD длина 3. Возможны ответы ABD и ACD, выбор при равенстве переходов влияет на восстановление.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Как сжать таблицу до одной строки</span>
+<p style="margin-top:8px">При обработке позиции $(i,j)$ нужны три значения. До перезаписи $d[j]$ хранит верхнего соседа $D(i-1,j)$, слева $d[j-1]$ уже хранит $D(i,j-1)$. Остаётся запомнить старый левый верхний угол в переменной $diag$. В начале каждой строки она равна 0. Перед изменением сохраняем старый $d[j]$ во временную переменную и после обработки переносим его в $diag$.</p>
+<p style="margin-top:8px">Проверим на $A=[a]$, $B=[a,a]$. Обе клетки строки должны дать 1. Если во второй клетке взять новую левую ячейку вместо старой диагонали, мы получим 2 и сопоставим один символ двум позициям одновременно. Поэтому оптимизация памяти требует точного указания, какому слою принадлежит каждое значение.</p>
+<p style="margin-top:8px">Для самой длинной общей подстроки переход иной. Состояние фиксирует совпадающие концы и обнуляется при несовпадении. Ответ ищут по всей таблице. Это хороший способ проверить, что в определении НОП не появилось лишнего требования непрерывности.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">НОП (LCS) двух последовательностей A и B — самая длинная последовательность, получаемая удалениями из обеих без перестановки. Пусть d[i,j] — длина НОП префиксов длины i и j.</p>
+<p style="margin-top:8px">Нулевая строка и столбец равны 0. При A[i−1] = B[j−1] берём d[i−1,j−1]+1. Иначе берём max(d[i−1,j], d[i,j−1]). Заполняем по возрастанию i и j.</p>
+<p style="margin-top:8px">При разных концах хотя бы один не использован. При равных можно сопоставить их друг другу, сдвинув последнее совпадение к концам или дополнив ответ, если оба пропущены. Для восстановления от d[n,m] идём по соответствующим переходам, записывая совпадения в обратном порядке. Время O(nm), таблица O(nm), для длины достаточно двух строк O(min(n,m)).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Сформулируйте задачу о НОП.</summary><p>НОП (LCS) двух последовательностей A и B — самая длинная последовательность, получаемая удалениями из обеих без перестановки. Пусть d[i,j] — длина НОП префиксов длины i и j.</p></details><details><summary>Почему это не общая подстрока?</summary><p>В подпоследовательности допускаются пропуски. Подстрока должна быть непрерывной.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Заполнение таблицы и восстановление · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>List&lt;<span class="tok-type">int</span>&gt; lcs(<span class="tok-type">int</span>[] a, <span class="tok-type">int</span>[] b) {
+    <span class="tok-type">int</span> n = a.length, m = b.length;
+    <span class="tok-type">int</span>[][] d = zeros(n+<span class="tok-num">1</span>, m+<span class="tok-num">1</span>);
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">1</span>; i &lt;= n; ++i)
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> j = <span class="tok-num">1</span>; j &lt;= m; ++j)
+            <span class="tok-kw">if</span> (a[i-<span class="tok-num">1</span>] == b[j-<span class="tok-num">1</span>])
+                d[i][j] = d[i-<span class="tok-num">1</span>][j-<span class="tok-num">1</span>] + <span class="tok-num">1</span>;
+            <span class="tok-kw">else</span> d[i][j] = max(d[i-<span class="tok-num">1</span>][j], d[i][j-<span class="tok-num">1</span>]);
+
+    List&lt;<span class="tok-type">int</span>&gt; ans = {};
+    <span class="tok-type">int</span> i = n, j = m;
+    <span class="tok-kw">while</span> (i &gt; <span class="tok-num">0</span> &amp;&amp; j &gt; <span class="tok-num">0</span>) {
+        <span class="tok-kw">if</span> (a[i-<span class="tok-num">1</span>] == b[j-<span class="tok-num">1</span>]) {
+            ans.pushBack(a[i-<span class="tok-num">1</span>]);
+            --i;
+            --j;
+        } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (d[i-<span class="tok-num">1</span>][j] &gt;= d[i][j-<span class="tok-num">1</span>]) --i;
+        <span class="tok-kw">else</span> --j;
+    }
+    reverse(ans);
+    <span class="tok-kw">return</span> ans;
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Две последовательности и два набора индексов</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Таблица длин префиксов</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему при совпадении достаточно диагонали</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Заполнение таблицы НОП</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Память и восстановление</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как сжать таблицу до одной строки</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

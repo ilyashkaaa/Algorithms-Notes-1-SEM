@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 08 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 08 • Экзамен по АиСД
                         </div>
-                        <h1>Бинарная пирамида: базовые операции</h1>
+                        <h1>Алгоритм Евклида и обратный элемент</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Определение двоичной кучи. Массивное представление. Поддержка свойства пирамиды: siftUp, siftDown. Операции Insert, ExtractMin.
+                            Критерий существования обратного по модулю. Поиск обратного по модулю. Алгоритм Евклида (классический и расширенный).
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,270 +14,102 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">08</div>
                     </div>
                 </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. НОД и множество общих делителей</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Классический алгоритм Евклида</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Вывод формул расширенного алгоритма</a>
+<a href="#sec-topic-3" class="nav-item nav-thm">4. Критерий обратимости и пример обратной подстановки</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Все решения линейного уравнения</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] НОД и множество общих делителей</span>
+<p style="margin-top:8px">Для целых неотрицательных $a,b$, не равных одновременно нулю, НОД — наибольшее положительное число, делящее оба. В частности, $\gcd(a,0)=a$ для $a&gt;0$. В алгоритме с отрицательными аргументами сначала переходим к модулям, затем при необходимости возвращаем знаки коэффициентам Безу.</p>
+<p style="margin-top:8px">Пусть $a=bq+r$, $0\le r&lt;b$. Если $d$ делит $a,b$, он делит $a-qb=r$. Если $d$ делит $b,r$, он делит $bq+r=a$. Следовательно, множества общих делителей пар $(a,b)$ и $(b,r)$ равны и их максимумы совпадают.</p>
 
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-heap-def" class="nav-item nav-def">1. Определение кучи</a>
-                        <a href="#sec-array-repr" class="nav-item nav-geo">2. Массивное представление</a>
-                        <a href="#sec-sift" class="nav-item nav-alg">3. SiftUp и SiftDown</a>
-                        <a href="#sec-operations" class="nav-item nav-thm">4. Insert и ExtractMin</a>
-                        <a href="#sec-height-proof" class="nav-item nav-proof">5. Высота кучи $O(\log n)$</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Классический алгоритм Евклида</span>
+<p style="margin-top:8px">Алгоритм можно записать двумя равносильными способами. Итеративно заменяем $a$ на остаток по $b$, затем меняем переменные местами. Рекурсивно возвращаем результат от $(b,a\bmod b)$. Каждый ненулевой второй аргумент строго уменьшается, поэтому последовательность достигнет нуля. По инварианту первый аргумент в этот момент и есть искомый НОД.</p>
+<p style="margin-top:8px">Рассмотрим $b&gt;0$. Если $r\le b/2$, второй аргумент уже уменьшился вдвое. Иначе при следующем делении $b\bmod r=b-r&lt;b/2$. Следовательно, достаточно $O(1+\log b)$ делений. В итеративной версии дополнительная память постоянна, в рекурсивной столько же кадров, сколько шагов.</p>
 
-                <!-- Main Column -->
-                <div class="ticket-main-col">
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Вывод формул расширенного алгоритма</span>
+<p style="margin-top:8px">Теперь будем делить $b$ на $a$. База при $a=0$ возвращает $g=b$, $x=0$, $y=1$. Если $a&gt;0$, рекурсивно решаем $(b\bmod a)x_1+a y_1=g$. Подставим $b\bmod a=b-\lfloor b/a\rfloor a$ и сгруппируем коэффициенты.</p>
+<p style="margin-top:8px">$$g=a\left(y_1-\left\lfloor b/a\right\rfloor x_1\right)+b x_1.$$</p>
+<p style="margin-top:8px">Получаем $x=y_1-\lfloor b/a\rfloor x_1$, $y=x_1$. Индукция по числу делений доказывает, что возвращённые коэффициенты действительно дают НОД. Эта запись и вариант с базой $b=0$ имеют разные формулы присваивания. Менять только порядок аргументов при сохранении формул нельзя.</p>
 
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
+</section>
+<section id="sec-topic-3" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Критерий обратимости и пример обратной подстановки</span>
+<p style="margin-top:8px">Если $a$ обратим по модулю $m$, то $ax-1$ делится на $m$. Поэтому $ax+my=1$ при некотором $y$, а любой общий делитель $a$ и $m$ обязан делить 1. Если НОД равен единице, то полученные коэффициенты Безу сразу дают обратный после перехода к остаткам по $m$.</p>
+<p style="margin-top:8px">Для $a=26,m=101$ выполним деления $101=3\cdot26+23$, $26=23+3$, $23=7\cdot3+2$, $3=2+1$. Поднимаясь в обратном порядке, получаем</p>
+<p style="margin-top:8px">$$1=3-2=8\cdot3-23=8\cdot26-9\cdot23=35\cdot26-9\cdot101.$$</p>
+<p style="margin-top:8px">Итак, ответ 35. Проверяем $26\cdot35=910=9\cdot101+1$. При отрицательном коэффициенте берём неотрицательный остаток. Если на вход подать 26 и 100, НОД окажется равен 2, поэтому ни один из коэффициентов не будет обратным.</p>
 
-                    <!-- 1. Определение бинарной кучи -->
-                    <section id="sec-heap-def" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Определение] Бинарная пирамида (Двоичная куча)</span>
-                        <p>
-                            <strong>Бинарной пирамидой</strong> (<em>Binary Heap</em>) называется структура данных, удовлетворяющая двум инвариантам одновременно:
-                        </p>
-                        <ol style="margin-left: 20px; margin-top: 6px;">
-                            <li style="margin-bottom: 6px;">
-                                <strong>Свойство формы (структурное свойство):</strong> Дерево является почти полным бинарным деревом. Все уровни, кроме, возможно, последнего, полностью заполнены вершинами. На последнем уровне листья расположены максимально плотно слева направо без пропусков.
-                            </li>
-                            <li>
-                                <strong>Свойство кучи (Heap Property):</strong> Для любого узла $v$, отличного от корня:
-                                <ul style="margin-left: 18px; margin-top: 4px;">
-                                    <li>В <em>Min-Heap (куча на минимум):</em> значение в узле не меньше значения его родителя: $\mathrm{val}(v) \ge \mathrm{val}(\mathrm{parent}(v))$. В корне всегда минимум.</li>
-                                    <li>В <em>Max-Heap (куча на максимум):</em> значение в узле не превосходит значения его родителя: $\mathrm{val}(v) \le \mathrm{val}(\mathrm{parent}(v))$. В корне всегда максимум.</li>
-                                </ul>
-                            </li>
-                        </ol>
-                    </section>
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">17 = 3 · 5 + 2, 5 = 2 · 2 + 1. Обратная подстановка даёт 1 = 7 · 5 − 2 · 17. Обратный к 5 по модулю 17 равен 7.</p>
 
-                    <!-- 2. Массивное представление -->
-                    <section id="sec-array-repr" class="vcard vcard-geo">
-                        <span class="vcard-title-pill">♦ Представление почти полного дерева в виде массива</span>
-                        <p style="font-size: 13.5px;">
-                            Благодаря структурному свойству куча не требует хранения явных указателей на детей и родителей! Вершины нумеруются по уровням слева направо и размещаются в обычном непрерывном массиве $A[0 \dots n-1]$:
-                        </p>
-                        <ul style="margin-left: 20px; margin-top: 6px; font-size: 13px;">
-                            <li>Корень расположен в ячейке $A[0]$.</li>
-                            <li>Для узла с индексом $i$:
-                                <ul>
-                                    <li>Родитель: $\mathrm{parent}(i) = \left\lfloor \frac{i - 1}{2} \right\rfloor$ (при $i > 0$).</li>
-                                    <li>Левый сын: $\mathrm{left}(i) = 2i + 1$.</li>
-                                    <li>Правый сын: $\mathrm{right}(i) = 2i + 2$.</li>
-                                </ul>
-                            </li>
-                            <li>Узел является листом $\iff 2i + 1 \ge n$. Листья занимают ровно вторую половину массива: индексы от $\lfloor n/2 \rfloor$ до $n-1$.</li>
-                        </ul>
-                    </section>
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Все решения линейного уравнения</span>
+<p style="margin-top:8px">Коэффициенты расширенного Евклида позволяют решить и более общую задачу $ax+by=c$. Для положительных $a,b$ положим $g=\gcd(a,b)$. Любая линейная комбинация делится на $g$, поэтому необходимо $g\mid c$. Это и достаточно. Если $au+bv=g$, то $x_0=u(c/g)$, $y_0=v(c/g)$ дают частное решение.</p>
+<p style="margin-top:8px">Любые два решения отличаются на решение однородного уравнения. После деления на $g$ числа $a/g$ и $b/g$ взаимно просты, поэтому разность первых координат кратна $b/g$. Все решения имеют вид $x=x_0+t(b/g)$, $y=y_0-t(a/g)$ для целого $t$. Для обратного по модулю правая часть равна 1 и при $g=1$ все возможные $x$ совпадают по модулю $b$.</p>
+<p style="margin-top:8px">Например, $6x+15y=3$ имеет решение $x=-2,y=1$. Все остальные получаем как $x=-2+5t,y=1-2t$. Равенство $6x+15y=1$ невозможно, так как левая часть кратна 3. По этой же причине в кольце вычетов по модулю 15 у числа 6 нет обратного.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Для a ≥ 0, b &gt; 0 запишем a = qb + r, где 0 ≤ r &lt; b. Общие делители a,b и b,r совпадают, так как r = a − qb и a = qb + r. Поэтому НОД(a,b) = НОД(b,r), а НОД(a,0) = a.</p>
+<p style="margin-top:8px">Расширенная версия возвращает g,x,y с ax + by = g. В базе берём (a,1,0). Если рекурсия дала bu + rv = g, то после подстановки получаем av + b(u − qv) = g.</p>
+<p style="margin-top:8px">Для m ≥ 2 обратный существует ровно при g = НОД(a,m) = 1. Необходимость следует из ax − km = 1, достаточность даёт найденный коэффициент x. Нормируем x по модулю m. За два деления второй аргумент падает как минимум вдвое, поскольку при r &gt; b/2 следующий остаток b − r &lt; b/2. Для приведённого a время и стек O(log m).</p>
 
-                    <!-- 3. Поддержка свойства пирамиды: siftUp и siftDown -->
-                    <section id="sec-sift" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Процедуры] Поддержка свойства пирамиды: SiftUp и SiftDown</span>
-                        
-                        <p><strong>1. Просеивание вверх (SiftUp):</strong></p>
-                        <p style="font-size: 13.5px; margin-top: 4px;">
-                            Применяется, когда в позицию $i$ помещен элемент, нарушающий инвариант кучи со своим предком (в Min-Heap: $A[i] < A[\mathrm{parent}(i)]$).
-                            <br><em>Алгоритм:</em> Пока $i > 0$ и $A[i] < A[\mathrm{parent}(i)]$, меняем местами $A[i]$ и $A[\mathrm{parent}(i)]$, после чего переходим к родителю $i \gets \mathrm{parent}(i)$.
-                            <br>Время работы: $O(h) = O(\log n)$.
-                        </p>
-                        <hr style="border: none; border-top: 1px dashed var(--border-color); margin: 10px 0;">
-
-                        <p><strong>2. Просеивание вниз (SiftDown):</strong></p>
-                        <p style="font-size: 13.5px; margin-top: 4px;">
-                            Применяется, когда значение $A[i]$ больше значений своих сыновей, но поддеревья левого и правого сыновей являются корректными кучами.
-                            <br><em>Алгоритм:</em> Находим индекс наименьшего из сыновей $\mathrm{smallest} = \arg\min(A[i], A[2i+1], A[2i+2])$. Если $\mathrm{smallest} \ne i$, меняем местами $A[i]$ и $A[\mathrm{smallest}]$, и рекурсивно продолжаем просеивание от индекса $\mathrm{smallest}$.
-                            <br>Время работы: $O(h) = O(\log n)$.
-                        </p>
-                    </section>
-
-                    <!-- 4. Основные операции -->
-                    <section id="sec-operations" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Операции] Базовые операции очереди с приоритетом</span>
-                        
-                        <p><strong>1. GetMin():</strong> Вернуть значение в корне $A[0]$. Сложность: $O(1)$.</p>
-                        <p style="margin-top: 6px;"><strong>2. Insert(x):</strong></p>
-                        <ul style="margin-left: 20px; font-size: 13.5px;">
-                            <li>Добавляем элемент $x$ в конец массива в позицию $A[n]$ (на самое левое свободное место нижнего уровня).</li>
-                            <li>Увеличиваем размер кучи $n \gets n + 1$.</li>
-                            <li>Вызываем $\mathrm{siftUp}(n - 1)$. Сложность: $O(\log n)$.</li>
-                        </ul>
-                        
-                        <p style="margin-top: 8px;"><strong>3. ExtractMin():</strong></p>
-                        <ul style="margin-left: 20px; font-size: 13.5px;">
-                            <li>Сохраняем минимальный элемент $\mathrm{min\_val} = A[0]$.</li>
-                            <li>Переносим последний элемент массива на место корня: $A[0] = A[n - 1]$.</li>
-                            <li>Уменьшаем размер кучи $n \gets n - 1$.</li>
-                            <li>Восстанавливаем инвариант вызовом $\mathrm{siftDown}(0)$.</li>
-                            <li>Возвращаем сохраненный $\mathrm{min\_val}$. Сложность: $O(\log n)$.</li>
-                        </ul>
-                    </section>
-
-                    <!-- 5. Теорема о высоте -->
-                    <section id="sec-height-proof" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">[Теорема] Логарифмическая высота бинарной пирамиды</span>
-                        <p>
-                            <strong>Теорема:</strong> Высота двоичной кучи из $n$ элементов равна:
-                        </p>
-                        $$h = \lfloor \log_2 n \rfloor = \Theta(\log n)$$
-                        <p style="margin-top: 6px;">
-                            <strong>Доказательство:</strong>
-                            В почти полном бинарном дереве уровни с номерами $0, 1, \dots, h-1$ полностью заполнены, причем на уровне $k$ находится ровно $2^k$ вершин. На последнем уровне $h$ находится от $1$ до $2^h$ вершин.
-                            Суммируя геометрическую прогрессию:
-                            $$n \ge 1 + 2 + 4 + \dots + 2^{h-1} + 1 = (2^h - 1) + 1 = 2^h$$
-                            $$n \le 1 + 2 + 4 + \dots + 2^{h-1} + 2^h = 2^{h+1} - 1 < 2^{h+1}$$
-                            Логарифмируя двойное неравенство $2^h \le n < 2^{h+1}$:
-                            $$h \le \log_2 n < h + 1 \implies h = \lfloor \log_2 n \rfloor$$
-                            Так как операции $\mathrm{siftUp}$ и $\mathrm{siftDown}$ проходят не более одного пути от корня до листа длины $\le h$, их сложность в худшем случае строго ограничена $O(\log n)$. $\blacksquare$
-                        </p>
-                    </section>
-
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНЫЕ МАТЕРИАЛЫ К БИЛЕТУ
-                         ===================================================== -->
-
-                    <div id="sec-extra" class="extra-divider-banner">
-                        <div style="font-size: 11px; font-weight: 800; color: #ea580c; text-transform: uppercase; letter-spacing: 0.5px;">
-                            Часть II: Дополнительные материалы к билету
-                        </div>
-                        <div style="font-size: 16px; font-weight: 800; color: var(--text-primary); margin-top: 2px;">
-                            Summary билета и реализация Min-Heap на Java++
-                        </div>
-                    </div>
-
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">★ Summary билета (ключевые факты)</span>
-                        <ul style="margin-left: 20px;">
-                            <li style="margin-bottom: 8px;">
-                                <strong>Сводная таблица операций двоичной кучи:</strong>
-                                <div style="overflow-x: auto; margin-top: 6px;">
-                                    <table style="width: 100%; font-size: 12px; border-collapse: collapse; text-align: left;">
-                                        <thead>
-                                            <tr style="border-bottom: 1.5px solid var(--border-color); color: var(--text-muted);">
-                                                <th style="padding: 6px 8px;">Операция</th>
-                                                <th style="padding: 6px 8px;">Время работы</th>
-                                                <th style="padding: 6px 8px;">Память</th>
-                                                <th style="padding: 6px 8px;">Описание действия</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">$\mathrm{GetMin}()$</td>
-                                                <td style="padding: 6px 8px;">$O(1)$</td>
-                                                <td style="padding: 6px 8px;">$O(1)$</td>
-                                                <td style="padding: 6px 8px;">Возврат элемента $A[0]$</td>
-                                            </tr>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">$\mathrm{Insert}(x)$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$</td>
-                                                <td style="padding: 6px 8px;">$O(1)$ аморт.</td>
-                                                <td style="padding: 6px 8px;">Добавление в конец + $\mathrm{siftUp}$</td>
-                                            </tr>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">$\mathrm{ExtractMin}()$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$</td>
-                                                <td style="padding: 6px 8px;">$O(1)$</td>
-                                                <td style="padding: 6px 8px;">Корень $\gets A[n-1]$ + $\mathrm{siftDown}$</td>
-                                            </tr>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">$\mathrm{SiftUp}(i)$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$</td>
-                                                <td style="padding: 6px 8px;">$O(1)$</td>
-                                                <td style="padding: 6px 8px;">Подъем элемента по дереву вверх</td>
-                                            </tr>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">$\mathrm{SiftDown}(i)$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$</td>
-                                                <td style="padding: 6px 8px;">$O(1)$</td>
-                                                <td style="padding: 6px 8px;">Спуск элемента в поддерево вниз</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- Реализация на Java++ -->
-                    <section id="sec-code">
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                            <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация Min-Heap на Java++
-                            </span>
-                        </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">BinaryHeap</span> {
-    <span class="tok-kw">int</span>[] a;
-    <span class="tok-kw">int</span> size = <span class="tok-num">0</span>;
-
-    <span class="tok-type">BinaryHeap</span>(<span class="tok-kw">int</span> capacity) {
-        a = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[capacity];
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Что возвращает расширенный алгоритм Евклида?</summary><p>НОД(a,b) и целые коэффициенты x,y, для которых ax + by = НОД(a,b).</p></details><details><summary>Можно ли найти обратный без факторизации модуля?</summary><p>Да, расширенный алгоритм Евклида одновременно проверяет существование и находит коэффициент Безу.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Обе версии Евклида и проверка обратимости · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-type">long</span> gcd(<span class="tok-type">long</span> a, <span class="tok-type">long</span> b) {
+    <span class="tok-kw">while</span> (b != <span class="tok-num">0</span>) {
+        a %= b;
+        swap(a,b);
     }
-
-    <span class="tok-kw">void</span> <span class="tok-func">siftUp</span>(<span class="tok-kw">int</span> i) {
-        <span class="tok-kw">while</span> (i &gt; <span class="tok-num">0</span> &amp;&amp; a[i] &lt; a[(i - <span class="tok-num">1</span>) / <span class="tok-num">2</span>]) {
-            <span class="tok-func">swap</span>(i, (i - <span class="tok-num">1</span>) / <span class="tok-num">2</span>);
-            i = (i - <span class="tok-num">1</span>) / <span class="tok-num">2</span>;
-        }
-    }
-
-    <span class="tok-kw">void</span> <span class="tok-func">siftDown</span>(<span class="tok-kw">int</span> i) {
-        <span class="tok-kw">while</span> (<span class="tok-num">2</span> * i + <span class="tok-num">1</span> &lt; size) {
-            <span class="tok-kw">int</span> left = <span class="tok-num">2</span> * i + <span class="tok-num">1</span>;
-            <span class="tok-kw">int</span> right = <span class="tok-num">2</span> * i + <span class="tok-num">2</span>;
-            <span class="tok-kw">int</span> smallest = left;
-
-            <span class="tok-kw">if</span> (right &lt; size &amp;&amp; a[right] &lt; a[left]) {
-                smallest = right;
-            }
-            <span class="tok-kw">if</span> (a[i] &lt;= a[smallest]) {
-                <span class="tok-kw">break</span>;
-            }
-            <span class="tok-func">swap</span>(i, smallest);
-            i = smallest;
-        }
-    }
-
-    <span class="tok-kw">void</span> <span class="tok-func">insert</span>(<span class="tok-kw">int</span> val) {
-        a[size] = val;
-        size++;
-        <span class="tok-func">siftUp</span>(size - <span class="tok-num">1</span>);
-    }
-
-    <span class="tok-kw">int</span> <span class="tok-func">extractMin</span>() {
-        <span class="tok-kw">int</span> minVal = a[<span class="tok-num">0</span>];
-        a[<span class="tok-num">0</span>] = a[size - <span class="tok-num">1</span>];
-        size--;
-        <span class="tok-func">siftDown</span>(<span class="tok-num">0</span>);
-        <span class="tok-kw">return</span> minVal;
-    }
-
-    <span class="tok-kw">void</span> <span class="tok-func">swap</span>(<span class="tok-kw">int</span> i, <span class="tok-kw">int</span> j) {
-        <span class="tok-kw">int</span> tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-    }
-}</code></pre>
-                    </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-heap-def" class="nav-item nav-def">1. Определение кучи</a>
-                        <a href="#sec-array-repr" class="nav-item nav-geo">2. Массивный вид</a>
-                        <a href="#sec-sift" class="nav-item nav-alg">3. SiftUp / SiftDown</a>
-                        <a href="#sec-operations" class="nav-item nav-thm">4. Insert / Extract</a>
-                        <a href="#sec-height-proof" class="nav-item nav-proof">5. Высота $O(\log n)$</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+    <span class="tok-kw">return</span> a;
+}
+Triple extended(<span class="tok-type">long</span> a, <span class="tok-type">long</span> b) {
+    <span class="tok-kw">if</span> (a == <span class="tok-num">0</span>) <span class="tok-kw">return</span> Triple(b,<span class="tok-num">0</span>,<span class="tok-num">1</span>);
+    Triple t = extended(b % a, a);
+    <span class="tok-kw">return</span> Triple(t.g, t.y - (b/a)*t.x, t.x);
+}
+Optional&lt;<span class="tok-type">long</span>&gt; inverse(<span class="tok-type">long</span> a, <span class="tok-type">long</span> m) {
+    require(m &gt;= <span class="tok-num">2</span>);
+    a = floorMod(a,m);
+    Triple t = extended(a,m);
+    <span class="tok-kw">if</span> (t.g != <span class="tok-num">1</span>) <span class="tok-kw">return</span> NONE;
+    <span class="tok-kw">return</span> floorMod(t.x,m);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. НОД и множество общих делителей</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Классический алгоритм Евклида</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Вывод формул расширенного алгоритма</a>
+<a href="#sec-topic-3" class="nav-item nav-thm">4. Критерий обратимости и пример обратной подстановки</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Все решения линейного уравнения</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

@@ -1,0 +1,115 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 44 • Экзамен по АиСД
+                        </div>
+                        <h1>Выпуклость и площадь многоугольника</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Геометрия. Многоугольники. Проверка на выпуклость. Площадь многоугольника.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">44</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Простота, обход и ориентация</a>
+<a href="#sec-topic-1" class="nav-item nav-thm">2. Критерий выпуклости и его условия</a>
+<a href="#sec-topic-2" class="nav-item nav-alert">3. Нулевая первая тройка</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Два способа вычислить площадь</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Разбор невыпуклого примера двумя методами</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Простота, обход и ориентация</span>
+<p style="margin-top:8px">Пусть дана циклическая последовательность различных вершин $P_0,\ldots,P_{n-1}$, $n\ge3$. Проведём рёбра $P_iP_{(i+1)\bmod n}$. В простом многоугольнике несоседние стороны не пересекаются, а соседние имеют ровно один общий конец. Если во входе начальная вершина повторена в конце, перед циклическим обходом повтор убираем.</p>
+<p style="margin-top:8px">Упорядоченная тройка $A,B,C$ задаёт поворот. Величина $[B-A,C-B]=[B-A,C-A]$ равна удвоенной ориентированной площади треугольника. В декартовых координатах положительный знак означает левый поворот, отрицательный — правый. Ноль означает, что точки лежат на одной прямой.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Критерий выпуклости и его условия</span>
+<p style="margin-top:8px">Для выпуклого многоугольника каждая сторона лежит на опорной прямой. При обходе против часовой стрелки многоугольник находится слева от каждой стороны. В частности, следующая вершина не лежит справа. Значит все ненулевые повороты положительны. При обратном обходе они все отрицательны.</p>
+<p style="margin-top:8px">Обратно, у простого невыпуклого многоугольника есть рефлексная вершина с внутренним углом больше $\pi$. Это можно увидеть, проведя между двумя точками области отрезок, выходящий наружу. Между выходом и возвращением граница образует вогнутый участок, на котором должна повернуть в противоположную сторону. Критерий предполагает простоту. У правильной пятиконечной звезды знаки локальных поворотов согласованы, хотя граница самопересекается.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-alert">
+<span class="vcard-title-pill">[Важно] Нулевая первая тройка</span>
+<p style="margin-top:8px">Если взять первый поворот за эталон, а он окажется нулевым, произведение с ним всегда будет нулём. Лучше запомнить первый ненулевой знак. Для строгой проверки любая промежуточная точка прямой стороны недопустима. Если нет ни одного ненулевого поворота, площадь нулевая.</p>
+<p style="margin-top:8px">Рассмотрим $(0,0),(1,0),(2,0),(2,2),(1,1),(0,2)$. Первая тройка коллинеарна. Поворот у $(2,0)$ положительный, у $(1,1)$ отрицательный. Значит фигура невыпуклая. Не забудем последние две тройки, использующие начало массива через остаток от деления.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Два способа вычислить площадь</span>
+<p style="margin-top:8px">Выберем произвольную точку $O$ и сложим ориентированные площади треугольников $OP_iP_{i+1}$. Внутренние границы каждого треугольника с соседом проходятся в противоположных направлениях, поэтому после сложения остаётся ориентированная граница многоугольника. При раскрытии скобок слагаемые с $O$ дают телескопическую сумму.</p>
+<p style="margin-top:8px">$$2S_{\rm or}=\sum_i[P_i-O,P_{i+1}-O]=\sum_i[P_i,P_{i+1}].$$</p>
+<p style="margin-top:8px">Второй способ состоит в суммировании ориентированных площадей трапеций под рёбрами. Раскрывая $(x_{i+1}-x_i)(y_{i+1}+y_i)$, получаем телескопическую разность $x_{i+1}y_{i+1}-x_i y_i$ и пару перекрёстных слагаемых. В результате сумма отличается от удвоенной ориентированной площади знаком. Модули совпадают. Для целых координат удобно возвращать удвоенную площадь без округления.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для (0,0), (4,0), (4,3), (0,3) сумма косых произведений 0+12+12+0 = 24. Площадь 12. Обратный обход меняет знак суммы.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор невыпуклого примера двумя методами</span>
+<p style="margin-top:8px">Для вершин $(0,0),(4,0),(4,3),(2,1),(0,3)$ удвоенные ориентированные площади равны $0,12,-2,6,0$. Сумма 16 даёт площадь 8. При сложении модулей каждого вклада ошибочно получили бы 10.</p>
+<p style="margin-top:8px">Та же фигура получается из прямоугольника площади 12 вырезанием треугольника с основанием 4 и высотой 2. Независимая проверка даёт $12-4=8$. Для метода трапеций две наклонные стороны дают по $-4$, остальные ноль. После суммирования берём модуль и снова получаем 8. Поменяв направление обхода, изменим знак ориентированной площади, но не её модуль.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Простой многоугольник задаётся замкнутой ломаной без самопересечений. Вершины записаны в порядке обхода. Он выпуклый, если с любыми двумя точками содержит весь соединяющий их отрезок.</p>
+<p style="margin-top:8px">Для простого невырожденного многоугольника рассмотрим знаки (B−A) × (C−B) по всем циклическим тройкам. Одинаковый знак ненулевых поворотов означает выпуклость. Противоположный поворот даёт внутренний угол больше π. При строгой выпуклости нулевые повороты запрещены. Самопересечения требуют отдельной проверки.</p>
+<p style="margin-top:8px">Ориентированная площадь равна ½ Σ (xᵢ yᵢ₊₁ − yᵢ xᵢ₊₁), индексы циклические. Складываем ориентированные площади треугольников с общей вершиной в начале координат, внешние части сокращаются. Для обычной площади берём модуль суммы. Эквивалентно складываем ориентированные трапеции (xᵢ₊₁−xᵢ)(yᵢ₊₁+yᵢ)/2 и берём модуль. Время O(n), добавочная память O(1).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Дайте определение выпуклого многоугольника.</summary><p>Многоугольник, содержащий вместе с любыми двумя своими точками весь отрезок между ними.</p></details><details><summary>Почему модуль берут после суммирования?</summary><p>Иначе пропадёт взаимное сокращение областей, лежащих вне многоугольника.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Циклический обход без повторённой вершины · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-com">// Вход — простой многоугольник. Wide вмещает сумму произведений.</span>
+<span class="tok-type">bool</span> convex(<span class="tok-type">Point</span>[] p, <span class="tok-type">bool</span> strict) {
+    <span class="tok-type">int</span> n = p.length, dir = <span class="tok-num">0</span>;
+    <span class="tok-kw">if</span> (n &lt; <span class="tok-num">3</span>) <span class="tok-kw">return</span> false;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; n; ++i) {
+        <span class="tok-type">Point</span> a = p[i], b = p[(i+<span class="tok-num">1</span>)%n], c = p[(i+<span class="tok-num">2</span>)%n];
+        <span class="tok-type">int</span> t = sign(cross(b-a,c-a));
+        <span class="tok-kw">if</span> (t == <span class="tok-num">0</span>) {
+            <span class="tok-kw">if</span> (strict) <span class="tok-kw">return</span> false;
+            <span class="tok-kw">continue</span>;
+        }
+        <span class="tok-kw">if</span> (dir != <span class="tok-num">0</span> &amp;&amp; dir != t) <span class="tok-kw">return</span> false;
+        dir = t;
+    }
+    <span class="tok-kw">return</span> dir != <span class="tok-num">0</span>;
+}
+<span class="tok-type">Wide</span> twiceArea(<span class="tok-type">Point</span>[] p) {
+    <span class="tok-type">Wide</span> sum = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; p.length; ++i)
+        sum += cross(p[i], p[(i+<span class="tok-num">1</span>)%p.length]);
+    <span class="tok-kw">return</span> abs(sum);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Простота, обход и ориентация</a>
+<a href="#sec-topic-1" class="nav-item nav-thm">2. Критерий выпуклости и его условия</a>
+<a href="#sec-topic-2" class="nav-item nav-alert">3. Нулевая первая тройка</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Два способа вычислить площадь</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Разбор невыпуклого примера двумя методами</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

@@ -1,0 +1,121 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 46 • Экзамен по АиСД
+                        </div>
+                        <h1>Выпуклая оболочка и алгоритм Джарвиса</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Выпуклая оболочка. Алгоритм Джарвиса.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">46</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Опорные прямые и крайние точки</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Заворачивание подарка</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему хватает одного просмотра</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Трассировка одного шага</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Зависимость времени от результата</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как проверить готовый ответ</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Опорные прямые и крайние точки</span>
+<p style="margin-top:8px">Пусть $S$ — конечное множество точек плоскости. Выпуклая оболочка $\operatorname{conv} S$ есть пересечение всех выпуклых множеств, содержащих $S$. Эквивалентное описание — множество всевозможных выпуклых комбинаций точек $S$, то есть сумм $\sum_i\lambda_i P_i$, где $\lambda_i\ge0$ и $\sum_i\lambda_i=1$.</p>
+<p style="margin-top:8px">Прямая называется опорной, если пересекает оболочку и вся оболочка содержится в одной из замкнутых полуплоскостей. Чтобы проверить второе условие, достаточно проверить исходные точки. Действительно, полуплоскость выпукла, а значит содержит и все их выпуклые комбинации. Отсюда возникает алгоритм, перебирающий кандидатов на следующую опорную прямую.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Заворачивание подарка</span>
+<p style="margin-top:8px">Началом служит самая левая и среди таких самая нижняя точка $P_0$. Вертикальная прямая через неё опорная. Среди лучей из $P_0$ выбираем крайний по углу, затем в каждой следующей вершине ищем крайний луч относительно предыдущего ребра. Геометрически натягиваем нить вокруг точек.</p>
+<p style="margin-top:8px">Выбор относительно положительной полуоси $Oy$ может дать обход по часовой стрелке. Ниже зафиксируем обход против часовой стрелки. Для него ориентированное ребро $pq$ должно оставлять все точки слева. Смена направления обхода меняет знак сравнения. Все вычисления делаются косым произведением</p>
+<p style="margin-top:8px">$$\operatorname{orient}(p,q,r)=(q_x-p_x)(r_y-p_y)-(q_y-p_y)(r_x-p_x).$$</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Почему хватает одного просмотра</span>
+<p style="margin-top:8px">Начальная точка крайняя. Предположим, что текущая точка $p$ крайняя и вход не коллинеарен. Все направления из неё на другие точки лежат внутри угла меньше $\pi$. В таком угле сравнение по ориентации транзитивно. В начале берём любую другую точку $q$. После обработки очередного префикса входа поддерживаем крайний правый луч среди уже рассмотренных направлений.</p>
+<p style="margin-top:8px">Если новая точка $r$ справа, она заменяет кандидата, иначе кандидат остаётся. При совпадении направления выбираем дальнюю по квадрату расстояния. В конце отрезок $pq$ лежит на опорной прямой и доходит до крайнего конца её пересечения с оболочкой. Следовательно, $q$ — следующая вершина, без пропущенных углов. Повторяем до возврата в $P_0$.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Трассировка одного шага</span>
+<p style="margin-top:8px">Пусть $p=(0,0)$ и первый кандидат $(0,3)$. При проверке $(1,1)$ знак равен $-3$, заменяем кандидата. Для $(2,0)$ относительно нового кандидата знак $-2$, снова заменяем. Точка $(4,0)$ лежит на том же луче и дальше, поэтому выбираем её. Наконец $(4,3)$ даёт положительный знак и не меняет выбор.</p>
+<p style="margin-top:8px">В результате первое ребро идёт из $(0,0)$ в $(4,0)$. Точка $(2,0)$ принадлежит границе, но не является крайней. Если задача требует вывести вообще все граничные точки, их придётся отдельно упорядочить вдоль ребра.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Зависимость времени от результата</span>
+<p style="margin-top:8px">Пусть $n$ — число исходных точек, $h$ — число вершин ответа. Старт ищем за $O(n)$. Для каждого ребра требуется один просмотр по $n$ точкам. Время $O(nh)$, включая возврат, при непустом входе. При фиксированном $h$ это линейная оценка. Когда $h$ порядка $\log n$, затраты по порядку совпадают с сортировкой. Предварительная сортировка ради удаления дубликатов уничтожила бы преимущество для малого $h$, поэтому в коде пропускаем копии текущей точки на ходу.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для углов квадрата и ста внутренних точек понадобятся четыре прохода. Если все точки коллинеарны, остаются два конца. Для одной уникальной точки сразу возвращаем её.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Как проверить готовый ответ</span>
+<p style="margin-top:8px">Для каждого ориентированного ребра $(A,B)$ найденного обхода проверим $[B-A,P-A]\ge0$ для всех входных $P$. Если вершины ответа принадлежат входу, а они перечислены одним простым выпуклым циклом против часовой стрелки, эти проверки подтверждают правильность. Все точки лежат внутри пересечения опорных полуплоскостей, а построенный многоугольник как выпуклая оболочка подмножества сам содержится в искомой оболочке.</p>
+<p style="margin-top:8px">Для двух крайних точек вместо проверки цикла проверяем коллинеарность и принадлежность каждого элемента соединяющему их отрезку. Эта проверка отдельно обнаруживает ошибку выбора ближайшей точки при равенстве углов.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Выпуклая оболочка множества — наименьшее по включению выпуклое множество, содержащее все точки. Для конечного набора на плоскости выдаём крайние вершины по обходу, без промежуточных точек на рёбрах.</p>
+<p style="margin-top:8px">Стартуем в самой левой из точек с выбором нижней при равенстве x. Для текущей p выбираем кандидата q ≠ p. Перебираем r и заменяем q на r при orient(p,q,r) &lt; 0. Для одного луча оставляем самую дальнюю точку. Повторяем до возврата в старт.</p>
+<p style="margin-top:8px">В крайней вершине направления на остальные точки помещаются в полуплоскость. Выбранная опорная прямая оставляет все точки слева или на ней. Дальний конец опорного ребра — следующая вершина, индукцией обходим всю границу. На каждую из h вершин просматриваем n точек. Время O(nh), дополнительная память O(1) без результата.</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Что такое выпуклая оболочка?</summary><p>Наименьшее по включению выпуклое множество, содержащее заданные точки.</p></details><details><summary>Когда временная оценка становится квадратичной?</summary><p>Когда число крайних точек пропорционально n, например для разных точек на окружности.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Алгоритм Джарвиса без вычисления углов · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>List&lt;<span class="tok-type">Point</span>&gt; jarvis(<span class="tok-type">Point</span>[] points) {
+    <span class="tok-kw">if</span> (points.length == <span class="tok-num">0</span>) <span class="tok-kw">return</span> {};
+    <span class="tok-type">Point</span> start = minByXY(points);
+    <span class="tok-type">Point</span> p = start;
+    List&lt;<span class="tok-type">Point</span>&gt; hull = {};
+    <span class="tok-kw">do</span> {
+        hull.pushBack(p);
+        <span class="tok-type">Point</span> q = null;
+        <span class="tok-kw">for</span> (<span class="tok-type">Point</span> r : points) {
+            <span class="tok-kw">if</span> (r == p) <span class="tok-kw">continue</span>;
+            <span class="tok-kw">if</span> (q == null) { q = r; <span class="tok-kw">continue</span>; }
+            <span class="tok-type">Wide</span> turn = cross(q-p, r-p);
+            <span class="tok-kw">if</span> (turn &lt; <span class="tok-num">0</span> ||
+                (turn == <span class="tok-num">0</span> &amp;&amp; norm2(r-p) &gt; norm2(q-p)))
+                q = r;
+        }
+        <span class="tok-kw">if</span> (q == null) <span class="tok-kw">break</span>; <span class="tok-com">// все точки совпали</span>
+        p = q;
+    } <span class="tok-kw">while</span> (p != start);
+    <span class="tok-kw">return</span> hull;
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Опорные прямые и крайние точки</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Заворачивание подарка</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему хватает одного просмотра</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Трассировка одного шага</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Зависимость времени от результата</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как проверить готовый ответ</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

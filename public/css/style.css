@@ -1450,41 +1450,19 @@ mark.search-highlight {
         position: relative !important;
     }
 
-    /* Wrap holding all content inside .vcard with comfortable, wide reading layout */
+    /* Wrap text to the viewport. Only formulas, code and tables scroll. */
     .vcard-scroll-wrap {
-        display: block !important;
-        width: max-content !important;
-        min-width: 520px !important;
-        max-width: none !important;
-        box-sizing: border-box !important;
-        padding-right: 14px !important;
+        width: 100%;
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
-
-    /* Direct children inside cards: comfortable column width (doesn't squeeze into 360px mobile width) */
-    .vcard > p,
-    .vcard > ol,
-    .vcard > ul,
-    .vcard > div:not(.vcard-code):not(.vcard-scroll-wrap),
-    .vcard > h4,
-    .vcard > blockquote,
-    .vcard-scroll-wrap > p,
-    .vcard-scroll-wrap > ol,
-    .vcard-scroll-wrap > ul,
-    .vcard-scroll-wrap > div:not(.vcard-code),
-    .vcard-scroll-wrap > h4,
-    .vcard-scroll-wrap > blockquote {
-        width: 500px !important;
-        min-width: 480px !important;
-        box-sizing: border-box !important;
-    }
-
-    /* Title pill stays pinned at top-left of the card while scrolling content sideways */
-    .vcard-title-pill {
-        position: sticky !important;
-        left: 0 !important;
-        z-index: 2 !important;
-        display: inline-flex !important;
-        max-width: 90% !important;
+    .ticket-main-col, .ticket-main-col section {min-width:0}
+    .vcard-title-pill {max-width:100%; overflow-wrap:anywhere}
+    .top-navbar #sidebarToggle .btn-text {display:none}
+    .top-navbar .nav-left {flex-wrap:nowrap}
+    .top-navbar #sidebarToggle {padding:5px!important}
+    @media (max-width:365px) {
+        #mobileMaterialsBtn {display:none!important}
     }
 
     .ticket-header-banner {
@@ -1516,7 +1494,7 @@ mark.search-highlight {
         overflow-y: hidden !important;
         max-width: 100% !important;
         width: max-content !important;
-        min-width: max(480px, 100%) !important;
+        min-width: 0 !important;
         -webkit-overflow-scrolling: touch !important;
         touch-action: pan-x pan-y !important;
         overscroll-behavior-x: contain !important;
@@ -1530,11 +1508,11 @@ mark.search-highlight {
     }
 
     /* Code blocks: preserve exact indentation, independent smooth horizontal scroll */
-    pre, code, .vcard-code {
+    pre, .vcard-code {
         display: block !important;
         max-width: 100% !important;
         width: max-content !important;
-        min-width: 480px !important;
+        min-width: 0 !important;
         overflow-x: auto !important;
         overflow-y: hidden !important;
         -webkit-overflow-scrolling: touch !important;
@@ -2138,3 +2116,24 @@ mark.search-highlight {
         background: #3730a3 !important;
     }
 }
+
+/* Exam additions use the original palette and ticket layout. */
+.vcard-proof .vcard-title-pill {background:var(--card-proof)}
+.margin-nav-card {max-height:calc(100dvh - 90px);overflow-y:auto}
+.exam-table table {border-collapse:collapse;font-size:13px;width:100%;margin:12px 0}
+.exam-table td,.exam-table th {border-bottom:1px solid var(--border-color);text-align:left;padding:6px 10px}
+#sec-check summary {cursor:pointer;font-weight:600;margin:8px 0}
+.exam-line {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+#marks [aria-pressed=true] {background:#4f46e5;color:white}
+
+.ticket-main-col {min-width:0}
+.ticket-main-col section,.ticket-main-col #sec-extra {scroll-margin-top:110px}
+.ticket-main-col mjx-container[display=true] {overflow-x:auto;max-width:100%}
+.ticket-main-col pre code {display:block;width:max-content;min-width:100%}
+@media (max-width:860px) {
+    .ticket-main-col pre.vcard-code {width:100%!important}
+    .vcard-scroll-wrap mjx-container:not([display=true]) {max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+    .vcard-scroll-wrap mjx-container[display=true] {width:100%!important;text-align:left!important}
+}
+
+.ticket-item .ticket-badge:empty {display:none}

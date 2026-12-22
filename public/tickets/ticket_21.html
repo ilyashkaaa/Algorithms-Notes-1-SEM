@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 21 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 21 • Экзамен по АиСД
                         </div>
-                        <h1>AVL-дерево: Повороты и балансировка</h1>
+                        <h1>Детерминированная быстрая сортировка</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Определение AVL-дерева и баланс-фактор. Теорема о высоте $h = O(\log N)$ через числа Фибоначчи (доказательство через числа Фибоначчи). Малые и большие повороты (Left, Right, LR, RL). Операции Insert, Erase, Find за $O(\log n)$.
+                            Алгоритмы и время работы быстрой сортировки с использованием алгоритма медианы медиан.
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,283 +14,122 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">21</div>
                     </div>
                 </div>
-
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-avl-def" class="nav-item nav-def">1. Определение и инвариант AVL</a>
-                        <a href="#sec-height-proof" class="nav-item nav-proof">2. Теорема о высоте (Фибоначчи)</a>
-                        <a href="#sec-rotations" class="nav-item nav-alg">3. Малые и большие повороты</a>
-                        <a href="#sec-operations" class="nav-item nav-thm">4. Балансировка Insert и Erase</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
-
-                <!-- Main Column -->
-                <div class="ticket-main-col">
-
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
-
-                    <!-- 1. Определение и инвариант AVL -->
-                    <section id="sec-avl-def" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Определение] AVL-дерево</span>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-det-idea" class="nav-item nav-def">1. Идея детерминированного выбора</a>
+<a href="#sec-topic-0" class="nav-item nav-proof">2. Оценка по уровням для двух вариантов опоры</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">3. Различие между выбором и сортировкой</a>
+<a href="#sec-comparison" class="nav-item nav-geo">4. Сравнение с рандомизированным</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-det-idea" class="vcard vcard-def">
+                        <span class="vcard-title-pill">[Мотивация] Устранение худшего случая $O(n^2)$</span>
                         <p>
-                            <strong>AVL-дерево</strong> — самобалансирующееся бинарное дерево поиска, в каждом узле $x$ которого поддерживается инвариант сбалансированности:
-                        </p>
-                        <p style="margin-top: 6px;">
-                            <strong>Инвариант AVL:</strong> Для любой вершины $x$ высоты ее левого и правого поддеревьев отличаются не более чем на единицу:
-                        </p>
-                        $$|h(x.\mathrm{left}) - h(x.\mathrm{right})| \le 1$$
-                        <p style="margin-top: 6px;">
-                            <strong>Фактор баланса (Balance Factor):</strong>
-                        </p>
-                        $$\mathrm{bf}(x) = h(x.\mathrm{right}) - h(x.\mathrm{left}) \in \{-1, 0, 1\}$$
-                        <p style="margin-top: 4px; font-size: 12.5px; opacity: 0.9;">
-                            где высота пустого дерева считается равной $0$ (или $-1$, если у листа высота $0$), а высота узла равна $h(x) = 1 + \max(h(x.\mathrm{left}), h(x.\mathrm{right}))$.
-                        </p>
-                    </section>
-
-                    <!-- 2. Теорема о высоте (Фибоначчи) -->
-                    <section id="sec-height-proof" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">[Теорема и Доказательство] Глубина AVL-дерева </span>
-                        <p>
-                            <strong>Теорема:</strong> Высота AVL-дерева равна $O(\log N)$.
+                            Классическая быстрая сортировка с рандомизированным выбором опорного элемента работает за ожидаемое время $O(n \log n)$, однако в наихудшем случае деградирует до $O(n^2)$.
                         </p>
                         <p style="margin-top: 8px;">
-                            <strong>Доказательство:</strong>
-                            Рассмотрим такую величину как $S(h)$ — минимальное число вершин в AVL-дереве высоты $h$.
+                            <strong>Цель:</strong> Построить алгоритм быстрой сортировки, который <strong>строго детерминированно гарантирует время $O(n \log n)$ в абсолютно наихудшем случае</strong>, сохраняя структуру алгоритма QuickSort с процедурой $\mathrm{Partition}$.
                         </p>
-                        <p style="margin-top: 4px;">
-                            Заметим, что верно следующее соотношение:
-                        </p>
-                        $$S(h + 2) = S(h + 1) + S(h) + 1$$
-                        <p style="margin-top: 6px;">
-                            Докажем по индукции, что данную рекурренту можно выразить как:
-                        </p>
-                        $$S(h) = F_{h+2} - 1$$
-                        <p style="margin-top: 4px; font-size: 13px;">
-                            где $F_n$ — $n$-е число Фибоначчи ($F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5 \dots$).
-                        </p>
-                        <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>База:</strong> Для $h = 1$ база верна ($S(1) = 1$, $F_{1+2} - 1 = F_3 - 1 = 2 - 1 = 1$).</li>
-                            <li><strong>Индукционный переход:</strong> Допустим, что $S(n) = F_{n+2} - 1$ для всех $n \le h$. Тогда:
-                                $$\begin{aligned}
-                                S(h + 1) &= S(h) + S(h - 1) + 1 \\
-                                &= F_{h+2} - 1 + F_{h+1} - 1 + 1 \\
-                                &= F_{h+2} + F_{h+1} - 1 \\
-                                &= F_{h+3} - 1
-                                \end{aligned}$$
-                            </li>
-                        </ul>
-                        <p style="margin-top: 8px;">
-                            Таким образом, так как числа Фибоначчи растут как геометрическая прогрессия $F_k = \Theta(\phi^k)$ (где $\phi = \frac{1 + \sqrt{5}}{2} \approx 1.618$ — золотое сечение):
-                        </p>
-                        $$N \ge S(h) = F_{h+2} - 1 = \Theta(\phi^h) \implies h = O(\log N)$$
                     </section>
+<section id="sec-topic-0" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Оценка по уровням для двух вариантов опоры</span>
+<p style="margin-top:8px">В первом варианте за линейное время находим точную медиану. Для этого делим массив на пятёрки, находим медиану списка медиан и делаем разбиение. Если искомый ранг не попал в блок равных, продолжаем выбор в одной части. Его время линейно по доказательству из билета 20. После выбора точной медианы обе части для сортировки имеют размер не больше $\lfloor n/2\rfloor$.</p>
+<p style="margin-top:8px">Можно сразу сортировать по самой медиане медиан. В каждой из двух строгих частей тогда останется не более $7n/10+6$ элементов. При $n\ge60$ это не больше $0.8n$. Достаточно малые массивы обработаем напрямую. Вдоль любого пути размер уменьшается геометрически, значит глубина $O(\log n)$.</p>
+<p style="margin-top:8px">На фиксированном уровне активные отрезки попарно не пересекаются. Сумма длин не превышает $n$, выбор опор и разбиения стоят $O(n)$ за уровень. Итого $O(n\log n)$ в худшем случае. Нижняя граница достигается на различных ключах по теореме о сравнительных сортировках. Для повторов выделяем три части, чтобы не сортировать равные опоре ещё раз.</p>
 
-                    <!-- 3. Малые и большие повороты -->
-                    <section id="sec-rotations" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Алгоритмы] 4 типа поворотов для восстановления баланса</span>
+</section>
+<section id="sec-topic-1" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Различие между выбором и сортировкой</span>
+<p style="margin-top:8px">Пусть есть пять групп с медианами 3, 8, 13, 18, 23. Их медиана равна 13. Если в третьей группе элементы 11, 12, 13, 14, 15, а остальные группы — соответствующие последовательные пятёрки, то 13 также точная медиана входа. Но заменим 4 и 5 в первой пятёрке на 100 и 101. Медиана этой пятёрки всё ещё 3, список медиан тот же, а ранг числа 13 сдвинулся на две позиции.</p>
+<p style="margin-top:8px">Если задача требует найти точную медиану нового массива, после первого разбиения нужен поиск внутри правой части. Если нужен только достаточно сбалансированный пивот, можно уже использовать 13. Поэтому в анализе сортировки сначала учитываем полную цену выбранной процедуры поиска и лишь затем два рекурсивных вызова сортировки.</p>
+
+</section>
+<section id="sec-comparison" class="vcard vcard-geo">
+                        <span class="vcard-title-pill">[Сравнение] Рандомизированный vs Детерминированный QuickSort</span>
                         <p>
-                            Если после вставки или удаления фактор баланса узла $x$ стал равен $+2$ или $-2$, баланс восстанавливается локальным переподвешиванием указателей (поворотом) за строго $O(1)$:
+                            Сопоставление двух подходов к выбору опорного элемента:
                         </p>
-                        <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">1. Малый правый поворот ($\mathrm{rotateRight}(P)$)</h4>
-                            <p>
-                                Применяется при $\mathrm{bf}(P) = -2$ и $\mathrm{bf}(P.\mathrm{left}) \le 0$ (перевес левого сына влево).
-                                Левый сын $L$ становится новым родителем, $P$ становится его правым сыном, а бывшее правое поддерево $L$ переходит в качестве левого поддерева $P$.
-                            </p>
-                        </div>
-                        <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">2. Малый левый поворот ($\mathrm{rotateLeft}(P)$)</h4>
-                            <p>
-                                Применяется при $\mathrm{bf}(P) = +2$ и $\mathrm{bf}(P.\mathrm{right}) \ge 0$ (симметричен правому).
-                                Правый сын $R$ занимает место $P$, а $P$ уходит в левые сыновья $R$.
-                            </p>
-                        </div>
-                        <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">3. Большой правый поворот (Big Right / Left-Right Rotation)</h4>
-                            <p>
-                                Возникает при $\mathrm{bf}(P) = -2$, но у его левого сына $\mathrm{bf}(P.\mathrm{left}) = +1$ (зигзаг: левое поддерево перегружено своим правым потомком).
-                                Сводится к суперпозиции двух малых поворотов:
-                            </p>
-                            $$P.\mathrm{left} = \mathrm{rotateLeft}(P.\mathrm{left}); \quad \mathrm{return} \ \mathrm{rotateRight}(P);$$
-                        </div>
-                        <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">4. Большой левый поворот (Big Left / Right-Left Rotation)</h4>
-                            <p>
-                                Возникает при $\mathrm{bf}(P) = +2$, но $\mathrm{bf}(P.\mathrm{right}) = -1$ (зигзаг вправо-влево). Сводится к:
-                            </p>
-                            $$P.\mathrm{right} = \mathrm{rotateRight}(P.\mathrm{right}); \quad \mathrm{return} \ \mathrm{rotateLeft}(P);$$
-                        </div>
-                    </section>
-
-                    <!-- 4. Балансировка Insert и Erase -->
-                    <section id="sec-operations" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Операции] Реализация и сложность Insert, Erase, Find</span>
                         <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>$\mathrm{Find}(\mathrm{key})$:</strong> Обычный спуск по бинарному дереву поиска. Так как высота $h = O(\log n)$, сложность строго $O(\log n)$.</li>
-                            <li><strong>$\mathrm{Insert}(\mathrm{key})$:</strong> Спускаемся вниз, вставляем лист, затем при возврате из рекурсии пересчитываем $h(x)$ и вызываем процедуру $\mathrm{balance}(x)$.
-                                <br><em>Замечание:</em> При вставке для восстановления инварианта во всем дереве достаточно <strong>не более одного поворота</strong> (малого или большого). Сложность: $O(\log n)$.
+                            <li style="margin-bottom: 6px;">
+                                <strong>Рандомизированный QuickSort:</strong>
+                                Опорный элемент выбирается случайно за $O(1)$. Ожидаемое время работы $\mathbb{E}[T(n)] = O(n \log n)$ с очень маленькой практической константой. Однако существует теоретический наихудший случай $O(n^2)$.
                             </li>
-                            <li><strong>$\mathrm{Erase}(\mathrm{key})$:</strong> Удаляем узел как в обычном BST (заменяя на in-order преемника). При подъеме к корню пересчитываем высоты и балансируем вершины.
-                                <br><em>Замечание:</em> При удалении укорочение поддерева может вызвать каскадный дисбаланс, требуя до $O(\log n)$ поворотов вдоль пути к корню. Сложность: $O(\log n)$.
+                            <li>
+                                <strong>Детерминированный QuickSort с медианой медиан:</strong>
+                                Обеспечивает строгую математическую гарантию $O(n \log n)$ в наихудшем случае без вероятностных предположений. Плата за это — необходимость разбиения на пятерки и нахождения медиан, что увеличивает скрытую константу времени.
                             </li>
                         </ul>
                     </section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Если на 100 различных ключах берём точную нижнюю медиану, останутся части длины 49 и 50. Если все ключи равны, обе части пусты.</p>
 
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНО
-                         ===================================================== -->
-                    <div id="sec-extra"></div>
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Выбираем опору алгоритмом медианы медиан. Можно взять саму эту опору или за тот же линейный порядок времени найти точную медиану массива детерминированным выбором.</p>
+<p style="margin-top:8px">Для выбора сортируем пятёрки и рекурсивно ищем медиану их медиан. По три элемента как минимум в половине полных групп лежат с нужной стороны с точностью до округлений. При поиске ранга остаётся ≤ 7n/10 + O(1) элементов. Вместе с вызовом на ⌈n/5⌉ сумма размеров строго меньше n на постоянную долю, так что выбор линеен.</p>
+<p style="margin-top:8px">Разбиваем на три части и сортируем обе строгие части. При точной медиане каждая имеет размер ≤ n/2, при гарантированной опоре ≤ 7n/10 + O(1). Поэтому глубина O(log n). На уровне подмассивы не пересекаются, на выбор и разделение уходит O(n). Худшее время Θ(n log n) с учётом нижней границы сравнений. Для реализации с отдельными буферами достаточно O(n) памяти.</p>
 
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">[Summary] Сводные параметры AVL-дерева</span>
-                        <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px;">
-                            <thead>
-                                <tr style="border-bottom: 1px solid var(--border-color); text-align: left;">
-                                    <th style="padding: 6px 8px;">Критерий</th>
-                                    <th style="padding: 6px 8px;">Значение</th>
-                                    <th style="padding: 6px 8px;">Пояснение</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Инвариант баланса</strong></td>
-                                    <td style="padding: 6px 8px;">$|h_L - h_R| \le 1$</td>
-                                    <td style="padding: 6px 8px;">Жесткий баланс по высоте</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Худшая высота $h$</strong></td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$</strong></td>
-                                    <td style="padding: 6px 8px;">Деревья Фибоначчи $S(h) = F_{h+2} - 1$</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Число поворотов Insert</strong></td>
-                                    <td style="padding: 6px 8px;">$\le 1$</td>
-                                    <td style="padding: 6px 8px;">Один малый или большой поворот</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Число поворотов Erase</strong></td>
-                                    <td style="padding: 6px 8px;">$O(\log n)$</td>
-                                    <td style="padding: 6px 8px;">Может каскадно подниматься к корню</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 6px 8px;"><strong>Время операций</strong></td>
-                                    <td style="padding: 6px 8px;"><strong>$O(\log n)$</strong> строго</td>
-                                    <td style="padding: 6px 8px;">Гарантия worst-case без рандомизации</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </section>
-
-                    <!-- Код на Java++ -->
-                    <section id="sec-code">
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                            <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация AVL-дерева на Java++ (Повороты, Балансировка, Insert, Erase)
-                            </span>
-                        </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">AVLTree</span> {
-    <span class="tok-kw">static class</span> <span class="tok-type">Node</span> {
-        <span class="tok-kw">int</span> key;
-        <span class="tok-kw">int</span> height = <span class="tok-num">1</span>;
-        <span class="tok-type">Node</span> left, right;
-        <span class="tok-func">Node</span>(<span class="tok-kw">int</span> key) { <span class="tok-kw">this</span>.key = key; }
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Какова худшая сложность QuickSort с линейным выбором медианы?</summary><p>Θ(n log n) для сортировки сравнениями.</p></details><details><summary>Почему линейное время выбора не даёт линейного времени сортировки?</summary><p>Сортировка продолжает работу в обеих частях, набирая до логарифма уровней линейной стоимости.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Сортировка с точной медианой · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-com">// Полуинтервал [l,r), k — абсолютный индекс.</span>
+<span class="tok-com">// partition3 возвращает границы блока равных [a,b).</span>
+Pair partition3(<span class="tok-type">int</span>[] x, <span class="tok-type">int</span> l, <span class="tok-type">int</span> r, <span class="tok-type">int</span> p) {
+    <span class="tok-type">int</span> a = l, i = l, b = r;
+    <span class="tok-kw">while</span> (i &lt; b) {
+        <span class="tok-kw">if</span> (x[i] &lt; p) swap(x, a++, i++);
+        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (x[i] &gt; p) swap(x, i, --b);
+        <span class="tok-kw">else</span> ++i;
     }
-
-    <span class="tok-kw">private</span> <span class="tok-type">Node</span> root = <span class="tok-kw">null</span>;
-
-    <span class="tok-kw">private int</span> <span class="tok-func">h</span>(<span class="tok-type">Node</span> n) { <span class="tok-kw">return</span> n == <span class="tok-kw">null</span> ? <span class="tok-num">0</span> : n.height; }
-    <span class="tok-kw">private int</span> <span class="tok-func">bf</span>(<span class="tok-type">Node</span> n) { <span class="tok-kw">return</span> n == <span class="tok-kw">null</span> ? <span class="tok-num">0</span> : <span class="tok-func">h</span>(n.right) - <span class="tok-func">h</span>(n.left); }
-    <span class="tok-kw">private void</span> <span class="tok-func">updateH</span>(<span class="tok-type">Node</span> n) { n.height = <span class="tok-num">1</span> + <span class="tok-type">Math</span>.<span class="tok-func">max</span>(<span class="tok-func">h</span>(n.left), <span class="tok-func">h</span>(n.right)); }
-
-    <span class="tok-com">// Малый правый поворот</span>
-    <span class="tok-kw">private</span> <span class="tok-type">Node</span> <span class="tok-func">rotateRight</span>(<span class="tok-type">Node</span> p) {
-        <span class="tok-type">Node</span> q = p.left;
-        p.left = q.right;
-        q.right = p;
-        <span class="tok-func">updateH</span>(p);
-        <span class="tok-func">updateH</span>(q);
-        <span class="tok-kw">return</span> q;
+    <span class="tok-kw">return</span> Pair(a,b);
+}
+<span class="tok-type">int</span> select(<span class="tok-type">int</span>[] x, <span class="tok-type">int</span> l, <span class="tok-type">int</span> r, <span class="tok-type">int</span> k) {
+    <span class="tok-kw">if</span> (r-l &lt;= <span class="tok-num">5</span>) {
+        insertionSort(x,l,r);
+        <span class="tok-kw">return</span> x[k];
     }
-
-    <span class="tok-com">// Малый левый поворот</span>
-    <span class="tok-kw">private</span> <span class="tok-type">Node</span> <span class="tok-func">rotateLeft</span>(<span class="tok-type">Node</span> q) {
-        <span class="tok-type">Node</span> p = q.right;
-        q.right = p.left;
-        p.left = q;
-        <span class="tok-func">updateH</span>(q);
-        <span class="tok-func">updateH</span>(p);
-        <span class="tok-kw">return</span> p;
+    <span class="tok-type">int</span> count = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = l; i &lt; r; i += <span class="tok-num">5</span>) {
+        <span class="tok-type">int</span> end = min(i+<span class="tok-num">5</span>,r);
+        insertionSort(x,i,end);
+        swap(x,l+count,i+(end-i)/<span class="tok-num">2</span>);
+        ++count;
     }
-
-    <span class="tok-com">// Балансировка узла: восстанавливает |bf| <= 1</span>
-    <span class="tok-kw">private</span> <span class="tok-type">Node</span> <span class="tok-func">balance</span>(<span class="tok-type">Node</span> n) {
-        <span class="tok-func">updateH</span>(n);
-        <span class="tok-kw">if</span> (<span class="tok-func">bf</span>(n) == <span class="tok-num">2</span>) {
-            <span class="tok-kw">if</span> (<span class="tok-func">bf</span>(n.right) &lt; <span class="tok-num">0</span>) {
-                n.right = <span class="tok-func">rotateRight</span>(n.right); <span class="tok-com">// Большой левый поворот</span>
-            }
-            <span class="tok-kw">return</span> <span class="tok-func">rotateLeft</span>(n);
-        }
-        <span class="tok-kw">if</span> (<span class="tok-func">bf</span>(n) == -<span class="tok-num">2</span>) {
-            <span class="tok-kw">if</span> (<span class="tok-func">bf</span>(n.left) &gt; <span class="tok-num">0</span>) {
-                n.left = <span class="tok-func">rotateLeft</span>(n.left);   <span class="tok-com">// Большой правый поворот</span>
-            }
-            <span class="tok-kw">return</span> <span class="tok-func">rotateRight</span>(n);
-        }
-        <span class="tok-kw">return</span> n;
-    }
-
-    <span class="tok-com">// Вставка за O(log n)</span>
-    <span class="tok-kw">void</span> <span class="tok-func">insert</span>(<span class="tok-kw">int</span> key) { root = <span class="tok-func">insertRec</span>(root, key); }
-    <span class="tok-kw">private</span> <span class="tok-type">Node</span> <span class="tok-func">insertRec</span>(<span class="tok-type">Node</span> n, <span class="tok-kw">int</span> key) {
-        <span class="tok-kw">if</span> (n == <span class="tok-kw">null</span>) <span class="tok-kw">return new</span> <span class="tok-type">Node</span>(key);
-        <span class="tok-kw">if</span> (key &lt; n.key) n.left = <span class="tok-func">insertRec</span>(n.left, key);
-        <span class="tok-kw">else if</span> (key &gt; n.key) n.right = <span class="tok-func">insertRec</span>(n.right, key);
-        <span class="tok-kw">return</span> <span class="tok-func">balance</span>(n);
-    }
-
-    <span class="tok-com">// Удаление за O(log n)</span>
-    <span class="tok-kw">void</span> <span class="tok-func">erase</span>(<span class="tok-kw">int</span> key) { root = <span class="tok-func">eraseRec</span>(root, key); }
-    <span class="tok-kw">private</span> <span class="tok-type">Node</span> <span class="tok-func">eraseRec</span>(<span class="tok-type">Node</span> n, <span class="tok-kw">int</span> key) {
-        <span class="tok-kw">if</span> (n == <span class="tok-kw">null</span>) <span class="tok-kw">return null</span>;
-        <span class="tok-kw">if</span> (key &lt; n.key) n.left = <span class="tok-func">eraseRec</span>(n.left, key);
-        <span class="tok-kw">else if</span> (key &gt; n.key) n.right = <span class="tok-func">eraseRec</span>(n.right, key);
-        <span class="tok-kw">else</span> {
-            <span class="tok-kw">if</span> (n.left == <span class="tok-kw">null</span>) <span class="tok-kw">return</span> n.right;
-            <span class="tok-kw">if</span> (n.right == <span class="tok-kw">null</span>) <span class="tok-kw">return</span> n.left;
-            <span class="tok-type">Node</span> succ = n.right;
-            <span class="tok-kw">while</span> (succ.left != <span class="tok-kw">null</span>) succ = succ.left;
-            n.key = succ.key;
-            n.right = <span class="tok-func">eraseRec</span>(n.right, succ.key);
-        }
-        <span class="tok-kw">return</span> <span class="tok-func">balance</span>(n);
-    }
-}</code></pre>
-                    </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-avl-def" class="nav-item nav-def">1. Инвариант AVL</a>
-                        <a href="#sec-height-proof" class="nav-item nav-proof">2. Теорема о высоте</a>
-                        <a href="#sec-rotations" class="nav-item nav-alg">3. Повороты</a>
-                        <a href="#sec-operations" class="nav-item nav-thm">4. Операции</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+    <span class="tok-type">int</span> p = select(x,l,l+count,l+count/<span class="tok-num">2</span>);
+    Pair t = partition3(x,l,r,p);
+    <span class="tok-kw">if</span> (k &lt; t.first) <span class="tok-kw">return</span> select(x,l,t.first,k);
+    <span class="tok-kw">if</span> (k &gt;= t.second) <span class="tok-kw">return</span> select(x,t.second,r,k);
+    <span class="tok-kw">return</span> p;
+}
+<span class="tok-kw">void</span> sort(<span class="tok-type">int</span>[] x, <span class="tok-type">int</span> l, <span class="tok-type">int</span> r) {
+    <span class="tok-kw">if</span> (r-l &lt;= <span class="tok-num">1</span>) <span class="tok-kw">return</span>;
+    <span class="tok-type">int</span> pivot = select(x,l,r,l+(r-l)/<span class="tok-num">2</span>);
+    Pair t = partition3(x,l,r,pivot);
+    sort(x,l,t.first);
+    sort(x,t.second,r);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-det-idea" class="nav-item nav-def">1. Идея детерминированного выбора</a>
+<a href="#sec-topic-0" class="nav-item nav-proof">2. Оценка по уровням для двух вариантов опоры</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">3. Различие между выбором и сортировкой</a>
+<a href="#sec-comparison" class="nav-item nav-geo">4. Сравнение с рандомизированным</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

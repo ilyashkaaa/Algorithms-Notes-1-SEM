@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 03 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 03 • Экзамен по АиСД
                         </div>
-                        <h1>Префиксные суммы и обобщения</h1>
+                        <h1>Вещественный бинарный поиск</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Классические префиксные суммы. Обобщение на обратимые операции (группы) и ассоциативные необратимые операции (полугруппы).
+                            Вещественнозначный бинарный поиск (по ответу). Временная сложность.
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,239 +14,109 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">03</div>
                     </div>
                 </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Что ищем на вещественной оси</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Поиск корня уравнения с тангенсом</a>
+<a href="#sec-topic-2" class="nav-item nav-geo">3. Первые шаги для уравнения</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Доказательство оценки числа итераций</a>
+<a href="#sec-topic-4" class="nav-item nav-alert">5. Два вида деления пополам</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как выбрать точность проверки</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Что ищем на вещественной оси</span>
+<p style="margin-top:8px">В целочисленной задаче после сужения интервала между границами не остаётся других целых. У двух различных вещественных чисел всегда есть середина. Поэтому сразу задаём критерий точности. Пусть множество допустимых значений на $[L_0,R_0]$ непусто и вместе с каждым $x$ содержит все большие значения данного отрезка. Ищем его точную нижнюю грань $x_*$ с абсолютной погрешностью $\varepsilon$.</p>
+<p style="margin-top:8px">Если $P(x)=[x&gt;2]$, наименьшего допустимого числа нет, но граница равна 2. Правая граница поиска даст допустимое приближение. Середина уже не гарантирует истинность предиката, зато её расстояние до ответа не превосходит половины длины финального интервала.</p>
 
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-classic-pref" class="nav-item nav-def">1. Классические суммы</a>
-                        <a href="#sec-group" class="nav-item nav-thm">2. Обратимые операции (Группы)</a>
-                        <a href="#sec-semigroup" class="nav-item nav-alg">3. Полугруппы (без обратного)</a>
-                        <a href="#sec-proof" class="nav-item nav-proof">4. Корректность и свойства</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Поиск корня уравнения с тангенсом</span>
+<p style="margin-top:8px">Рассмотрим $x+\tan x=3$ при $0&lt;x&lt;\pi/2$. Обозначим $f(x)=x+\tan x-3$. На интересующем интервале производная $1+1/\cos^2 x$ положительна, следовательно, функция строго возрастает. Более того, $f(0)=-3$, а при приближении к $\pi/2$ слева функция неограниченно возрастает. Непрерывность даёт существование корня, строгий рост — единственность.</p>
+<p style="margin-top:8px">Формально правая граница $\pi/2$ — предел области определения. Её можно хранить как фиктивную, не подставляя в тангенс. Для численной демонстрации возьмём 1.5, где функция уже положительна. Углы измеряются в радианах. На каждом шаге выбираем $M=(L+R)/2$, проверяем $P(M)=[f(M)\ge0]$.</p>
 
-                <!-- Main Column -->
-                <div class="ticket-main-col">
+</section>
+<section id="sec-topic-2" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Первые шаги для уравнения</span>
+<div class="exam-table"><table><tr><th>L</th><th>R</th><th>M</th><th>Знак f(M)</th><th>Новая граница</th></tr>
+<tr><td>0</td><td>1.5</td><td>0.75</td><td>−</td><td>L = 0.75</td></tr>
+<tr><td>0.75</td><td>1.5</td><td>1.125</td><td>+</td><td>R = 1.125</td></tr>
+<tr><td>0.75</td><td>1.125</td><td>0.9375</td><td>−</td><td>L = 0.9375</td></tr>
+<tr><td>0.9375</td><td>1.125</td><td>1.03125</td><td>−</td><td>L = 1.03125</td></tr>
+</table></div><p style="margin-top:8px">После четырёх шагов корень заключён в $[1.03125,1.125]$. Длина 0.09375 в точности равна $1.5/16$. При каждом шаге по монотонности отбрасываем половину, в которой границы перехода быть не может. При $f(M)=0$ можно вернуть точное решение сразу.</p>
 
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
+</section>
+<section id="sec-topic-3" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Доказательство] Доказательство оценки числа итераций</span>
+<p style="margin-top:8px">При точной арифметике $R_k-L_k=(R_0-L_0)2^{-k}$. Требование $R_k-L_k\le\varepsilon$ равносильно $2^k\ge (R_0-L_0)/\varepsilon$. Для строгого знака в условии остановки может понадобиться ещё один шаг при точном равенстве. Поэтому явно оговариваем, что ответ с погрешностью ровно $\varepsilon$ подходит.</p>
+<p style="margin-top:8px">Если цена вызова предиката $T_P$, затраты равны $O(1+k(1+T_P))$, сверх проверки нужно $O(1)$ памяти. Для приближения по значению функции условие иное. Например, у $f(x)=10^6(x-1)$ ошибка по аргументу $10^{-4}$ даст невязку 100. Абсолютная точность по корню и малость невязки требуют разных обоснований.</p>
 
-                    <!-- 1. Классические префиксные суммы -->
-                    <section id="sec-classic-pref" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Определение] Классические префиксные суммы</span>
-                        <p>
-                            Пусть дан числовой массив $A[0 \dots n-1]$. Массив <strong>префиксных сумм</strong> $P[0 \dots n]$ размера $n+1$ определяется соотношением:
-                        </p>
-                        $$P[0] = 0, \qquad P[k] = \sum_{i=0}^{k-1} A[i] \quad (1 \le k \le n)$$
-                        <p style="margin-top: 8px;">
-                            <strong>Построение (за один проход за $O(n)$):</strong>
-                            $$P[k] = P[k-1] + A[k-1]$$
-                        </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Ответ на запрос суммы на подотрезке $[L, R]$ за $O(1)$:</strong>
-                            $$\sum_{i=L}^{R} A[i] = P[R+1] - P[L]$$
-                        </p>
-                    </section>
+</section>
+<section id="sec-topic-4" class="vcard vcard-alert">
+<span class="vcard-title-pill">[Важно] Два вида деления пополам</span>
+<p style="margin-top:8px">Для непрерывной функции с концами противоположных знаков можно сохранять смену знака и без монотонности. Это метод бисекции, позволяющий приблизить некоторый корень. Если функция пересекает ноль несколько раз, обычная бисекция не обязана найти самый левый. Для поиска первого допустимого ответа нужна монотонность предиката.</p>
+<p style="margin-top:8px">Машинная середина двух соседних представимых чисел может округлиться к одному из них. В такой ситуации повтор того же шага бессмысленен. Возвращаем интервал и признак достижения запрошенной точности либо выбираем более точный тип.</p>
 
-                    <!-- Идея вычитания префиксов -->
-                    <div class="vcard vcard-geo">
-                        <span class="vcard-title-pill">♦ Геометрическая идея принципа включений-исключений</span>
-                        <p style="font-size: 13.5px;">
-                            Сумма на подотрезке $[L, R]$ представляет собой разность двух вложенных префиксов: префикса длины $R+1$ (включает всё от начала до $R$) за вычетом лишнего начального префикса длины $L$ (включает элементы от $0$ до $L-1$).
-                        </p>
-                    </div>
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для x + tan x = 3 берём [0, 1.5] в радианах. Функция здесь непрерывна и строго возрастает, значения по разные стороны от 3. Для ε = 10⁻⁶ достаточно 21 шага. Точка π/2 в область определения тангенса не входит.</p>
 
-                    <!-- 2. Обобщение на обратимую операцию (Группы) -->
-                    <section id="sec-group" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Теорема] Обобщение на произвольную обратимую операцию (Алгебраическая группа)</span>
-                        <p>
-                            Пусть на множестве $G$ задана бинарная операция $\circ$, образующая <strong>группу</strong> $\langle G, \circ, e, ^{-1} \rangle$:
-                        </p>
-                        <ol style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>Ассоциативность:</strong> $(a \circ b) \circ c = a \circ (b \circ c)$.</li>
-                            <li><strong>Нейтральный элемент $e$:</strong> $\forall a \in G \implies a \circ e = e \circ a = a$.</li>
-                            <li><strong>Обратимость:</strong> $\forall a \in G \; \exists a^{-1} \in G$ такой, что $a \circ a^{-1} = a^{-1} \circ a = e$.</li>
-                        </ol>
-                        <p style="margin-top: 10px;">
-                            Определим массив префиксных произведений:
-                            $$P[0] = e, \qquad P[k] = P[k-1] \circ A[k-1] = A[0] \circ A[1] \circ \dots \circ A[k-1]$$
-                        </p>
-                        <p style="margin-top: 8px;">
-                            Тогда результат на отрезке $[L, R]$ вычисляется за $O(1)$ через умножение на обратный элемент:
-                            $$\prod_{i=L}^R A[i] = (P[L])^{-1} \circ P[R+1]$$
-                        </p>
-                        <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 13px;">
-                            <strong>Важнейшие примеры групп:</strong>
-                            <ul style="margin-left: 18px; margin-top: 4px;">
-                                <li><strong>Побитовый XOR ($\oplus$):</strong> Обратным к $x$ является сам элемент $x$ ($x \oplus x = 0$). Запрос XOR на отрезке $[L, R]$: $P[R+1] \oplus P[L]$ за $O(1)$.</li>
-                                <li><strong>Умножение по модулю простого числа $p$ в $\mathbb{F}_p^*$:</strong> Обратный элемент вычисляется за $O(\log p)$ через МТФ: $x^{-1} = x^{p-2} \pmod p$.</li>
-                            </ul>
-                        </div>
-                    </section>
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Как выбрать точность проверки</span>
+<p style="margin-top:8px">Пусть ищем $\sqrt2$ как границу предиката $x^2\ge2$ на промежутке $[0,2]$. Предикат монотонен здесь, хотя на всей вещественной оси условие выполняется и на отрицательном луче. После 10 проверок интервал имеет длину $2/1024$. Возврат середины гарантирует ошибку не больше $1/1024$, то есть меньше $10^{-3}$. Возврат правой границы при тех же десяти проверках такой гарантии из одной длины не даёт.</p>
+<p style="margin-top:8px">Если в задаче требуется гарантированно допустимое значение, например минимальный радиус покрытия, нельзя заменять правый конец серединой только ради выигрыша в точности. Либо возвращаем допустимый конец и делаем дополнительный шаг, либо независимо проверяем найденную середину.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Ищем границу монотонного предиката на [L,R] с абсолютной точностью ε &gt; 0. Для возрастающей непрерывной функции с f(L) &lt; 0 ≤ f(R) предикат f(x) ≥ 0 позволяет найти корень.</p>
+<p style="margin-top:8px">При истинном P(mid) сдвигаем R к середине, иначе сдвигаем L. После сужения до длины ε правая граница отстоит от искомой не более чем на ε. Для строгого предиката граница может сама не удовлетворять условию.</p>
+<p style="margin-top:8px">Через k шагов длина равна D/2ᵏ, где D — начальная длина. Нужно max(0, ⌈log₂(D/ε)⌉) проверок в точной арифметике. Время равно числу проверок, умноженному на их стоимость, плюс O(1). В машинной арифметике прерываем цикл, если середина совпала с концом.</p>
 
-                    <!-- 3. Обобщение на произвольную ассоциативную операцию (Полугруппы) -->
-                    <section id="sec-semigroup" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Алгоритмы] Обобщение на необратимые ассоциативные операции (Полугруппы)</span>
-                        <p>
-                            Если операция $\circ$ ассоциативна, но <strong>необратима</strong> (полугруппа $\langle S, \circ \rangle$, например $\min, \max, \gcd$, умножение прямоугольных матриц), то «вычесть» префикс невозможно.
-                        </p>
-                        <p style="margin-top: 8px;">
-                            Для вычисления запросов на подотрезках применяются следующие методы:
-                        </p>
-                        <ul style="margin-left: 20px; margin-top: 4px;">
-                            <li style="margin-bottom: 8px;">
-                                <strong>Случай 1: Операция идемпотентна ($x \circ x = x$, например $\min, \max, \gcd$):</strong>
-                                <br>Применяется структура <strong>Sparse Table (Разреженная таблица)</strong>: предподсчет за $O(n \log n)$, ответ на любой запрос за $O(1)$ через объединение двух перекрывающихся подотрезков длины $2^k$.
-                            </li>
-                            <li style="margin-bottom: 8px;">
-                                <strong>Случай 2: Общая полугруппа (не идемпотентна, например умножение матриц):</strong>
-                                <br>Применяется <strong>Дерево отрезков (Segment Tree)</strong>: построение за $O(n)$, ответ на запрос на произвольном отрезке $[L, R]$ за $O(\log n)$.
-                            </li>
-                            <li>
-                                <strong>Случай 3: Блочные префиксы и суффиксы (корневая эвристика):</strong>
-                                <br>Массив разбивается на блоки размера $B = \sqrt{n}$. Для каждого блока считаются префиксные и суффиксные произведения: $pref[i]$ и $suff[i]$. Запрос, пересекающий границы блоков, вычисляется комбинированием суффикса левого блока, промежуточных блоков и префикса правого блока:
-                                $$A[L \dots R] = suff[L] \circ (\text{полные блоки}) \circ pref[R]$$
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- 4. Корректность и свойства -->
-                    <section id="sec-proof" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">[Доказательство] Корректность вычисления через обратный элемент</span>
-                        <p>
-                            Докажем, что $(P[L])^{-1} \circ P[R+1] = A[L] \circ \dots \circ A[R]$.
-                        </p>
-                        <p style="margin-top: 6px;">
-                            По определению: $P[R+1] = A[0] \circ \dots \circ A[L-1] \circ A[L] \circ \dots \circ A[R] = P[L] \circ \left(\prod_{i=L}^R A[i]\right)$.
-                        </p>
-                        <p style="margin-top: 6px;">
-                            Домножим обе части равенства слева на $(P[L])^{-1}$:
-                            $$(P[L])^{-1} \circ P[R+1] = (P[L])^{-1} \circ \left( P[L] \circ \prod_{i=L}^R A[i] \right)$$
-                            В силу ассоциативности переставим скобки:
-                            $$(P[L])^{-1} \circ P[R+1] = \left( (P[L])^{-1} \circ P[L] \right) \circ \prod_{i=L}^R A[i] = e \circ \prod_{i=L}^R A[i] = \prod_{i=L}^R A[i] \quad \blacksquare$$
-                        </p>
-                    </section>
-
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНЫЕ МАТЕРИАЛЫ К БИЛЕТУ
-                         ===================================================== -->
-
-                    <div id="sec-extra" class="extra-divider-banner">
-                        <div style="font-size: 11px; font-weight: 800; color: #ea580c; text-transform: uppercase; letter-spacing: 0.5px;">
-                            Часть II: Дополнительные материалы к билету
-                        </div>
-                        <div style="font-size: 16px; font-weight: 800; color: var(--text-primary); margin-top: 2px;">
-                            Summary билета и реализация на Java++
-                        </div>
-                    </div>
-
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">★ Summary билета (ключевые факты)</span>
-                        <ul style="margin-left: 20px;">
-                            <li style="margin-bottom: 8px;">
-                                <strong>Сравнительная таблица структур для запросов на подотрезках:</strong>
-                                <div style="overflow-x: auto; margin-top: 6px;">
-                                    <table style="width: 100%; font-size: 12px; border-collapse: collapse; text-align: left;">
-                                        <thead>
-                                            <tr style="border-bottom: 1.5px solid var(--border-color); color: var(--text-muted);">
-                                                <th style="padding: 6px 8px;">Алгебраическая структура</th>
-                                                <th style="padding: 6px 8px;">Примеры операций</th>
-                                                <th style="padding: 6px 8px;">Метод решения</th>
-                                                <th style="padding: 6px 8px;">Время запроса</th>
-                                                <th style="padding: 6px 8px;">Время построения</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">Абелева группа</td>
-                                                <td style="padding: 6px 8px;">$+, \oplus$ (XOR)</td>
-                                                <td style="padding: 6px 8px;">Префиксные суммы</td>
-                                                <td style="padding: 6px 8px;">$O(1)$</td>
-                                                <td style="padding: 6px 8px;">$O(n)$</td>
-                                            </tr>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">Идемпотентная полугруппа</td>
-                                                <td style="padding: 6px 8px;">$\min, \max, \gcd$</td>
-                                                <td style="padding: 6px 8px;">Sparse Table</td>
-                                                <td style="padding: 6px 8px;">$O(1)$</td>
-                                                <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                            </tr>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">Произвольная полугруппа</td>
-                                                <td style="padding: 6px 8px;">Умножение матриц</td>
-                                                <td style="padding: 6px 8px;">Дерево отрезков</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$</td>
-                                                <td style="padding: 6px 8px;">$O(n)$</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- Реализация на Java++ -->
-                    <section id="sec-code">
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                            <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация префиксных сумм и префиксного XOR на Java++
-                            </span>
-                        </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">PrefixSum</span> {
-    <span class="tok-kw">long</span>[] pref;
-
-    <span class="tok-type">PrefixSum</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> n) {
-        pref = <span class="tok-kw">new</span> <span class="tok-kw">long</span>[n + <span class="tok-num">1</span>];
-        pref[<span class="tok-num">0</span>] = <span class="tok-num">0</span>;
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) {
-            pref[i + <span class="tok-num">1</span>] = pref[i] + arr[i]; <span class="tok-com">// O(n) построение</span>
-        }
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Какова длина интервала после k делений пополам?</summary><p>D/2ᵏ, где D — начальная длина интервала в точной арифметике.</p></details><details><summary>Нужна ли непрерывность для поиска границы предиката?</summary><p>Хватает монотонности и подходящих границ. Непрерывность нужна для гарантии корня по смене знака.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Бинпоиск с контролем достигнутой точности · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>Result boundary(<span class="tok-type">double</span> l, <span class="tok-type">double</span> r, <span class="tok-type">double</span> eps) {
+    require(l &lt; r &amp;&amp; eps &gt; <span class="tok-num">0</span>);
+    require(!ok(l) &amp;&amp; ok(r));
+    <span class="tok-kw">while</span> (r - l &gt; eps) {
+        <span class="tok-type">double</span> m = l + (r-l)/<span class="tok-num">2</span>;
+        <span class="tok-kw">if</span> (m == l || m == r)
+            <span class="tok-kw">return</span> Result(l, r, false);
+        <span class="tok-kw">if</span> (ok(m)) r = m;
+        <span class="tok-kw">else</span> l = m;
     }
-
-    <span class="tok-com">// Сумма на отрезке [l, r] за O(1)</span>
-    <span class="tok-kw">long</span> <span class="tok-func">query</span>(<span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
-        <span class="tok-kw">return</span> pref[r + <span class="tok-num">1</span>] - pref[l];
-    }
+    <span class="tok-kw">return</span> Result(l, r, true);
 }
-
-<span class="tok-kw">class</span> <span class="tok-type">PrefixXor</span> {
-    <span class="tok-kw">int</span>[] pref;
-
-    <span class="tok-type">PrefixXor</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> n) {
-        pref = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[n + <span class="tok-num">1</span>];
-        pref[<span class="tok-num">0</span>] = <span class="tok-num">0</span>;
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) {
-            pref[i + <span class="tok-num">1</span>] = pref[i] ^ arr[i];
-        }
-    }
-
-    <span class="tok-com">// XOR на отрезке [l, r] за O(1)</span>
-    <span class="tok-kw">int</span> <span class="tok-func">query</span>(<span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
-        <span class="tok-kw">return</span> pref[r + <span class="tok-num">1</span>] ^ pref[l];
-    }
-}</code></pre>
-                    </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-classic-pref" class="nav-item nav-def">1. Префиксные суммы</a>
-                        <a href="#sec-group" class="nav-item nav-thm">2. Обратимые (Группы)</a>
-                        <a href="#sec-semigroup" class="nav-item nav-alg">3. Полугруппы</a>
-                        <a href="#sec-proof" class="nav-item nav-proof">4. Доказательство</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+<span class="tok-type">bool</span> ok(<span class="tok-type">double</span> x) {
+    <span class="tok-kw">return</span> x + tan(x) &gt;= <span class="tok-num">3</span>;
+}
+Result solve() {
+    <span class="tok-kw">return</span> boundary(<span class="tok-num">0</span>.<span class="tok-num">0</span>, <span class="tok-num">1</span>.<span class="tok-num">5</span>, 1e-<span class="tok-num">6</span>);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Что ищем на вещественной оси</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Поиск корня уравнения с тангенсом</a>
+<a href="#sec-topic-2" class="nav-item nav-geo">3. Первые шаги для уравнения</a>
+<a href="#sec-topic-3" class="nav-item nav-proof">4. Доказательство оценки числа итераций</a>
+<a href="#sec-topic-4" class="nav-item nav-alert">5. Два вида деления пополам</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как выбрать точность проверки</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

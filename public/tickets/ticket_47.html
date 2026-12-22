@@ -1,0 +1,125 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 47 • Экзамен по АиСД
+                        </div>
+                        <h1>Выпуклая оболочка и алгоритм Грехема</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Выпуклая оболочка. Алгоритм Грехема.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">47</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Полярный порядок</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Равные углы и стек</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Инвариант стека</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Когда приходится снимать сразу две вершины</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Стоимость вложенного цикла</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Случай последнего полярного луча</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Полярный порядок</span>
+<p style="margin-top:8px">Выпуклая оболочка — наименьшее выпуклое множество, содержащее заданные точки. Будем получать вершины его границы против часовой стрелки. Выбираем минимальную по паре $(y,x)$ точку $p_0$. Через неё проходит горизонтальная опорная прямая. Слева от неё на этой горизонтали точек нет, поэтому сама она крайняя.</p>
+<p style="margin-top:8px">Рассмотрим углы относительно положительной полуоси $Ox$. Все ненулевые векторы $p_i-p_0$ лежат в диапазоне $[0,\pi)$. Для двух таких векторов $u,v$ знак $[u,v]$ совпадает со знаком разности углов $\arg v-\arg u$, поскольку $[u,v]=|u||v|\sin(\arg v-\arg u)$.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Равные углы и стек</span>
+<p style="margin-top:8px">Убираем копии начальной точки, остальные сортируем по возрастанию угла. Внутри одного луча сортируем по квадрату расстояния от начала. Можно сразу оставить на луче только дальнюю точку. Любая ближняя выражается выпуклой комбинацией дальней и $p_0$, поэтому никогда не будет нужна среди крайних вершин. Далее считаем, что такая фильтрация сделана.</p>
+<p style="margin-top:8px">Начинаем со стека, содержащего $p_0$. Пусть $A,B$ — две последние точки, $C$ — новая. Пока $[B-A,C-B]\le0$, снимаем $B$ и проверяем новую пару. При размере стека меньше двух проверять нечего. После цикла добавляем $C$. На каждой итерации сохраняется порядок полярных углов.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Инвариант стека</span>
+<p style="margin-top:8px">После обработки очередной точки стек даёт цепь оболочки уже обработанного сектора от $p_0$ до последней точки. Последняя точка лежит на крайнем луче сектора, поэтому её пока нельзя пропустить. Если новый поворот правый, то $B$ лежит между лучами $p_0 A$ и $p_0 C$ и по ту же сторону от $AC$, что и $p_0$. Следовательно, $B$ попадает в треугольник $p_0AC$. При нулевом повороте она лежит на отрезке $AC$.</p>
+<p style="margin-top:8px">Удаление такой вершины не меняет выпуклую оболочку обработанных точек вместе с новой. Продолжаем, пока последняя сторона не станет опорной. Более ранняя часть цепи сохраняет левые повороты. Вместе с крайними лучами сектора это даёт выпуклый многоугольник, содержащий обработанные точки. После последнего шага замыкаем цепь в $p_0$.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Когда приходится снимать сразу две вершины</span>
+<p style="margin-top:8px">Возьмём начало $O=(0,0)$ и отсортированные точки $A=(4,0)$, $B=(3,2)$, $C=(2,3)$, $D=(0,7)$. Сначала $[B-A,C-B]=1$, поэтому $C$ попадает в стек. При поступлении $D$ ситуация меняется.</p>
+<div class="exam-table"><table><tr><th>Тройка</th><th>Знак или значение</th><th>Действие</th></tr>
+<tr><td>B, C, D</td><td>−2</td><td>Снимаем C</td></tr>
+<tr><td>A, B, D</td><td>1</td><td>Оставляем B</td></tr>
+</table></div><p style="margin-top:8px">В этом наборе удаляется только одна вершина. Если поднять последнюю точку до $(0,9)$, то первое произведение станет $-4$, а второе $-1$. Придётся удалить и $C$, и $B$. В новом стеке $O,A,D$ все повороты положительны. Единственная проверка вместо цикла оставила бы вогнутый угол.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Стоимость вложенного цикла</span>
+<p style="margin-top:8px">Сортировка стоит $O(n\log n)$, обход — $O(n)$. При каждом успешном выполнении тела внутреннего цикла размер стека уменьшается. Удалённая точка больше не рассматривается, поэтому суммарное число удалений ограничено числом добавлений. Неуспешная проверка выполняется не более одного раза на очередной элемент. Под стек и копию массива нужно $O(n)$ памяти.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Из точек (0,0), (1,0), (2,0), (2,2), (0,2) при добавлении (2,0) снимаем (1,0). В результате остаются углы квадрата.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Случай последнего полярного луча</span>
+<p style="margin-top:8px">Если несколько точек имеют максимальный угол, то они могут встретиться уже в конце отсортированного списка. Например, при начале $(0,0)$ точки $(0,1),(0,2),(0,3)$ лежат на последнем вертикальном луче. Все они принадлежат одной стороне. Для выдачи только углов достаточно оставить $(0,3)$.</p>
+<p style="margin-top:8px">Если требуется перечислить все точки границы, предварительную фильтрацию делать нельзя. На последнем луче при замыкании обхода мы движемся к началу, поэтому там граничные точки должны идти от дальней к ближней. Простая замена нестрогого знака поворота на строгий без изменения обработки лучей не решает эту другую задачу.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Ищем крайние вершины минимального выпуклого множества, содержащего вход. Убираем дубликаты. Берём нижнюю точку p с наименьшим x при равенстве высот.</p>
+<p style="margin-top:8px">Сортируем остальные точки по полярному углу вокруг p, при равенстве по возрастанию расстояния. Для сравнения достаточно знака косого произведения, поскольку направления лежат в одной полуплоскости. Начинаем стек с p. Перед добавлением q, пока есть две вершины и orient(предпоследняя, последняя, q) ≤ 0, снимаем последнюю.</p>
+<p style="margin-top:8px">При правом повороте удаляемая точка лежит внутри или на границе треугольника из p, предыдущей и новой точек. При равном угле остаётся дальняя. Стек хранит выпуклую цепь обработанного сектора. После прохода она замыкается через p. Каждая точка добавлена и снята не более одного раза, проход O(n), сортировка O(n log n), память O(n).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Как выбирается начальная точка в алгоритме Грехема?</summary><p>Точка с наименьшей ординатой, при равенстве — с наименьшей абсциссой.</p></details><details><summary>Почему нужен цикл удаления, а не одно условие?</summary><p>После снятия вершины может обнаружиться ещё один неверный поворот с новой точкой.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Сортировка с фильтрацией лучей · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>List&lt;<span class="tok-type">Point</span>&gt; graham(<span class="tok-type">Point</span>[] a) {
+    <span class="tok-kw">if</span> (a.length == <span class="tok-num">0</span>) <span class="tok-kw">return</span> {};
+    <span class="tok-type">Point</span> o = minByYX(a);
+    List&lt;<span class="tok-type">Point</span>&gt; p = filter(a, x -&gt; x != o);
+    sort(p, (x,y) -&gt; {
+        <span class="tok-type">Wide</span> z = cross(x-o,y-o);
+        <span class="tok-kw">if</span> (z != <span class="tok-num">0</span>) <span class="tok-kw">return</span> z &gt; <span class="tok-num">0</span>;
+        <span class="tok-kw">return</span> norm2(x-o) &lt; norm2(y-o);
+    });
+    List&lt;<span class="tok-type">Point</span>&gt; rays = {};
+    <span class="tok-kw">for</span> (<span class="tok-type">Point</span> x : p) {
+        <span class="tok-kw">if</span> (!rays.empty() &amp;&amp; cross(rays.back()-o,x-o) == <span class="tok-num">0</span>)
+            rays.popBack();
+        rays.pushBack(x);
+    }
+    List&lt;<span class="tok-type">Point</span>&gt; s = {o};
+    <span class="tok-kw">for</span> (<span class="tok-type">Point</span> x : rays) {
+        <span class="tok-kw">while</span> (s.size() &gt;= <span class="tok-num">2</span> &amp;&amp; orient(s[-<span class="tok-num">2</span>],s[-<span class="tok-num">1</span>],x) &lt;= <span class="tok-num">0</span>)
+            s.popBack();
+        s.pushBack(x);
+    }
+    <span class="tok-kw">return</span> s; <span class="tok-com">// [-1] — последний, [-2] — предпоследний</span>
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Полярный порядок</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Равные углы и стек</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Инвариант стека</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Когда приходится снимать сразу две вершины</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Стоимость вложенного цикла</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Случай последнего полярного луча</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

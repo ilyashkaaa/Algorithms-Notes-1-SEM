@@ -1,0 +1,130 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 48 • Экзамен по АиСД
+                        </div>
+                        <h1>Выпуклая оболочка через огибающие</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Выпуклая оболочка. Построение через огибающие.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">48</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Верхняя и нижняя огибающие</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Два стека после одной сортировки</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему удаление вершины безопасно</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Пример построения двух цепей</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Анализ времени</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Горизонтальные и вертикальные стороны</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Верхняя и нижняя огибающие</span>
+<p style="margin-top:8px">Рассмотрим вертикальную прямую с фиксированной абсциссой. Её пересечение с выпуклым множеством само выпукло, поэтому для ограниченной замкнутой оболочки это отрезок, одна точка или пустое множество. Верхние и нижние концы таких сечений дают две ломаные. Верхнюю называют верхней огибающей, нижнюю — нижней. На крайней абсциссе может понадобиться вертикальное ребро.</p>
+<p style="margin-top:8px">Рёбра классифицируют по углу при положительном обходе. У верхней цепи направления попадают в $[\pi/2,3\pi/2)$, остальные принадлежат нижней. Полуоткрытая граница распределяет вертикальные стороны между цепями однозначно. При реализации через лексикографические концы удобно явно зафиксировать, в какой последовательности мы идём.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Два стека после одной сортировки</span>
+<p style="margin-top:8px">Сортируем по паре $(x,y)$ и удаляем соседние копии. Первую точку записываем в оба стека. Добавляем каждую следующую точку в обе цепи слева направо. Для нижней цепи, пока последние две вершины вместе с новой дают правый или нулевой поворот, удаляем вершину стека. Для верхней меняем знак, поскольку при таком же направлении движения цепь должна поворачивать вправо.</p>
+<p style="margin-top:8px">Вариант с одной процедурой использует прямой проход для нижней и обратный для верхней цепи. При смене направления обхода меняется знак поворота, поэтому условие удаления в двух вызовах совпадает. В результате получаем уже ориентированные части границы и соединяем их без повторения общих концов.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Почему удаление вершины безопасно</span>
+<p style="margin-top:8px">Пусть $A,B,C$ идут по возрастанию $x$. Если $[B-A,C-B]\le0$, то $B$ лежит на хорде $AC$ или выше неё. При абсциссе $B$ на отрезке $AC$ уже имеется точка не выше $B$. Следовательно, $B$ не может быть необходимой вершиной нижней цепи. Выше хорды она ещё может принадлежать верхней огибающей, поэтому стеки обрабатываются независимо.</p>
+<p style="margin-top:8px">Для различных абсцисс тот же тест выражает строгое возрастание угловых коэффициентов нижней цепи. Новое ребро заменяет удалённую часть цепи более низкой хордой. Все ранее пройденные точки остаются на ней или над ней. После восстановления поворотов получаем нижнюю выпуклую цепь. Для одинаковых абсцисс используем косые произведения без деления на нуль, а лексикографический порядок задаёт последовательность вертикальных точек.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Пример построения двух цепей</span>
+<p style="margin-top:8px">Пусть после сортировки получили $A=(0,0)$, $B=(1,2)$, $C=(2,-1)$, $D=(3,2)$ и $E=(4,0)$. Ведём оба стека слева направо.</p>
+<div class="exam-table"><table><tr><th>Шаг</th><th>Нижняя</th><th>Верхняя</th></tr>
+<tr><td>A</td><td>A</td><td>A</td></tr>
+<tr><td>B</td><td>AB</td><td>AB</td></tr>
+<tr><td>C</td><td>AC</td><td>ABC</td></tr>
+<tr><td>D</td><td>ACD</td><td>ABD</td></tr>
+<tr><td>E</td><td>ACE</td><td>ABDE</td></tr>
+</table></div><p style="margin-top:8px">Склеиваем $A,C,E$ с развёрнутыми внутренними вершинами верхней цепи $D,B$. Получается $A,C,E,D,B$. Если при склейке повторить $E$, появится ребро нулевой длины, что помешает последующим геометрическим проверкам.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Анализ времени</span>
+<p style="margin-top:8px">Каждая исходная точка входит в каждый стек один раз и удаляется из него не более одного раза. Обе цепи строятся за $O(n)$ после сортировки и занимают $O(n)$ памяти. Если вход уже дан в лексикографическом порядке, полное построение линейно. При полностью вертикальном наборе остаются нижний и верхний концы, как и для любого коллинеарного входа.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">При точках (0,0), (1,1), (2,0) нижняя цепь соединяет концы напрямую, верхняя проходит через (1,1). Для одной точки возвращаем её отдельно, для коллинеарного набора остаются крайние.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Горизонтальные и вертикальные стороны</span>
+<p style="margin-top:8px">Пусть вход состоит из углов прямоугольника и середин всех четырёх сторон. При лексикографической сортировке левая вертикаль проходится снизу вверх. В нижнем стеке её промежуточные точки удалятся при появлении точки с большей абсциссой. В верхнем стеке останутся только её два конца, поскольку промежуточные точки создают нулевой поворот.</p>
+<p style="margin-top:8px">Аналогично обрабатывается правая вертикаль. Если нужны только крайние вершины, готовый результат содержит ровно четыре угла. Для проверки при реализации полезно отдельно подать уже отсортированный набор, перевёрнутый порядок, дубликаты углов и полностью коллинеарные данные.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Граница выпуклой оболочки, то есть минимального выпуклого множества с заданными точками, распадается на верхнюю и нижнюю цепи между крайними точками. Их можно построить монотонным проходом Эндрю.</p>
+<p style="margin-top:8px">Сортируем точки по x, затем по y, удаляем повторы. Строим нижнюю цепь слева направо. Перед добавлением точки удаляем вершины со стека, пока последняя тройка даёт неположительную ориентацию. Для верхней идём в обратном порядке с тем же правилом.</p>
+<p style="margin-top:8px">При неверном повороте средняя точка лежит на хорде или выше неё, поэтому не нужна нижней границе. После удаления всех таких точек цепь выпукла и все пройденные точки лежат на ней или выше. Для верхней рассуждение симметрично. Склеиваем цепи, отбросив последний элемент каждой во избежание повторов. Сортировка O(n log n), проходы O(n), память O(n).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Какие цепи составляют границу оболочки при построении через огибающие?</summary><p>Верхняя и нижняя цепи между лексикографически крайними точками.</p></details><details><summary>Чем отличается сортировка от алгоритма Грехема?</summary><p>Здесь достаточно лексикографического порядка координат, затем выполняются два прохода.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Общий проход для обеих огибающих · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>List&lt;<span class="tok-type">Point</span>&gt; chain(List&lt;<span class="tok-type">Point</span>&gt; p) {
+    List&lt;<span class="tok-type">Point</span>&gt; s = {};
+    <span class="tok-kw">for</span> (<span class="tok-type">Point</span> x : p) {
+        <span class="tok-kw">while</span> (s.size() &gt;= <span class="tok-num">2</span>) {
+            <span class="tok-type">int</span> k = s.size();
+            <span class="tok-kw">if</span> (orient(s[k-<span class="tok-num">2</span>], s[k-<span class="tok-num">1</span>], x) &gt; <span class="tok-num">0</span>) <span class="tok-kw">break</span>;
+            s.popBack();
+        }
+        s.pushBack(x);
+    }
+    <span class="tok-kw">return</span> s;
+}
+
+List&lt;<span class="tok-type">Point</span>&gt; hull(List&lt;<span class="tok-type">Point</span>&gt; p) {
+    sortByXY(p);
+    eraseAdjacentDuplicates(p);
+    <span class="tok-kw">if</span> (p.size() &lt;= <span class="tok-num">1</span>) <span class="tok-kw">return</span> p;
+    List&lt;<span class="tok-type">Point</span>&gt; lower = chain(p);
+    reverse(p);
+    List&lt;<span class="tok-type">Point</span>&gt; upper = chain(p);
+    lower.popBack(); <span class="tok-com">// правый конец уже есть в upper</span>
+    upper.popBack(); <span class="tok-com">// левый конец уже есть в lower</span>
+    lower.appendAll(upper);
+    <span class="tok-kw">return</span> lower;
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Верхняя и нижняя огибающие</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Два стека после одной сортировки</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему удаление вершины безопасно</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Пример построения двух цепей</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Анализ времени</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Горизонтальные и вертикальные стороны</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

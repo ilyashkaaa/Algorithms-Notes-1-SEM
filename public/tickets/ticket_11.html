@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 11 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 11 • Экзамен по АиСД
                         </div>
-                        <h1>Поиск порядковой статистики (Quick Select)</h1>
+                        <h1>Списки, стек, очередь и дек</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Определение $k$-й порядковой статистики. Рандомизированный алгоритм Quick Select. Оценка времени работы: среднее $O(n)$ и худшее $O(n^2)$. Итеративная реализация с $O(1)$ доп. памяти.
+                            Линейные контейнеры. Односвязный и двусвязный списки. Стек, очередь, дек (через списки и через кольцевой буфер).
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,241 +14,170 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">11</div>
                     </div>
                 </div>
-
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-stat-def" class="nav-item nav-def">1. Порядковая статистика</a>
-                        <a href="#sec-qselect-alg" class="nav-item nav-alg">2. Алгоритм Quick Select</a>
-                        <a href="#sec-complexity" class="nav-item nav-thm">3. Временная сложность (б/д)</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-geometric-intuition" class="nav-subitem nav-proof">– Интуиция $O(n)$ (Прогрессия)</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
-
-                <!-- Main Column -->
-                <div class="ticket-main-col">
-
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
-
-                    <!-- 1. Определение порядковой статистики -->
-                    <section id="sec-stat-def" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Определение] $k$-я порядковая статистика и медиана</span>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-linked-lists" class="nav-item nav-def">1. Связные списки</a>
+<a href="#sec-adapters" class="nav-item nav-alg">2. Стек, очередь, дек</a>
+<a href="#sec-ring-buffer" class="nav-item nav-geo">3. Кольцевой буфер</a>
+<a href="#sec-topic-0" class="nav-item nav-alg">4. Удаление узла без потери связей</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">5. Стек, очередь и дек на одном буфере</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">6. Расширение кольца и блочная реализация</a>
+<a href="#sec-example" class="nav-item nav-geo">7. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-linked-lists" class="vcard vcard-def">
+                        <span class="vcard-title-pill">[Определение] Односвязный и двусвязный списки</span>
                         <p>
-                            <strong>$k$-я порядковая статистика ($k$-th Order Statistic)</strong> массива $A[0 \dots n-1]$ — это элемент, который оказался бы на $k$-й позиции ($0 \le k < n$), если бы массив был отсортирован в порядке неубывания.
+                            <strong>Связный список</strong> — динамическая структура данных, состоящая из узлов (Nodes), каждый из которых содержит полезную нагрузку и указатели на соседние узлы в динамической памяти.
                         </p>
-                        <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li>При $k = 0$ — минимальный элемент массива ($O(n)$ линейным сканированием).</li>
-                            <li>При $k = n - 1$ — максимальный элемент массива ($O(n)$ линейным сканированием).</li>
-                            <li>При $k = \lfloor n / 2 \rfloor$ — <strong>медиана массива</strong>.</li>
-                        </ul>
-                        <p style="margin-top: 8px;">
-                            <strong>Тривиальный подход:</strong> Отсортировать массив целиком (MergeSort или HeapSort) за $O(n \log n)$ и вернуть $A[k]$. Задача: научиться находить произвольную $k$-ю порядковую статистику быстрее, за <strong>линейное время $O(n)$</strong>.
-                        </p>
-                    </section>
-
-                    <!-- 2. Алгоритм Quick Select -->
-                    <section id="sec-qselect-alg" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Алгоритм] Рандомизированный алгоритм Quick Select</span>
-                        <p>
-                            Идея опирается на процедуру $\mathrm{Partition}$ из быстрой сортировки, но в отличие от нее, <strong>рекурсия спускается только в одну ветвь</strong>.
-                        </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Шаги алгоритма поиска $k$-й статистики на отрезке $[l, r]$:</strong>
-                        </p>
-                        <ol style="margin-left: 20px; margin-top: 6px;">
-                            <li>Если $l = r$, отрезок состоит из одного элемента — возвращаем $A[l]$.</li>
-                            <li>Выбираем опорный элемент $\mathrm{pivot} = A[\mathrm{rnd}(l, r)]$.</li>
-                            <li>Выполняем процедуру $\mathrm{Partition}(A, l, r)$, которая расставляет элементы так, что опорный элемент встает на свою финальную позицию $m$, все элементы левее $m$ не превосходят его ($A[i] \le A[m]$), а правее — не меньше его ($A[j] \ge A[m]$).</li>
-                            <li><strong>Анализ индекса $m$:</strong>
-                                <ul style="margin-left: 18px; margin-top: 4px;">
-                                    <li>Если $k = m$, искомый элемент найден — возвращаем $A[m]$.</li>
-                                    <li>Если $k < m$, искомый элемент строго меньше $A[m]$ и обязан находиться в левом подмассиве $[l, m - 1]$ — рекурсивно ищем $k$-ю статистику на $[l, m - 1]$.</li>
-                                    <li>Если $k > m$, искомый элемент строго больше $A[m]$ и находится в правом подмассиве $[m + 1, r]$ — рекурсивно ищем $k$-ю статистику на $[m + 1, r]$.</li>
-                                </ul>
-                            </li>
-                        </ol>
-                    </section>
-
-                    <!-- 3. Оценка времени работы -->
-                    <section id="sec-complexity" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Теорема] Временная сложность Quick Select</span>
-                        <p>
-                            Время работы зависит от качества разбиения массива опорным элементом.
-                        </p>
-
                         <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: #f87171;">1. Худший случай: $O(n^2)$</h4>
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">1. Односвязный список (Singly Linked List)</h4>
                             <p>
-                                Если на каждом шаге в качестве пивота выбирается минимальный (или максимальный) элемент, а целевой индекс $k$ находится на другом конце массива, то размер задачи уменьшается всего на 1:
+                                Узел содержит поле <code>val</code> и один указатель <code>next</code>.
                             </p>
-                            $$T(n) = T(n - 1) + O(n) = \sum_{i=1}^n O(i) = O(n^2)$$
+                            <ul style="margin-left: 20px; margin-top: 4px;">
+                                <li>Вставка и удаление из головы (head): строго $O(1)$.</li>
+                                <li>Вставка/удаление после известного узла: $O(1)$.</li>
+                                <li>Доступ по порядковому номеру $k$: $\Theta(k) = O(n)$ последовательным проходом.</li>
+                                <li>Удаление узла по указателю на него: $O(n)$, так как необходимо найти предшествующий узел для переподвешивания указателя <code>next</code>.</li>
+                            </ul>
                         </div>
-
                         <div style="margin-top: 12px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: #38bdf8;">2. Среднее время со случайным пивотом: $O(n)$</h4>
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">2. Двусвязный список (Doubly Linked List)</h4>
                             <p>
-                                <strong>Теорема (без доказательства):</strong> Математическое ожидание времени работы алгоритма Quick Select при случайном равновероятном выборе опорного элемента $\mathrm{pivot} \in [l, r]$ составляет:
+                                Узел содержит <code>val</code>, <code>next</code> и <code>prev</code>.
                             </p>
-                            $$\mathbb{E}[T(n)] = \Theta(n)$$
-                            <p style="margin-top: 8px; font-size: 13px; color: var(--text-muted);">
-                                <em>Примечание:</em> В соответствии с программой курса теорема принимается без доказательства. Обоснование через геометрическую прогрессию вынесено во вторую часть билета.
-                            </p>
+                            <ul style="margin-left: 20px; margin-top: 4px;">
+                                <li>Вставка и удаление в оба конца (head и tail): строго $O(1)$.</li>
+                                <li>Удаление <em>любого</em> известного узла за строго $O(1)$ без поиска:
+                                    <code>node.prev.next = node.next; node.next.prev = node.prev;</code>
+                                </li>
+                                <li><em>Минусы:</em> Расход памяти (2 указателя на каждый элемент = 16 байт оверхеда на 64-битных ОС) и плохая локальность данных в кэше процессора (cache misses).</li>
+                            </ul>
                         </div>
                     </section>
-
-                    <!-- 4. Интуиция сходящейся геометрической прогрессии -->
-                    <section id="sec-geometric-intuition" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">[Интуиция] Сравнение с QuickSort и геометрическая прогрессия</span>
-                        <p>
-                            Почему среднее время QuickSort равно $O(n \log n)$, а QuickSelect — $O(n)$?
-                        </p>
+<section id="sec-adapters" class="vcard vcard-alg">
+                        <span class="vcard-title-pill">[Концепции] Последовательные контейнеры: Стек, Очередь, Дек</span>
                         <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>В QuickSort:</strong> алгоритм обязан рекурсивно обработать <em>обе</em> половины. На каждом из $\log_2 n$ уровней суммарный объем данных равен $n$, что суммируется в $\sum_{i=0}^{\log n} n = O(n \log n)$.</li>
-                            <li><strong>В QuickSelect:</strong> алгоритм отбрасывает одну из половин и спускается ровно в <em>одну</em> часть.</li>
+                            <li><strong>Стек (Stack, LIFO — Last In, First Out):</strong> Доступен только последний добавленный элемент.
+                                <br><em>Реализация:</em> на динамическом массиве (вершина в конце, $O(1)$ аморт.) или на односвязном списке (вершина в голове, строго $O(1)$ худшего времени).
+                            </li>
+                            <li><strong>Очередь (Queue, FIFO — First In, First Out):</strong> Добавление в конец (`push`), извлечение из начала (`pop`).
+                                <br><em>Реализация:</em> на односвязном списке с указателями на `head` и `tail` (строго $O(1)$) или на кольцевом буфере.
+                            </li>
+                            <li><strong>Дек (Deque — Double-Ended Queue):</strong> Двусторонняя очередь, поддерживающая добавление и удаление с обоих концов за $O(1)$.
+                                <br><em>Реализация:</em> на двусвязном списке или на динамическом кольцевом буфере.
+                            </li>
                         </ul>
-                        <p style="margin-top: 8px;">
-                            С вероятностью $1/2$ случайно выбранный пивот попадает в межквартильный диапазон (между 25% и 75%), деля массив не хуже чем $1:3$. В этом случае размер оставшейся части не превосходит $\frac{3}{4} n$.
-                        </p>
-                        <p style="margin-top: 6px;">
-                            Тогда суммарное число операций оценивается суммой бесконечно убывающей геометрической прогрессии со знаменателем $q \le 3/4$:
-                        </p>
-                        $$T(n) \le C n + C \left(\frac{3}{4}\right) n + C \left(\frac{3}{4}\right)^2 n + \dots = C n \cdot \frac{1}{1 - 3/4} = 4 C n = O(n)$$
-                        <p style="margin-top: 8px;">
-                            Даже с учетом неудачных шагов, среднее число шагов до удачного разбиения равно $2$, что лишь увеличивает константу перед линейным слагаемым.
-                        </p>
                     </section>
-
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНО
-                         ===================================================== -->
-                    <div id="sec-extra"></div>
-
-                    <!-- Дополнительно: Обоснование сходимости геометрической прогрессии -->
-                    <section id="sec-geometric-intuition" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">♦ Дополнительно: Интуиция сходимости $O(n)$ через прогрессию</span>
+<section id="sec-ring-buffer" class="vcard vcard-geo">
+                        <span class="vcard-title-pill">[Структура] Кольцевой буфер (Ring Buffer)</span>
                         <p>
-                            Почему среднее время QuickSort равно $O(n \log n)$, а QuickSelect — $O(n)$?
+                            <strong>Кольцевой буфер (циклический буфер)</strong> — массив фиксированного размера $C$, логически закольцованный с помощью двух индексов: <code>head</code> (начало очереди) и <code>tail</code> (место вставки следующего элемента).
                         </p>
-                        <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>В QuickSort:</strong> алгоритм обязан рекурсивно обработать <em>обе</em> половины. На каждом из $\log_2 n$ уровней суммарный объем данных равен $n$, что суммируется в $\sum_{i=0}^{\log n} n = O(n \log n)$.</li>
-                            <li><strong>В QuickSelect:</strong> алгоритм отбрасывает одну из половин и спускается ровно в <em>одну</em> часть.</li>
+                        <p style="margin-top: 8px;">
+                            <strong>Инварианты и арифметика по модулю $C$:</strong>
+                        </p>
+                        $$\mathrm{push}(x): \quad A[\mathrm{tail}] = x, \quad \mathrm{tail} = (\mathrm{tail} + 1) \bmod C, \quad \mathrm{size}++$$
+                        $$\mathrm{pop}(): \quad x = A[\mathrm{head}], \quad \mathrm{head} = (\mathrm{head} + 1) \bmod C, \quad \mathrm{size}--$$
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li><strong>Преимущество:</strong> Память переиспользуется по кругу без выделения новых узлов в куче и без сдвига элементов массива: операции занимают строго $O(1)$ худшего времени!</li>
+                            <li><strong>Контейнер <code>std::deque</code> в C++:</strong> Реализован как массив указателей на непрерывные блоки фиксированного размера (chunk ring buffer), что обеспечивает доступ по произвольному индексу за $O(1)$, вставку в оба конца за $O(1)$ и отсутствие инвалидации указателей на не удаляемые элементы при расширении.</li>
                         </ul>
-                        <p style="margin-top: 8px;">
-                            С вероятностью $1/2$ случайно выбранный пивот попадает в межквартильный диапазон (между 25% и 75%), деля массив не хуже чем $1:3$. В этом случае размер оставшейся части не превосходит $\frac{3}{4} n$.
-                        </p>
-                        <p style="margin-top: 6px;">
-                            Тогда суммарное число операций оценивается суммой бесконечно убывающей геометрической прогрессии со знаменателем $q \le 3/4$:
-                        </p>
-                        $$T(n) \le C n + C \left(\frac{3}{4}\right) n + C \left(\frac{3}{4}\right)^2 n + \dots = C n \cdot \frac{1}{1 - 3/4} = 4 C n = O(n)$$
-                        <p style="margin-top: 8px;">
-                            Даже с учетом неудачных шагов, среднее число шагов до удачного разбиения равно $2$, что лишь увеличивает константу перед линейным слагаемым.
-                        </p>
                     </section>
+<section id="sec-topic-0" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Удаление узла без потери связей</span>
+<p style="margin-top:8px">При удалении из односвязного списка запоминаем следующую вершину до освобождения памяти. Если удаляем голову, переносим указатель головы. Иначе меняем ссылку предшественника. Если это был хвост, его новым значением становится предшественник. Пустой список после удаления единственного узла должен иметь оба крайних указателя пустыми.</p>
+<p style="margin-top:8px">У двусвязного списка для вершины $v$ сохраняем $L=v.prev$, $R=v.next$. При наличии $L$ записываем $L.next=R$, иначе сдвигаем голову к $R$. При наличии $R$ записываем $R.prev=L$, иначе переносим хвост на $L$. Столько же изменений требует вставка между двумя известными соседями. Стоимость поиска позиции в эту константу не входит.</p>
 
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">[Summary] Сводная таблица Quick Select</span>
-                        <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px;">
-                            <thead>
-                                <tr style="border-bottom: 1px solid var(--border-color); text-align: left;">
-                                    <th style="padding: 6px 8px;">Критерий</th>
-                                    <th style="padding: 6px 8px;">Quick Select</th>
-                                    <th style="padding: 6px 8px;">Полная сортировка + доступ</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Среднее время</strong></td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(n)$</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Худшее время</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n^2)$ (устраняется в BFPRT)</td>
-                                    <td style="padding: 6px 8px;">$O(n \log n)$ (Merge/HeapSort)</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Доп. память</strong></td>
-                                    <td style="padding: 6px 8px;"><strong>$O(1)$</strong> (итеративно)</td>
-                                    <td style="padding: 6px 8px;">$O(1)$ (HeapSort) или $O(n)$ (MergeSort)</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 6px 8px;"><strong>Изменение массива</strong></td>
-                                    <td style="padding: 6px 8px;">Частично переставляет элементы</td>
-                                    <td style="padding: 6px 8px;">Полностью упорядочивает</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </section>
+</section>
+<section id="sec-topic-1" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Стек, очередь и дек на одном буфере</span>
+<p style="margin-top:8px">Пусть начало $h$, вместимость $C$, размер $s$. Логический элемент $i$ лежит по адресу $(h+i)\bmod C$. За счёт отдельного размера одинаковые значения $head=tail$ однозначно различаются. Они означают либо $s=0$, либо $s=C$. Запись в полный буфер без специальной обработки затрёт первый элемент.</p>
+<div class="exam-table"><table><tr><th>Операция</th><th>Индекс</th><th>Изменение</th></tr>
+<tr><td>push_front</td><td>Новый h</td><td>Сначала h = (h + C − 1) mod C, затем s растёт</td></tr>
+<tr><td>push_back</td><td>(h+s) mod C</td><td>s растёт</td></tr>
+<tr><td>pop_front</td><td>Старый h</td><td>h = (h+1) mod C, s уменьшается</td></tr>
+<tr><td>pop_back</td><td>(h+s−1) mod C</td><td>s уменьшается</td></tr>
+</table></div><p style="margin-top:8px">Для стека оставляем две операции с одного конца, для очереди — вставку справа и снятие слева. Для дека нужны все четыре. В реализации на списках дек использует двойные ссылки, иначе найти предшественника хвоста за константу не получится.</p>
 
-                    <!-- Код на Java++ -->
-                    <section id="sec-code">
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                            <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация Quick Select на Java++ (Итеративный вариант, $O(1)$ памяти)
-                            </span>
-                        </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">QuickSelectAlgorithm</span> {
-    <span class="tok-kw">private</span> <span class="tok-type">Random</span> rnd = <span class="tok-kw">new</span> <span class="tok-type">Random</span>();
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Расширение кольца и блочная реализация</span>
+<p style="margin-top:8px">Рассмотрим дек с изменяемой вместимостью. При заполнении простого кольцевого массива выделяем буфер вдвое больше и копируем элементы в логическом порядке. Новый $head=0$, а $tail=s$. Если старое кольцо разорвано на два физических куска, копирование от нулевой ячейки старого массива нарушит порядок.</p>
+<p style="margin-top:8px">При последовательных удвоениях суммарное число копирований до размера $n$ меньше $2n$. Поэтому расширяемый буфер даёт амортизированное $O(1)$ на операцию. Перенос значений может сделать ссылки на элементы недействительными. В блочном варианте отдельно размещают блоки данных и расширяют таблицу указателей, что позволяет не переносить сами элементы.</p>
 
-    <span class="tok-com">// Поиск k-й порядковой статистики на отрезке [l, r]</span>
-    <span class="tok-com">// Среднее время O(n), память O(1)</span>
-    <span class="tok-kw">int</span> <span class="tok-func">quickSelect</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> k) {
-        <span class="tok-kw">int</span> l = <span class="tok-num">0</span>;
-        <span class="tok-kw">int</span> r = a.length - <span class="tok-num">1</span>;
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">При C = 5, h = 4 и s = 3 заняты ячейки 4, 0, 1. После снятия головы остаются 0 и 1.</p>
 
-        <span class="tok-kw">while</span> (l &lt; r) {
-            <span class="tok-kw">int</span> pivotIdx = l + rnd.<span class="tok-func">nextInt</span>(r - l + <span class="tok-num">1</span>);
-            <span class="tok-kw">int</span> pivot = a[pivotIdx];
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Линейный контейнер задаёт порядок элементов. Узел односвязного списка хранит значение и next, двусвязного — ещё и prev. Доступ по индексу в общем случае O(n). Вставка после известного узла O(1), для удаления в односвязном нужен предшественник или специальная обработка головы.</p>
+<p style="margin-top:8px">Стек LIFO добавляет и снимает с головы. Очередь FIFO добавляет в хвост и снимает с головы. Достаточно односвязного списка с указателями на оба конца. Дек позволяет обе операции с обоих концов за O(1) на двусвязном списке. При удалении последнего узла очищаем оба указателя.</p>
+<p style="margin-top:8px">В кольцевом буфере ёмкости C &gt; 0 храним начало h и размер s. Элемент i лежит по (h+i) mod C. Для push_back пишем в (h+s) mod C, для push_front сначала уменьшаем h по модулю. При pop_front увеличиваем h, при pop_back снимаем последний. Корректируем s, проверяем пустоту и переполнение. Операции O(1), при удвоении — амортизированно. Стек и очередь получаем ограничением концов дека.</p>
 
-            <span class="tok-com">// Схема разбиения Ломуто с вынесением pivot</span>
-            <span class="tok-func">swap</span>(a, pivotIdx, r);
-            <span class="tok-kw">int</span> m = l;
-            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = l; i &lt; r; i++) {
-                <span class="tok-kw">if</span> (a[i] &lt; pivot) {
-                    <span class="tok-func">swap</span>(a, m, i);
-                    m++;
-                }
-            }
-            <span class="tok-func">swap</span>(a, m, r); <span class="tok-com">// pivot занял точную позицию m</span>
-
-            <span class="tok-kw">if</span> (m == k) {
-                <span class="tok-kw">return</span> a[m];
-            } <span class="tok-kw">else if</span> (k &lt; m) {
-                r = m - <span class="tok-num">1</span>; <span class="tok-com">// Идем в левую половину</span>
-            } <span class="tok-kw">else</span> {
-                l = m + <span class="tok-num">1</span>; <span class="tok-com">// Идем в правую половину</span>
-            }
-        }
-        <span class="tok-kw">return</span> a[l];
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Чем различаются стек, очередь и дек?</summary><p>Стек работает по LIFO, очередь по FIFO, дек позволяет добавлять и удалять с обоих концов.</p></details><details><summary>Почему одного tail недостаточно для быстрого pop_back в односвязном списке?</summary><p>Чтобы назначить новый хвост, придётся искать его предшественника от головы.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Дек с динамическим кольцевым буфером · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-kw">class</span> Deque {
+    <span class="tok-type">int</span>[] a = <span class="tok-kw">new</span> <span class="tok-type">int</span>[<span class="tok-num">1</span>];
+    <span class="tok-type">int</span> h = <span class="tok-num">0</span>, size = <span class="tok-num">0</span>;
+    <span class="tok-kw">void</span> reserve() {
+        <span class="tok-kw">if</span> (size &lt; a.length) <span class="tok-kw">return</span>;
+        <span class="tok-type">int</span>[] b = <span class="tok-kw">new</span> <span class="tok-type">int</span>[<span class="tok-num">2</span> * a.length];
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; size; ++i)
+            b[i] = a[(h+i) % a.length];
+        a = b;
+        h = <span class="tok-num">0</span>;
     }
-
-    <span class="tok-kw">void</span> <span class="tok-func">swap</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> i, <span class="tok-kw">int</span> j) {
-        <span class="tok-kw">int</span> tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    <span class="tok-kw">void</span> pushFront(<span class="tok-type">int</span> x) {
+        reserve();
+        h = (h + a.length - <span class="tok-num">1</span>) % a.length;
+        a[h] = x;
+        ++size;
     }
-}</code></pre>
-                    </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-stat-def" class="nav-item nav-def">1. Порядковая статистика</a>
-                        <a href="#sec-qselect-alg" class="nav-item nav-alg">2. Алгоритм Quick Select</a>
-                        <a href="#sec-complexity" class="nav-item nav-thm">3. Временная сложность (б/д)</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-geometric-intuition" class="nav-subitem nav-proof">– Интуиция $O(n)$ (Прогрессия)</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+    <span class="tok-kw">void</span> pushBack(<span class="tok-type">int</span> x) {
+        reserve();
+        a[(h+size) % a.length] = x;
+        ++size;
+    }
+    <span class="tok-type">int</span> popFront() {
+        require(size &gt; <span class="tok-num">0</span>);
+        <span class="tok-type">int</span> x = a[h];
+        h = (h+<span class="tok-num">1</span>) % a.length;
+        --size;
+        <span class="tok-kw">return</span> x;
+    }
+    <span class="tok-type">int</span> popBack() {
+        require(size &gt; <span class="tok-num">0</span>);
+        --size;
+        <span class="tok-kw">return</span> a[(h+size) % a.length];
+    }
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-linked-lists" class="nav-item nav-def">1. Связные списки</a>
+<a href="#sec-adapters" class="nav-item nav-alg">2. Стек, очередь, дек</a>
+<a href="#sec-ring-buffer" class="nav-item nav-geo">3. Кольцевой буфер</a>
+<a href="#sec-topic-0" class="nav-item nav-alg">4. Удаление узла без потери связей</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">5. Стек, очередь и дек на одном буфере</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">6. Расширение кольца и блочная реализация</a>
+<a href="#sec-example" class="nav-item nav-geo">7. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

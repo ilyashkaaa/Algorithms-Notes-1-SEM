@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 15 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 15 • Экзамен по АиСД
                         </div>
-                        <h1>Сортировка подсчетом и LSD Radix Sort</h1>
+                        <h1>Свойство бинарной пирамиды</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Сортировка подсчетом (Counting Sort): базовая и стабильная с префиксными суммами. Алгоритм поразрядной сортировки LSD (Least Significant Digit). Доказательство корректности по индукции.
+                            Бинарная пирамида. Определение. Поддержка свойства пирамиды.
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,224 +14,195 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">15</div>
                     </div>
                 </div>
-
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-simple-count" class="nav-item nav-def">1. Базовая сортировка подсчетом</a>
-                        <a href="#sec-stable-count" class="nav-item nav-alg">2. Стабильный Counting Sort</a>
-                        <a href="#sec-lsd-alg" class="nav-item nav-thm">3. Алгоритм LSD Radix Sort</a>
-                        <a href="#sec-lsd-proof" class="nav-item nav-proof">4. Доказательство корректности</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
-
-                <!-- Main Column -->
-                <div class="ticket-main-col">
-
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
-
-                    <!-- 1. Базовая сортировка подсчетом -->
-                    <section id="sec-simple-count" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Определение] Базовая сортировка подсчетом (Counting Sort)</span>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-heap-def" class="nav-item nav-def">1. Определение кучи</a>
+<a href="#sec-array-repr" class="nav-item nav-geo">2. Массивный вид</a>
+<a href="#sec-sift" class="nav-item nav-alg">3. SiftUp / SiftDown</a>
+<a href="#sec-height-proof" class="nav-item nav-proof">4. Высота $O(\log n)$</a>
+<a href="#sec-topic-0" class="nav-item nav-proof">5. Локальное нарушение и предусловия просеиваний</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">6. Границы индексов в массиве</a>
+<a href="#sec-example" class="nav-item nav-geo">7. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-heap-def" class="vcard vcard-def">
+                        <span class="vcard-title-pill">[Определение] Бинарная пирамида (Двоичная куча)</span>
                         <p>
-                            Пусть элементы массива $A[0 \dots n-1]$ принадлежат небольшому целочисленному универсуму $[0, K-1]$.
-                        </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Базовый алгоритм:</strong>
-                        </p>
-                        <ol style="margin-left: 20px; margin-top: 4px;">
-                            <li>Выделяем массив счетчиков $cnt$ длины $K$, инициализированный нулями.</li>
-                            <li>Проходим по массиву $A$ и подсчитываем частоту каждого ключа: $cnt[A[i]]++$.</li>
-                            <li>Последовательно выводим каждый ключ $x \in [0, K-1]$ ровно $cnt[x]$ раз обратно в массив $A$.</li>
-                        </ol>
-                        <p style="margin-top: 8px;">
-                            <strong>Сложность:</strong> Время $O(n + K)$, память $O(K)$.
-                        </p>
-                        <div style="background: rgba(248,113,113,0.06); border-left: 3px solid #f87171; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
-                            <strong>Главный недостаток базового варианта:</strong> Он <em>нестабилен</em> и применим только если сортируются «голые» числа без ассоциированных данных. Если элементы являются структурами с ключом и значением (satellite data), базовая сортировка просто уничтожит исходные объекты.
-                        </div>
-                    </section>
-
-                    <!-- 2. Стабильный вариант Counting Sort -->
-                    <section id="sec-stable-count" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Алгоритм] Стабильная сортировка подсчетом (Stable Counting Sort)</span>
-                        <p>
-                            <strong>Стабильность:</strong> Элементы с равными ключами обязаны сохранить взаимный порядок следования, который был у них в исходном массиве.
-                        </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Алгоритм стабильной сортировки с префиксными суммами:</strong>
+                            <strong>Бинарной пирамидой</strong> (<em>Binary Heap</em>) называется структура данных, удовлетворяющая двум инвариантам одновременно:
                         </p>
                         <ol style="margin-left: 20px; margin-top: 6px;">
-                            <li>Заводим массив частот $P[0 \dots K-1]$ и выходной буфер $B[0 \dots n-1]$.</li>
-                            <li>Подсчитываем количество элементов каждого ключа: для каждого $x \in A$ делаем $P[x.\mathrm{key}]++$.</li>
-                            <li><strong>Префиксные суммы:</strong> Заменяем значения в $P$ их префиксными суммами:
-                                $$P[i] = P[i] + P[i - 1] \quad (\text{для } i \text{ от } 1 \text{ до } K - 1)$$
-                                Теперь $P[i]$ указывает общее число элементов с ключом $\le i$, то есть правую границу сегмента для ключа $i$ в выходном массиве $B$.
+                            <li style="margin-bottom: 6px;">
+                                <strong>Свойство формы (структурное свойство):</strong> Дерево является почти полным бинарным деревом. Все уровни, кроме, возможно, последнего, полностью заполнены вершинами. На последнем уровне листья расположены максимально плотно слева направо без пропусков.
                             </li>
-                            <li><strong>Проход справа налево (гарантия стабильности):</strong>
-                                Итерируемся по массиву $A$ в обратном порядке от $n-1$ до $0$:
+                            <li>
+                                <strong>Свойство кучи (Heap Property):</strong> Для любого узла $v$, отличного от корня:
                                 <ul style="margin-left: 18px; margin-top: 4px;">
-                                    <li>Берем элемент $x = A[i]$ с ключом $k = x.\mathrm{key}$.</li>
-                                    <li>Помещаем его на позицию $P[k] - 1$ в массиве $B$: $B[P[k] - 1] = x$.</li>
-                                    <li>Уменьшаем счетчик: $P[k]--$.</li>
+                                    <li>В <em>Min-Heap (куча на минимум):</em> значение в узле не меньше значения его родителя: $\mathrm{val}(v) \ge \mathrm{val}(\mathrm{parent}(v))$. В корне всегда минимум.</li>
+                                    <li>В <em>Max-Heap (куча на максимум):</em> значение в узле не превосходит значения его родителя: $\mathrm{val}(v) \le \mathrm{val}(\mathrm{parent}(v))$. В корне всегда максимум.</li>
                                 </ul>
                             </li>
                         </ol>
-                        <div style="background: rgba(34,197,94,0.06); border-left: 3px solid #4ade80; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
-                            <strong>Почему справа налево?</strong> Элемент, стоящий правее всех среди дубликатов с ключом $k$, получит самый большой доступный индекс в группе ключа $k$, сохранив исходный порядок следования!
-                        </div>
                     </section>
-
-                    <!-- 3. Алгоритм LSD Radix Sort -->
-                    <section id="sec-lsd-alg" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Алгоритм] Поразрядная сортировка LSD (Least Significant Digit)</span>
-                        <p>
-                            <strong>LSD Radix Sort</strong> позволяет сортировать целые беззнаковые числа (или строки одинаковой длины), выходящие за пределы малого диапазона, за <strong>строго линейное время $O(n)$</strong>.
+<section id="sec-array-repr" class="vcard vcard-geo">
+                        <span class="vcard-title-pill">♦ Представление почти полного дерева в виде массива</span>
+                        <p style="font-size: 13.5px;">
+                            Благодаря структурному свойству куча не требует хранения явных указателей на детей и родителей! Вершины нумеруются по уровням слева направо и размещаются в обычном непрерывном массиве $A[0 \dots n-1]$:
                         </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Идея алгоритма:</strong>
-                        </p>
-                        <ul style="margin-left: 20px; margin-top: 4px;">
-                            <li>Представим каждое число в системе счисления с основанием $R$ (radix). Например, для 32-битных чисел удобно взять основание байта $R = 256 = 2^8$, тогда каждое число разбивается ровно на $d = 4$ разряда (байта).</li>
-                            <li>Сортируем числа последовательно по разрядам, двигаясь <strong>от младшего разряда к старшему</strong> (от 0-го байта к 3-му).</li>
-                            <li>На каждой из $d$ фаз сортировка по текущему разряду производится с помощью <strong>стабильной сортировки подсчетом</strong> (Stable Counting Sort) с размером алфавита $K = R$.</li>
-                        </ul>
-                    </section>
-
-                    <!-- 4. Доказательство корректности LSD -->
-                    <section id="sec-lsd-proof" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">[Теорема и Доказательство] Корректность LSD Radix Sort</span>
-                        <p>
-                            <strong>Теорема:</strong> После $d$ фаз стабильной сортировки подсчетом по разрядам от младшего к старшему массив будет полностью упорядочен.
-                        </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Доказательство по математической индукции:</strong>
-                        </p>
-                        <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>База индукции ($i = 1$):</strong> После сортировки по 0-му (младшему) разряду все элементы упорядочены по своему младшему разряду.</li>
-                            <li><strong>Индукционный переход ($i - 1 \to i$):</strong>
-                                Предположим, что после $(i-1)$ шагов элементы массива упорядочены по своим младшим $i-1$ разрядам.
-                                <p style="margin-top: 4px;">
-                                    Рассмотрим шаг $i$, где происходит стабильная сортировка по $i$-му разряду. Пусть сравниваются два произвольных числа $x$ и $y$:
-                                </p>
-                                <ul style="margin-left: 18px; margin-top: 4px;">
-                                    <li><em>Случай 1:</em> У чисел разные $i$-е разряды. Тогда сортировка подсчетом на шаге $i$ расставит их в соответствии со значением $i$-го разряда. Так как более старший разряд важнее всех младших, порядок чисел корректен.</li>
-                                    <li><em>Случай 2:</em> У чисел одинаковые $i$-е разряды. В силу <strong>стабильности</strong> фазы сортировки их относительный порядок <em>не изменится</em>. А по предположению индукции их взаимный порядок уже был правильным по младшим $(i-1)$ разрядам!</li>
+                        <ul style="margin-left: 20px; margin-top: 6px; font-size: 13px;">
+                            <li>Корень расположен в ячейке $A[0]$.</li>
+                            <li>Для узла с индексом $i$:
+                                <ul>
+                                    <li>Родитель: $\mathrm{parent}(i) = \left\lfloor \frac{i - 1}{2} \right\rfloor$ (при $i > 0$).</li>
+                                    <li>Левый сын: $\mathrm{left}(i) = 2i + 1$.</li>
+                                    <li>Правый сын: $\mathrm{right}(i) = 2i + 2$.</li>
                                 </ul>
                             </li>
+                            <li>Узел является листом $\iff 2i + 1 \ge n$. Листья занимают ровно вторую половину массива: индексы от $\lfloor n/2 \rfloor$ до $n-1$.</li>
                         </ul>
-                        <p style="margin-top: 8px;">
-                            Следовательно, после $d$ шагов числа будут полностью упорядочены по всем разрядам.
+                    </section>
+<section id="sec-sift" class="vcard vcard-alg">
+                        <span class="vcard-title-pill">[Процедуры] Поддержка свойства пирамиды: SiftUp и SiftDown</span>
+
+                        <p><strong>1. Просеивание вверх (SiftUp):</strong></p>
+                        <p style="font-size: 13.5px; margin-top: 4px;">
+                            Применяется, когда в позицию $i$ помещен элемент, нарушающий инвариант кучи со своим предком (в Min-Heap: $A[i] < A[\mathrm{parent}(i)]$).
+                            <br><em>Алгоритм:</em> Пока $i > 0$ и $A[i] < A[\mathrm{parent}(i)]$, меняем местами $A[i]$ и $A[\mathrm{parent}(i)]$, после чего переходим к родителю $i \gets \mathrm{parent}(i)$.
+                            <br>Время работы: $O(h) = O(\log n)$.
+                        </p>
+                        <hr style="border: none; border-top: 1px dashed var(--border-color); margin: 10px 0;">
+
+                        <p><strong>2. Просеивание вниз (SiftDown):</strong></p>
+                        <p style="font-size: 13.5px; margin-top: 4px;">
+                            Применяется, когда значение $A[i]$ больше значений своих сыновей, но поддеревья левого и правого сыновей являются корректными кучами.
+                            <br><em>Алгоритм:</em> Находим индекс наименьшего из сыновей $\mathrm{smallest} = \arg\min(A[i], A[2i+1], A[2i+2])$. Если $\mathrm{smallest} \ne i$, меняем местами $A[i]$ и $A[\mathrm{smallest}]$, и рекурсивно продолжаем просеивание от индекса $\mathrm{smallest}$.
+                            <br>Время работы: $O(h) = O(\log n)$.
                         </p>
                     </section>
-
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНО
-                         ===================================================== -->
-                    <div id="sec-extra"></div>
-
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">[Summary] Сводные параметры Counting Sort и LSD</span>
-                        <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px;">
-                            <thead>
-                                <tr style="border-bottom: 1px solid var(--border-color); text-align: left;">
-                                    <th style="padding: 6px 8px;">Алгоритм</th>
-                                    <th style="padding: 6px 8px;">Время работы</th>
-                                    <th style="padding: 6px 8px;">Память</th>
-                                    <th style="padding: 6px 8px;">Стабильность</th>
-                                    <th style="padding: 6px 8px;">Ключевое применение</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Базовый Counting</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n + K)$</td>
-                                    <td style="padding: 6px 8px;">$O(K)$</td>
-                                    <td style="padding: 6px 8px;">Нет</td>
-                                    <td style="padding: 6px 8px;">Массив скаляров в малом диапазоне</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Стабильный Counting</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n + K)$</td>
-                                    <td style="padding: 6px 8px;">$O(n + K)$</td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">Да</strong></td>
-                                    <td style="padding: 6px 8px;">Сортировка объектов со спутниковыми данными</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 6px 8px;"><strong>LSD Radix Sort</strong></td>
-                                    <td style="padding: 6px 8px;">$O(d(n + R)) = O(n)$</td>
-                                    <td style="padding: 6px 8px;">$O(n + R)$</td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">Да</strong></td>
-                                    <td style="padding: 6px 8px;">Быстрая сортировка 32/64-битных целых чисел</td>
-                                </tr>
-                            </tbody>
-                        </table>
+<section id="sec-height-proof" class="vcard vcard-proof">
+                        <span class="vcard-title-pill">[Теорема] Логарифмическая высота бинарной пирамиды</span>
+                        <p>
+                            <strong>Теорема:</strong> Высота двоичной кучи из $n$ элементов равна:
+                        </p>
+                        $$h = \lfloor \log_2 n \rfloor = \Theta(\log n)$$
+                        <p style="margin-top: 6px;">
+                            <strong>Доказательство:</strong>
+                            В почти полном бинарном дереве уровни с номерами $0, 1, \dots, h-1$ полностью заполнены, причем на уровне $k$ находится ровно $2^k$ вершин. На последнем уровне $h$ находится от $1$ до $2^h$ вершин.
+                            Суммируя геометрическую прогрессию:
+                            $$n \ge 1 + 2 + 4 + \dots + 2^{h-1} + 1 = (2^h - 1) + 1 = 2^h$$
+                            $$n \le 1 + 2 + 4 + \dots + 2^{h-1} + 2^h = 2^{h+1} - 1 < 2^{h+1}$$
+                            Логарифмируя двойное неравенство $2^h \le n < 2^{h+1}$:
+                            $$h \le \log_2 n < h + 1 \implies h = \lfloor \log_2 n \rfloor$$
+                            Так как операции $\mathrm{siftUp}$ и $\mathrm{siftDown}$ проходят не более одного пути от корня до листа длины $\le h$, их сложность в худшем случае строго ограничена $O(\log n)$. $\blacksquare$
+                        </p>
                     </section>
+<section id="sec-topic-0" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Локальное нарушение и предусловия просеиваний</span>
+<p style="margin-top:8px">Пусть в корректной min-куче уменьшили ключ одной вершины. Теперь он по-прежнему не больше ключей детей, но может оказаться меньше родителя. Меняем их местами. Бывший родитель допустим в нижней позиции, потому что до изменения он не превосходил старого значения и тем более его детей. Второе поддерево наверху тоже не создаёт нарушения. Индуктивно единственное возможное нарушение переместилось к предку.</p>
+<p style="margin-top:8px">При спуске предполагаем, что оба поддерева уже корректны. Если текущая вершина не больше меньшего ребёнка, обе границы выполнены. Иначе поднимаем именно меньшего ребёнка. Он не превосходит второго ребёнка и старого родителя. У затронутого поддерева могла нарушиться только граница с новым корнем. Так обосновывается каждый следующий шаг SiftDown.</p>
 
-                    <!-- Код на Java++ -->
-                    <section id="sec-code">
+</section>
+<section id="sec-topic-1" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Границы индексов в массиве</span>
+<p style="margin-top:8px">При нумерации с нуля у узла $i$ левый ребёнок существует тогда и только тогда, когда $2i+1&lt;n$. Последний внутренний узел имеет номер $\lfloor n/2\rfloor-1$. Если размер чётный, он имеет только левого ребёнка. Правую позицию нужно проверить до обращения к ней.</p>
+<div class="exam-table"><table><tr><th>Размер</th><th>Внутренние индексы</th><th>Листья</th></tr>
+<tr><td>1</td><td>Нет</td><td>0</td></tr>
+<tr><td>2</td><td>0</td><td>1</td></tr>
+<tr><td>6</td><td>0, 1, 2</td><td>3, 4, 5</td></tr>
+<tr><td>7</td><td>0, 1, 2</td><td>3, 4, 5, 6</td></tr>
+</table></div><p style="margin-top:8px">У кучи есть два независимых требования к форме дерева и порядку ключей. Просеивание меняет значения по существующим позициям и не меняет форму. Если произвольный массив нарушает инвариант сразу в нескольких местах, одного просеивания из корня может не хватить. Для этого предназначен Heapify.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">После замены корня на 8 в [8,3,2,7,5] выбираем ребёнка 2 и получаем [2,3,8,7,5]. Выбор 3 оставил бы нарушение.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Бинарная куча — полное по уровням дерево с последним уровнем, заполненным слева направо. В min-куче ключ родителя не больше ключа каждого ребёнка. Поэтому корень минимален. Для max-кучи сравнения обратные.</p>
+<p style="margin-top:8px">В массиве с нулевой индексацией дети i имеют номера 2i+1 и 2i+2, родитель при i &gt; 0 — ⌊(i−1)/2⌋. После уменьшения ключа меняем вершину с родителем, пока она меньше него. После увеличения меняем с меньшим ребёнком, пока он меньше вершины.</p>
+<p style="margin-top:8px">При подъёме нарушение может остаться только выше. При спуске меньший ребёнок после обмена не превосходит ни брата, ни перемещённого ключа. Следующий дефект возможен только в выбранном поддереве. Высота при n &gt; 0 равна ⌊log₂ n⌋, время O(log n), итеративная память O(1).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Дайте определение бинарной min-кучи.</summary><p>Бинарная куча — полное по уровням дерево с последним уровнем, заполненным слева направо. В min-куче ключ родителя не больше ключа каждого ребёнка. Поэтому корень минимален. Для max-кучи сравнения обратные.</p></details><details><summary>Обязательно ли левый ребёнок меньше правого?</summary><p>Нет. Свойство кучи связывает только родителя с каждым ребёнком.</p></details>
+</section>
+<section id="sec-code">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                             <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация 4-байтового LSD Radix Sort на Java++
+                                💻 Реализация Min-Heap на Java++
                             </span>
                         </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">RadixSortLSD</span> {
-    <span class="tok-com">// Побайтовая сортировка LSD 32-битных беззнаковых чисел за 4 прохода</span>
-    <span class="tok-kw">void</span> <span class="tok-func">radixSort</span>(<span class="tok-kw">int</span>[] a) {
-        <span class="tok-kw">int</span> n = a.length;
-        <span class="tok-kw">int</span>[] buffer = <span class="tok-kw">new int</span>[n];
-        <span class="tok-kw">int</span> R = <span class="tok-num">256</span>; <span class="tok-com">// Основание: 1 байт = 8 бит (256 возможных значений)</span>
+                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">BinaryHeap</span> {
+    <span class="tok-kw">int</span>[] a;
+    <span class="tok-kw">int</span> size = <span class="tok-num">0</span>;
 
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> byteIdx = <span class="tok-num">0</span>; byteIdx &lt; <span class="tok-num">4</span>; byteIdx++) {
-            <span class="tok-kw">int</span> shift = byteIdx * <span class="tok-num">8</span>;
-            <span class="tok-kw">int</span>[] count = <span class="tok-kw">new int</span>[R];
+    <span class="tok-type">BinaryHeap</span>(<span class="tok-kw">int</span> capacity) {
+        a = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[capacity];
+    }
 
-            <span class="tok-com">// 1. Подсчет частоты байта</span>
-            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) {
-                <span class="tok-kw">int</span> b = (a[i] &gt;&gt;&gt; shift) &amp; <span class="tok-num">0xFF</span>;
-                count[b]++;
-            }
-
-            <span class="tok-com">// 2. Префиксные суммы (правые границы сегментов)</span>
-            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt; R; i++) {
-                count[i] += count[i - <span class="tok-num">1</span>];
-            }
-
-            <span class="tok-com">// 3. Стабильное распределение: проход справа налево!</span>
-            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = n - <span class="tok-num">1</span>; i &gt;= <span class="tok-num">0</span>; i--) {
-                <span class="tok-kw">int</span> b = (a[i] &gt;&gt;&gt; shift) &amp; <span class="tok-num">0xFF</span>;
-                buffer[count[b] - <span class="tok-num">1</span>] = a[i];
-                count[b]--;
-            }
-
-            <span class="tok-com">// Копируем отсортированные данные обратно в массив a</span>
-            <span class="tok-type">System</span>.<span class="tok-func">arraycopy</span>(buffer, <span class="tok-num">0</span>, a, <span class="tok-num">0</span>, n);
+    <span class="tok-kw">void</span> <span class="tok-func">siftUp</span>(<span class="tok-kw">int</span> i) {
+        <span class="tok-kw">while</span> (i &gt; <span class="tok-num">0</span> &amp;&amp; a[i] &lt; a[(i - <span class="tok-num">1</span>) / <span class="tok-num">2</span>]) {
+            <span class="tok-func">swap</span>(i, (i - <span class="tok-num">1</span>) / <span class="tok-num">2</span>);
+            i = (i - <span class="tok-num">1</span>) / <span class="tok-num">2</span>;
         }
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-func">siftDown</span>(<span class="tok-kw">int</span> i) {
+        <span class="tok-kw">while</span> (<span class="tok-num">2</span> * i + <span class="tok-num">1</span> &lt; size) {
+            <span class="tok-kw">int</span> left = <span class="tok-num">2</span> * i + <span class="tok-num">1</span>;
+            <span class="tok-kw">int</span> right = <span class="tok-num">2</span> * i + <span class="tok-num">2</span>;
+            <span class="tok-kw">int</span> smallest = left;
+
+            <span class="tok-kw">if</span> (right &lt; size &amp;&amp; a[right] &lt; a[left]) {
+                smallest = right;
+            }
+            <span class="tok-kw">if</span> (a[i] &lt;= a[smallest]) {
+                <span class="tok-kw">break</span>;
+            }
+            <span class="tok-func">swap</span>(i, smallest);
+            i = smallest;
+        }
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-func">insert</span>(<span class="tok-kw">int</span> val) {
+        a[size] = val;
+        size++;
+        <span class="tok-func">siftUp</span>(size - <span class="tok-num">1</span>);
+    }
+
+    <span class="tok-kw">int</span> <span class="tok-func">extractMin</span>() {
+        <span class="tok-kw">int</span> minVal = a[<span class="tok-num">0</span>];
+        a[<span class="tok-num">0</span>] = a[size - <span class="tok-num">1</span>];
+        size--;
+        <span class="tok-func">siftDown</span>(<span class="tok-num">0</span>);
+        <span class="tok-kw">return</span> minVal;
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-func">swap</span>(<span class="tok-kw">int</span> i, <span class="tok-kw">int</span> j) {
+        <span class="tok-kw">int</span> tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
 }</code></pre>
                     </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-simple-count" class="nav-item nav-def">1. Базовый Counting Sort</a>
-                        <a href="#sec-stable-count" class="nav-item nav-alg">2. Стабильный вариант</a>
-                        <a href="#sec-lsd-alg" class="nav-item nav-thm">3. Алгоритм LSD</a>
-                        <a href="#sec-lsd-proof" class="nav-item nav-proof">4. Доказательство по индукции</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-heap-def" class="nav-item nav-def">1. Определение кучи</a>
+<a href="#sec-array-repr" class="nav-item nav-geo">2. Массивный вид</a>
+<a href="#sec-sift" class="nav-item nav-alg">3. SiftUp / SiftDown</a>
+<a href="#sec-height-proof" class="nav-item nav-proof">4. Высота $O(\log n)$</a>
+<a href="#sec-topic-0" class="nav-item nav-proof">5. Локальное нарушение и предусловия просеиваний</a>
+<a href="#sec-topic-1" class="nav-item nav-geo">6. Границы индексов в массиве</a>
+<a href="#sec-example" class="nav-item nav-geo">7. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

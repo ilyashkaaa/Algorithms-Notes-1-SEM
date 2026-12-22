@@ -1,0 +1,139 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 42 • Экзамен по АиСД
+                        </div>
+                        <h1>Гамильтонов путь минимального веса</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Динамическое программирование на подмножествах. Задача поиска гамильтонова пути минимального веса.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">42</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Путь и цикл</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Почему одной маски недостаточно</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Правильность перехода</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Пошаговый разбор</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Размер таблицы и восстановление</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как не перепутать задачу с кратчайшим маршрутом</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Путь и цикл</span>
+<p style="margin-top:8px">Гамильтонов путь в графе из $n\ge1$ вершин — последовательность всех вершин без повторов, в которой каждая соседняя пара соединена ребром в нужном направлении. Стоимость равна сумме весов этих $n-1$ рёбер. В этой задаче требуется открытый путь. Замыкающее ребро к первой вершине к ответу не прибавляем.</p>
+<p style="margin-top:8px">При полном переборе рассматриваем до $n!$ порядков посещения. Два разных порядка могут закончиться в одной вершине, пройдя одно и то же множество. Для каждого возможного продолжения разрешены одни и те же вершины и рёбра, поэтому достаточно оставить более дешёвый из этих двух префиксов.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Почему одной маски недостаточно</span>
+<p style="margin-top:8px">Пусть из $A$ в $B$ можно перейти за 1, из $B$ в $A$ за 2. Продолжение из $B$ в $C$ стоит 100, из $A$ в $C$ стоит 1. Для множества $\{A,B\}$ более дорогой префикс $B,A$ приведёт к стоимости 3 вместо 101. Следовательно, нужно знать именно последнюю вершину.</p>
+<p style="margin-top:8px">Храним $D[S,v]$ для $v\in S$. В начале все ячейки равны $+\infty$, кроме $D[\{v\},v]=0$ для каждой вершины. Вес пустого набора рёбер равен нулю. Из состояния с конечным значением добавляем ещё не посещённую вершину $u$, если есть ребро из $v$.</p>
+<p style="margin-top:8px">$$D[S\cup\{u\},u]\gets\min\{D[S\cup\{u\},u],D[S,v]+w(v,u)\}.$$</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Правильность перехода</span>
+<p style="margin-top:8px">Докажем по числу вершин. Для одной вершины база точна. В оптимальном пути с концом $u$ и более чем одной вершиной удалим последнее ребро $(v,u)$. Оставшийся путь оптимален среди путей на $S$ с концом $v$, иначе его можно улучшить, сохранив последнюю дугу. Все предшественники проверяются, поэтому нужное продолжение будет рассмотрено.</p>
+<p style="margin-top:8px">Каждый переход достраивает существующий путь ровно одной новой вершиной. Значит недопустимый путь случайно получить нельзя. Отрицательные веса допустимы, поскольку размер множества строго растёт и циклов в графе состояний нет. Из бесконечности переходы не делаем, чтобы избежать переполнения.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Пошаговый разбор</span>
+<p style="margin-top:8px">Для неориентированного треугольника с рёбрами $AB=2$, $BC=3$, $AC=9$ таблица выглядит следующим образом. Прочерк означает, что указанный конец не входит в маску.</p>
+<div class="exam-table"><table><tr><th>Множество</th><th>Конец A</th><th>Конец B</th><th>Конец C</th></tr>
+<tr><td>A</td><td>0</td><td>—</td><td>—</td></tr>
+<tr><td>B</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>C</td><td>—</td><td>—</td><td>0</td></tr>
+<tr><td>AB</td><td>2</td><td>2</td><td>—</td></tr>
+<tr><td>AC</td><td>9</td><td>—</td><td>9</td></tr>
+<tr><td>BC</td><td>—</td><td>3</td><td>3</td></tr>
+<tr><td>ABC</td><td>5</td><td>11</td><td>5</td></tr>
+</table></div><p style="margin-top:8px">Чтобы закончить в $B$, выбираем между $9+2$ и $9+3$. Чтобы закончить в $A$, лучше прийти из $B$ по пути $C,B,A$. При единственной вершине ответ 0. Если весь последний ряд бесконечен, проход через все вершины невозможен.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Размер таблицы и восстановление</span>
+<p style="margin-top:8px">Допустимых пар «маска, конец» ровно $n2^{n-1}$. Для каждой пробуем до $n$ продолжений. Время $O(n^2 2^n)$, память $O(n2^n)$. При улучшении запоминаем прошлую вершину. Восстанавливаем от минимума последнего ряда, очищая бит текущего конца. Если нужен цикл с фиксированным стартом $s$, оставляем единственную базу и минимизируем $D[V,v]+w(v,s)$.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">В неориентированном треугольнике AB = 2, BC = 3, AC = 9 лучший путь A–B–C стоит 5. Замыкание в цикл обошлось бы ещё в 9.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Как не перепутать задачу с кратчайшим маршрутом</span>
+<p style="margin-top:8px">В неориентированном графе-звезде с центром $O$ и тремя листьями $A,B,C$ путь из одного листа в другой существует. Можно посетить все вершины обходом $A,O,B,O,C$. Но такой маршрут дважды использует центр. У гамильтонова пути только два конца, а каждый лист степени один обязан быть концом. Следовательно, гамильтонова пути нет.</p>
+<p style="margin-top:8px">Если перед динамикой заменить отсутствующие рёбра расстояниями по кратчайшим путям, между всеми листьями появятся переходы через центр. Такое решение допускает повторные посещения и может вернуть конечный ответ для звезды. В билете используются именно исходные рёбра.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Нужно пройти каждую вершину графа ровно один раз с минимальной суммой весов рёбер. Начало и конец свободны. Для отсутствующего ребра считаем вес равным +∞.</p>
+<p style="margin-top:8px">d[S,v] — минимальная стоимость пути, посетившего ровно множество S и закончившегося в v ∈ S. Начальные d[{v},v] = 0 для всех v, прочие +∞. Для T = S без v берём минимум d[T,u] + w(u,v) по u ∈ T.</p>
+<p style="margin-top:8px">Удаление последнего ребра любого пути даёт подзадачу на T. Любой конечный переход дописывает ещё не посещённую вершину. Считаем по росту масок. Ответ minᵥ d[все,v], бесконечность означает отсутствие пути. Запоминаем предшественников для восстановления. Время O(n²·2ⁿ), память O(n·2ⁿ).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Что такое гамильтонов путь?</summary><p>Путь по рёбрам графа, посещающий каждую вершину ровно один раз.</p></details><details><summary>Как закрепить старт s?</summary><p>Оставить единственную нулевую базу d[{s},s]. Для пути возвращаться в s не требуется.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Путь с произвольным началом и концом · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>Result path(<span class="tok-type">int</span> n, <span class="tok-type">long</span>[][] w) {
+    <span class="tok-type">int</span> count = <span class="tok-num">1</span> &lt;&lt; n;
+    <span class="tok-type">long</span>[][] d = filled(count, n, INF);
+    <span class="tok-type">int</span>[][] parent = filled(count, n, -<span class="tok-num">1</span>);
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> v = <span class="tok-num">0</span>; v &lt; n; ++v) d[<span class="tok-num">1</span> &lt;&lt; v][v] = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> s = <span class="tok-num">1</span>; s &lt; count; ++s)
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> v = <span class="tok-num">0</span>; v &lt; n; ++v) {
+            <span class="tok-kw">if</span> (d[s][v] == INF) <span class="tok-kw">continue</span>;
+            <span class="tok-kw">for</span> (<span class="tok-type">int</span> u = <span class="tok-num">0</span>; u &lt; n; ++u) {
+                <span class="tok-kw">if</span> ((s &amp; (<span class="tok-num">1</span> &lt;&lt; u)) != <span class="tok-num">0</span> || w[v][u] == INF) <span class="tok-kw">continue</span>;
+                <span class="tok-type">int</span> t = s | (<span class="tok-num">1</span> &lt;&lt; u);
+                <span class="tok-type">long</span> cost = d[s][v] + w[v][u];
+                <span class="tok-kw">if</span> (cost &lt; d[t][u]) {
+                    d[t][u] = cost;
+                    parent[t][u] = v;
+                }
+            }
+        }
+    <span class="tok-type">int</span> s = count - <span class="tok-num">1</span>, v = argmin(d[s]);
+    <span class="tok-kw">if</span> (d[s][v] == INF) <span class="tok-kw">return</span> NO_PATH;
+    <span class="tok-type">long</span> cost = d[s][v];
+    List&lt;<span class="tok-type">int</span>&gt; order = {};
+    <span class="tok-kw">while</span> (v != -<span class="tok-num">1</span>) {
+        order.pushBack(v);
+        <span class="tok-type">int</span> prev = parent[s][v];
+        s ^= <span class="tok-num">1</span> &lt;&lt; v;
+        v = prev;
+    }
+    reverse(order);
+    <span class="tok-kw">return</span> Result(cost, order);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Путь и цикл</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Почему одной маски недостаточно</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Правильность перехода</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Пошаговый разбор</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Размер таблицы и восстановление</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Как не перепутать задачу с кратчайшим маршрутом</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

@@ -1,0 +1,133 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 41 • Экзамен по АиСД
+                        </div>
+                        <h1>Рюкзак 0–1 на подмножествах</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Динамическое программирование на подмножествах. Задача о 0-1 рюкзаке.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">41</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Кодирование множества битовой маской</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Переход с добавлением предмета</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему ответ находится среди всех масок</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Разбор для W = 5</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Время работы и память</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Ускорение до $O(2^n)$ через младший бит</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Кодирование множества битовой маской</span>
+<p style="margin-top:8px">Предметы нумеруем от 0 до $n-1$. Число $s=\sum_{i\in S}2^i$ однозначно задаёт подмножество $S$. По единственности двоичной записи разные наборы получают разные коды, и все числа от 0 до $2^n-1$ встречаются. Младший бит соответствует предмету 0. Пусть $b=1\ll i$.</p>
+<div class="exam-table"><table><tr><th>Действие</th><th>Выражение</th><th>Пояснение</th></tr>
+<tr><td>Проверить наличие</td><td>(s &amp; b) != 0</td><td>Проверка одного разряда</td></tr>
+<tr><td>Добавить отсутствующий</td><td>s + b</td><td>То же, что побитовое ИЛИ</td></tr>
+<tr><td>Удалить присутствующий</td><td>s − b</td><td>Обнуляем установленный бит</td></tr>
+<tr><td>Дополнение</td><td>(2ⁿ − 1) XOR s</td><td>Меняем только младшие n бит</td></tr>
+</table></div><p style="margin-top:8px">Объединение множеств соответствует побитовому ИЛИ, пересечение — побитовому И. Обычная инверсия затронет и старшие биты машинного слова. Результат ограничивают маской из $n$ единиц.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Переход с добавлением предмета</span>
+<p style="margin-top:8px">В отличие от таблицы по вместимости маска фиксирует весь выбранный набор. Пусть $w(S)$ — суммарный вес. Храним $D[S]=\sum_{i\in S}c_i$, если $w(S)\le W$, и $-\infty$ в противном случае. Пустое множество даёт $w(\varnothing)=D[\varnothing]=0$. Начинаем перебор с нулевой маски, иначе не появятся одноэлементные состояния.</p>
+<p style="margin-top:8px">Из допустимого $S$ пробуем каждый $i\notin S$. Новая маска $T=S\cup\{i\}$ получает $D[S]+c_i$, если $w(S)+w_i\le W$. При превышении вместимости переход пропускаем. Записывать $D[S]$ как цену $T$ нельзя, поскольку в $T$ предмет уже выбран. Для хранения варианта «не брать» достаточно оставить саму ячейку $S$.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Почему ответ находится среди всех масок</span>
+<p style="margin-top:8px">Добавление отсутствующего бита увеличивает число на $2^i$, поэтому числовой порядок является топологическим порядком переходов. Для любого допустимого непустого набора удалим один предмет. Веса положительны, значит остаток тоже допустим. По индукции до него можно добраться из пустой маски, а последним шагом вернуть удалённый предмет.</p>
+<p style="margin-top:8px">В обратную сторону все разрешённые переходы соблюдают вместимость и не повторяют предмет. Разные пути в одну маску дают одну цену, поскольку сумма не зависит от порядка добавления. Ответ равен $\max_S D[S]$. Полная маска может быть недопустима. Восстановление состоит в чтении установленных битов лучшей маски.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Разбор для W = 5</span>
+<p style="margin-top:8px">Рассмотрим веса $[2,3,4]$ и цены $[3,4,5]$. Сначала достижимы все три одноэлементных состояния. Из 001 можно добавить только второй предмет, из 010 только первый. Оба перехода приводят к одной маске 011.</p>
+<div class="exam-table"><table><tr><th>Маска</th><th>Выбраны</th><th>Вес</th><th>Значение D</th></tr>
+<tr><td>000</td><td>∅</td><td>0</td><td>0</td></tr>
+<tr><td>001</td><td>0</td><td>2</td><td>3</td></tr>
+<tr><td>010</td><td>1</td><td>3</td><td>4</td></tr>
+<tr><td>011</td><td>0,1</td><td>5</td><td>7</td></tr>
+<tr><td>100</td><td>2</td><td>4</td><td>5</td></tr>
+<tr><td>101</td><td>0,2</td><td>6</td><td>−∞</td></tr>
+<tr><td>110</td><td>1,2</td><td>7</td><td>−∞</td></tr>
+<tr><td>111</td><td>0,1,2</td><td>9</td><td>−∞</td></tr>
+</table></div>
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Время работы и память</span>
+<p style="margin-top:8px">Каждый из $n$ битов отсутствует ровно у половины масок. В полном графе расширений $n2^{n-1}$ рёбер. Сохранение уже вычисленных весов позволяет проверять каждое за $O(1)$. Итого получаем $O(n2^n)$ времени и $O(2^n)$ памяти для весов и стоимостей. Для сдвига на $n$ нужен тип с достаточной разрядностью.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Для (2,3), (3,4), (4,5) и W = 5 маска 011 выбирает первые два предмета, вес 5, цена 7. Полная маска 111 имеет вес 9 и недопустима.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Ускорение до $O(2^n)$ через младший бит</span>
+<p style="margin-top:8px">Пусть $s&gt;0$. Выражение $t=s\mathbin{\&amp;}(s-1)$ удаляет младшую единицу. При вычитании единицы младший установленный бит становится нулём, а все младшие нули превращаются в единицы. При побитовом И они снова обнуляются. Например, $101100_2$ переходит в $101000_2$, удалён бит 2.</p>
+<p style="margin-top:8px">Если индекс младшего установленного бита находится за $O(1)$, на маску достаточно одного перехода. Всего это $O(2^n)$ времени. Вычислим $w[s]=w[t]+w_2$ и $c[s]=c[t]+c_2$ для этого примера. Такие переходы возможны, потому что вес и стоимость однозначно задаются самим множеством. Из всех вариантов последнего добавленного предмета можно без потери выбрать любой. Для гамильтонова пути такой переход не годится, поскольку стоимость пути определяется ещё и порядком обхода.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Каждый из n предметов можно взять один раз при ограничении общего веса W. Бит i в маске S означает выбор предмета i. Есть 2ⁿ масок, включая пустую.</p>
+<p style="margin-top:8px">Храним суммарный вес w[S] и ценность c[S] именно выбранного множества. Для пустого оба равны 0. Выбираем любой установленный бит i, T = S без i. Тогда w[S] = w[T] + wᵢ и c[S] = c[T] + cᵢ.</p>
+<p style="margin-top:8px">T &lt; S, поэтому числовой порядок масок подходит. По индукции суммы точны, а любая допустимая упаковка представлена маской. Берём максимум c[S] среди w[S] ≤ W и запоминаем маску. Перебор всех добавляемых предметов даёт O(n·2ⁿ). С извлечением младшего бита и его индекса за O(1) достаточно O(2ⁿ) времени и памяти.</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Что кодирует маска в рюкзаке на подмножествах?</summary><p>Множество выбранных предметов. Установленный бит i означает, что предмет i взят.</p></details><details><summary>Когда маски полезнее таблицы по весам?</summary><p>При малом n и огромной вместимости. Размер таблицы масок не зависит от W.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Расширение допустимых состояний · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>Pair knapsack(Item[] a, <span class="tok-type">long</span> W) {
+    <span class="tok-type">int</span> n = a.length;
+    <span class="tok-type">int</span> count = <span class="tok-num">1</span> &lt;&lt; n;
+    <span class="tok-type">long</span>[] weight = zeros(count);
+    <span class="tok-type">long</span>[] d = filled(count, NEG_INF);
+    d[<span class="tok-num">0</span>] = <span class="tok-num">0</span>;
+    <span class="tok-type">int</span> best = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> s = <span class="tok-num">0</span>; s &lt; count; ++s) {
+        <span class="tok-kw">if</span> (d[s] == NEG_INF) <span class="tok-kw">continue</span>;
+        <span class="tok-kw">if</span> (d[s] &gt; d[best]) best = s;
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; n; ++i) {
+            <span class="tok-type">int</span> bit = <span class="tok-num">1</span> &lt;&lt; i;
+            <span class="tok-kw">if</span> ((s &amp; bit) != <span class="tok-num">0</span>) <span class="tok-kw">continue</span>;
+            <span class="tok-kw">if</span> (weight[s] + a[i].w &gt; W) <span class="tok-kw">continue</span>;
+            <span class="tok-type">int</span> t = s | bit;
+            weight[t] = weight[s] + a[i].w;
+            d[t] = d[s] + a[i].c;
+        }
+    }
+    <span class="tok-kw">return</span> Pair(d[best], best);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Кодирование множества битовой маской</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Переход с добавлением предмета</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Почему ответ находится среди всех масок</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Разбор для W = 5</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Время работы и память</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Ускорение до $O(2^n)$ через младший бит</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

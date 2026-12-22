@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 14 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 14 • Экзамен по АиСД
                         </div>
-                        <h1>Детерминированный поиск порядковой статистики</h1>
+                        <h1>Сортировка слиянием и инверсии</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Алгоритм поиска $k$-й порядковой статистики с использованием медианы медиан. Гарантия худшего времени $O(n)$ методом математической индукции. Анализ пространственной сложности.
+                            Сортировка слиянием. Подсчет числа инверсий.
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,241 +14,204 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">14</div>
                     </div>
                 </div>
-
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-select-def" class="nav-item nav-def">1. Постановка задачи</a>
-                        <a href="#sec-select-alg" class="nav-item nav-alg">2. Алгоритм с медианой медиан</a>
-                        <a href="#sec-select-complexity" class="nav-item nav-thm">3. Оценка худшего времени $O(n)$</a>
-                        <a href="#sec-memory" class="nav-item nav-geo">4. Анализ памяти $O(\log n)$</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
-
-                <!-- Main Column -->
-                <div class="ticket-main-col">
-
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
-
-                    <!-- 1. Постановка задачи -->
-                    <section id="sec-select-def" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Постановка задачи] Детерминированный линейный выбор</span>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-mergesort" class="nav-item nav-alg">1. Merge Sort</a>
+<a href="#sec-recurrence" class="nav-item nav-proof">2. Рекуррентность</a>
+<a href="#sec-inversions" class="nav-item nav-def">3. Понятие инверсии</a>
+<a href="#sec-count-inv" class="nav-item nav-alg">4. Подсчет инверсий</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Восстановление порядка при равных ключах</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-mergesort" class="vcard vcard-alg">
+                        <span class="vcard-title-pill">[Алгоритм] Сортировка слиянием (Merge Sort)</span>
                         <p>
-                            <strong>Входные данные:</strong> Массив $A[0 \dots n-1]$ из $n$ сравнимых элементов и целое число $k$ ($0 \le k < n$).
-                        </p>
-                        <p style="margin-top: 4px;">
-                            <strong>Цель:</strong> Найти $k$-ю порядковую статистику (элемент, который находился бы на позиции $k$, если бы массив был отсортирован).
-                        </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Проблема рандомизированного QuickSelect:</strong> При неудачном выборе опорных элементов рандомизированный выбор работает за худшее время $O(n^2)$. Задача — построить <strong>строго детерминированный алгоритм</strong>, гарантирующий работу за время $O(n)$ в абсолютно наихудшем случае.
-                        </p>
-                    </section>
-
-                    <!-- 2. Алгоритм с медианой медиан -->
-                    <section id="sec-select-alg" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Алгоритм] Детерминированный Select (с медианой медиан)</span>
-                        <p>
-                            Алгоритм $\mathrm{DeterministicSelect}(A, l, r, k)$ для поиска на отрезке $[l, r]$:
+                            Алгоритм основан на парадигме <strong>«разделяй и властвуй»</strong> (<em>Divide and Conquer</em>):
                         </p>
                         <ol style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>База:</strong> Если длина отрезка $n = r - l + 1 \le 5$, сортируем отрезок на месте вставками и сразу возвращаем элемент $A[k]$ за $O(1)$.</li>
-                            <li><strong>Вычисление пивота (медианы медиан):</strong>
-                                <ul style="margin-left: 18px; margin-top: 4px;">
-                                    <li>Разбиваем отрезок на $\lceil n/5 \rceil$ блоков по 5 элементов.</li>
-                                    <li>Сортируем каждую пятерку за константное время и помещаем ее медиану в начало отрезка (in-place сборка медиан).</li>
-                                    <li>Рекурсивно находим медиану массива собранных медиан:
-                                        $$M = \mathrm{DeterministicSelect}\left(A, l, l + \lceil n/5 \rceil - 1, l + \lfloor \lceil n/5 \rceil / 2 \rfloor\right)$$
-                                    </li>
-                                </ul>
+                            <li style="margin-bottom: 6px;">
+                                <strong>Разделение (Divide):</strong> Отрезок массива $A[l \dots r]$ делится пополам точкой $m = \lfloor (l + r) / 2 \rfloor$. База рекурсии: при $l \ge r$ массив из $\le 1$ элемента уже отсортирован.
                             </li>
-                            <li><strong>Разбиение Partition:</strong> Выполняем процедуру разбиения массива $[l, r]$ по значению $M$. Пусть элемент $M$ встал на индекс $m$.</li>
-                            <li><strong>Шаг ветвления:</strong>
-                                <ul style="margin-left: 18px; margin-top: 4px;">
-                                    <li>Если $m = k$, опорный элемент $M$ занял свою окончательную позицию — возвращаем $A[m]$.</li>
-                                    <li>Если $k < m$, искомый элемент меньше $M$ — рекурсивно запускаемся от левой части: $\mathrm{DeterministicSelect}(A, l, m - 1, k)$.</li>
-                                    <li>Если $k > m$, искомый элемент больше $M$ — рекурсивно запускаемся от правой части: $\mathrm{DeterministicSelect}(A, m + 1, r, k)$.</li>
-                                </ul>
+                            <li style="margin-bottom: 6px;">
+                                <strong>Властвование (Conquer):</strong> Рекурсивно вызывается сортировка левой половины $A[l \dots m]$ и правой половины $A[m+1 \dots r]$.
+                            </li>
+                            <li style="margin-bottom: 6px;">
+                                <strong>Слияние (Combine):</strong> Процедура $\mathrm{Merge}$ сливает две отсортированные половины в один упорядоченный массив с помощью двух указателей за $O(n)$ времени и $O(n)$ дополнительной памяти.
                             </li>
                         </ol>
+                        <p style="margin-top: 8px;">
+                            <strong>Обеспечение стабильности:</strong> При сравнении элементов $Left[i]$ и $Right[j]$, если $Left[i] \le Right[j]$, первым в результирующий массив всегда записывается элемент из левой половины. Это гарантирует строгое сохранение взаимного порядка равных элементов.
+                        </p>
                     </section>
-
-                    <!-- 3. Оценка худшего времени -->
-                    <section id="sec-select-complexity" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Теорема и Доказательство] Линейная сложность в худшем случае</span>
+<section id="sec-recurrence" class="vcard vcard-proof">
+                        <span class="vcard-title-pill">[Теорема] Анализ времени работы через дерево рекурсии</span>
                         <p>
-                            <strong>Теорема:</strong> Алгоритм детерминированного выбора порядковой статистики с медианой медиан работает за время $O(n)$ в абсолютно худшем случае.
+                            Время работы сортировки $n$ элементов описывается рекуррентным соотношением:
                         </p>
+                        $$T(n) = 2 \cdot T\left(\left\lfloor \frac{n}{2} \right\rfloor\right) + \Theta(n), \qquad T(1) = \Theta(1)$$
                         <p style="margin-top: 8px;">
-                            <strong>Доказательство:</strong>
-                            Время работы $T(n)$ складывается из четырех компонент:
+                            <strong>Доказательство через уровни дерева рекурсии:</strong>
                         </p>
-                        <ol style="margin-left: 20px; margin-top: 4px;">
-                            <li>Разбиение на пятерки и поиск их медиан: $\le c_1 n$.</li>
-                            <li>Рекурсивный поиск медианы среди $n/5$ медиан: $T(n/5)$.</li>
-                            <li>Процедура разбиения Partition на отрезке длины $n$: $\le c_2 n$.</li>
-                            <li>Рекурсивный поиск на следующем шаге: так как медиана медиан гарантированно превосходит не менее $3n/10$ элементов и не превосходит не менее $3n/10$ элементов, размер оставшейся подзадачи не превышает $\frac{7n}{10}$. Время этого шага: $T(7n/10)$.</li>
-                        </ol>
-                        <p style="margin-top: 8px;">
-                            Объединяя константы $c = c_1 + c_2$, получаем рекуррентность:
-                        </p>
-                        $$T(n) \le T\left(\frac{n}{5}\right) + T\left(\frac{7n}{10}\right) + cn$$
+                        <ul style="margin-left: 20px; margin-top: 4px;">
+                            <li style="margin-bottom: 6px;">На уровне $k$ дерева рекурсии находится ровно $2^k$ подзадач, каждая из которых имеет размер $\frac{n}{2^k}$.</li>
+                            <li style="margin-bottom: 6px;">Суммарное время работы слияния на уровне $k$ равно:
+                                $$2^k \cdot O\left(\frac{n}{2^k}\right) = O(n)$$
+                            </li>
+                            <li style="margin-bottom: 6px;">Глубина дерева рекурсии до базового случая размера $1$ составляет $h = \lceil \log_2 n \rceil + 1$.</li>
+                            <li>
+                                Суммируя по всем $\log_2 n$ уровням, получаем:
+                                $$T(n) = \sum_{k=0}^{\lceil \log_2 n \rceil} O(n) = O(n \log n)$$
+                            </li>
+                        </ul>
                         <p style="margin-top: 6px;">
-                            Методом математической индукции с гипотезой $T(n) \le 10 c n$:
+                            Время работы составляет $\Theta(n \log n)$ <strong>гарантированно</strong> во всех случаях (лучший, средний, худший).
                         </p>
-                        $$T(n) \le 10 c \left(\frac{n}{5}\right) + 10 c \left(\frac{7n}{10}\right) + cn = 2 c n + 7 c n + cn = 10 c n$$
-                        <div style="background: rgba(34,197,94,0.06); border-left: 3px solid #4ade80; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
-                            Так как сумма коэффициентов $\frac{1}{5} + \frac{7}{10} = \frac{9}{10} < 1$, рекуррентное дерево сжимается экспоненциально, гарантируя строгое время $O(n)$ без вероятностных оговорок.
-                        </div>
                     </section>
-
-                    <!-- 4. Память -->
-                    <section id="sec-memory" class="vcard vcard-geo">
-                        <span class="vcard-title-pill">[Память] Анализ пространственной сложности</span>
+<section id="sec-inversions" class="vcard vcard-def">
+                        <span class="vcard-title-pill">[Определение] Инверсия в массиве</span>
                         <p>
-                            <strong>Дополнительная память алгоритма:</strong>
+                            Пусть дан числовой массив $A[0 \dots n-1]$. <strong>Инверсией</strong> называется пара индексов $(i, j)$ такая, что:
                         </p>
-                        <ul style="margin-left: 20px; margin-top: 6px;">
-                            <li><strong>Память под массив:</strong> При in-place перестановке медиан пятерок в начало рабочего диапазона дополнительная динамическая память не требуется: $O(1)$.</li>
-                            <li><strong>Стек вызовов:</strong> Рекурсивный спуск состоит из двух типов вызовов: первый вызов (нахождение медианы медиан) уменьшает размер задачи в 5 раз, а второй (спуск в нужную часть после Partition) уменьшает размер задачи как минимум в $10/7$ раз.</li>
-                            <li>Следовательно, максимальная глубина дерева вызовов ограничена $O(\log n)$, и требуемая память стека составляет <strong>$O(\log n)$</strong>.</li>
+                        $$i < j \quad \text{и} \quad A[i] > A[j]$$
+                        <p style="margin-top: 8px;">
+                            <em>Свойства:</em>
+                        </p>
+                        <ul style="margin-left: 20px; margin-top: 4px;">
+                            <li>В отсортированном по неубыванию массиве число инверсий равно $0$.</li>
+                            <li>В массиве из различных элементов, отсортированном по убыванию, число инверсий максимально и равно $\frac{n(n-1)}{2} = \Theta(n^2)$.</li>
+                            <li>Каждый обмен соседних элементов в пузырьковой сортировке устраняет ровно одну инверсию.</li>
                         </ul>
                     </section>
-
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНО
-                         ===================================================== -->
-                    <div id="sec-extra"></div>
-
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">[Summary] Сводная таблица алгоритмов поиска порядковой статистики</span>
-                        <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px;">
-                            <thead>
-                                <tr style="border-bottom: 1px solid var(--border-color); text-align: left;">
-                                    <th style="padding: 6px 8px;">Алгоритм</th>
-                                    <th style="padding: 6px 8px;">Среднее время</th>
-                                    <th style="padding: 6px 8px;">Худшее время</th>
-                                    <th style="padding: 6px 8px;">Доп. память</th>
-                                    <th style="padding: 6px 8px;">Детерминированность</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Полная сортировка</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                    <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                    <td style="padding: 6px 8px;">$O(1)$ или $O(n)$</td>
-                                    <td style="padding: 6px 8px;">Детерминирован</td>
-                                </tr>
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                    <td style="padding: 6px 8px;"><strong>Randomized QuickSelect</strong></td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(n)$</strong></td>
-                                    <td style="padding: 6px 8px; color: #f87171;">$O(n^2)$</td>
-                                    <td style="padding: 6px 8px;">$O(1)$</td>
-                                    <td style="padding: 6px 8px;">Рандомизирован, малая константа</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 6px 8px;"><strong>Детерминированный Select (Медиана медиан)</strong></td>
-                                    <td style="padding: 6px 8px;">$O(n)$</td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(n)$</strong></td>
-                                    <td style="padding: 6px 8px;">$O(\log n)$ стек</td>
-                                    <td style="padding: 6px 8px;"><strong>Строго детерминирован в худшем случае</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
+<section id="sec-count-inv" class="vcard vcard-alg">
+                        <span class="vcard-title-pill">[Алгоритм] Подсчет числа инверсий за $O(n \log n)$</span>
+                        <p>
+                            Разобьем массив на левую половину $A[l \dots m]$ и правую половину $A[m+1 \dots r]$. Любая инверсия $(i, j)$ относится ровно к одной из трех категорий:
+                        </p>
+                        <ol style="margin-left: 20px; margin-top: 6px;">
+                            <li>Оба индекса в левой половине: $l \le i < j \le m$ (число таких инверсий $\mathrm{inv}_{left}$).</li>
+                            <li>Оба индекса в правой половине: $m+1 \le i < j \le r$ (число таких инверсий $\mathrm{inv}_{right}$).</li>
+                            <li>Разделенная инверсия (Cross-inversion): $l \le i \le m < j \le r$, где $A[i] > A[j]$.</li>
+                        </ol>
+                        <p style="margin-top: 8px;">
+                            <strong>Ключевая идея в процедуре слияния:</strong>
+                            <br>Пусть обе половины $Left$ и $Right$ уже отсортированы. Если при слиянии элемент $Right[j] < Left[i]$, то поскольку левая половина отсортирована, $Right[j]$ меньше не только $Left[i]$, но и <strong>всех последующих элементов левой половины</strong> от $i$ до $m$!
+                            <br>Следовательно, к счетчику инверсий прибавляется:
+                            $$\Delta = m - i + 1$$
+                            Таким образом, все разделенные инверсии подсчитываются на лету за время $O(n)$ без дополнительных циклов!
+                            $$\text{Итоговое время: } O(n \log n), \quad \text{Память: } O(n)$$
+                        </p>
                     </section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">При слиянии [2,4] и [1,3] единица даёт две инверсии, тройка ещё одну. Ответ 3. Максимум n(n−1)/2 может не поместиться в 32 бита.</p>
 
-                    <!-- Код на Java++ -->
-                    <section id="sec-code">
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Восстановление порядка при равных ключах</span>
+<p style="margin-top:8px">Проследим слияние записей $[(2,A),(4,B)]$ и $[(2,C),(3,D)]$. Начальные двойки равны. Берём левую, иначе нарушится стабильность и можно ошибочно засчитать равную пару. Теперь правая двойка меньше четвёрки, поэтому добавляем одну инверсию. Аналогично тройка даёт ещё одну. Ответ равен 2, а порядок одинаковых ключей сохранился.</p>
+<p style="margin-top:8px">При слиянии полуинтервалов $[l,m)$ и $[m,r)$ длина остатка левой части равна $m-i$. Для включительного левого куска $[l,m]$ нужно прибавлять $m-i+1$. Эти две записи выражают одно и то же правило для разных соглашений о границе.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+                        <span class="vcard-title-pill">★ Summary билета (ключевые факты)</span>
+                        <ul style="margin-left: 20px;">
+                            <li style="margin-bottom: 8px;">
+                                <strong>Сводная таблица параметров Merge Sort:</strong>
+                                <div style="overflow-x: auto; margin-top: 6px;">
+                                    <table style="width: 100%; font-size: 12px; border-collapse: collapse; text-align: left;">
+                                        <thead>
+                                            <tr style="border-bottom: 1.5px solid var(--border-color); color: var(--text-muted);">
+                                                <th style="padding: 6px 8px;">Параметр</th>
+                                                <th style="padding: 6px 8px;">Значение</th>
+                                                <th style="padding: 6px 8px;">Примечание</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                                <td style="padding: 6px 8px; font-weight: 700;">Худшее время</td>
+                                                <td style="padding: 6px 8px;">$O(n \log n)$</td>
+                                                <td style="padding: 6px 8px;">Строго гарантировано (в отличие от QuickSort)</td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                                <td style="padding: 6px 8px; font-weight: 700;">Лучшее / Среднее</td>
+                                                <td style="padding: 6px 8px;">$O(n \log n)$</td>
+                                                <td style="padding: 6px 8px;">Одинаково во всех случаях</td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                                <td style="padding: 6px 8px; font-weight: 700;">Доп. память</td>
+                                                <td style="padding: 6px 8px;">$O(n)$</td>
+                                                <td style="padding: 6px 8px;">Требуется вспомогательный буфер для слияния</td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                                <td style="padding: 6px 8px; font-weight: 700;">Стабильность</td>
+                                                <td style="padding: 6px 8px; color: #10b981; font-weight: 700;">Да (при $Left[i] \le Right[j]$)</td>
+                                                <td style="padding: 6px 8px;">Сохраняет порядок равных ключей</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Что такое инверсия?</summary><p>Пара индексов i &lt; j, для которой a[i] &gt; a[j].</p></details><details><summary>Почему при равенстве нельзя прибавлять длину суффикса?</summary><p>Равные элементы не образуют строгую инверсию.</p></details>
+</section>
+<section id="sec-code">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                             <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация детерминированного поиска $k$-й статистики на Java++
+                                💻 Реализация MergeSort с подсчетом инверсий на Java++
                             </span>
                         </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">DeterministicSelect</span> {
-    <span class="tok-com">// Поиск k-й порядковой статистики на отрезке [l, r] за гарантированное O(n)</span>
-    <span class="tok-kw">int</span> <span class="tok-func">select</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r, <span class="tok-kw">int</span> k) {
-        <span class="tok-kw">while</span> (r - l + <span class="tok-num">1</span> &gt; <span class="tok-num">5</span>) {
-            <span class="tok-com">// 1. Находим медиану медиан</span>
-            <span class="tok-kw">int</span> numMedians = <span class="tok-num">0</span>;
-            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = l; i &lt;= r; i += <span class="tok-num">5</span>) {
-                <span class="tok-kw">int</span> subR = <span class="tok-type">Math</span>.<span class="tok-func">min</span>(i + <span class="tok-num">4</span>, r);
-                <span class="tok-func">insertionSort</span>(a, i, subR);
-                <span class="tok-kw">int</span> medianIdx = i + (subR - i) / <span class="tok-num">2</span>;
-                <span class="tok-func">swap</span>(a, l + numMedians, medianIdx);
-                numMedians++;
-            }
+                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">MergeSortInv</span> {
+    <span class="tok-kw">long</span> <span class="tok-func">mergeAndCount</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span>[] temp, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> m, <span class="tok-kw">int</span> r) {
+        <span class="tok-kw">int</span> i = l, j = m + <span class="tok-num">1</span>, k = l;
+        <span class="tok-kw">long</span> invCount = <span class="tok-num">0</span>;
 
-            <span class="tok-com">// Рекурсивно находим пивот M среди собранных медиан</span>
-            <span class="tok-kw">int</span> pivot = <span class="tok-func">select</span>(a, l, l + numMedians - <span class="tok-num">1</span>, l + numMedians / <span class="tok-num">2</span>);
-
-            <span class="tok-com">// 2. Partition вокруг pivot M</span>
-            <span class="tok-kw">int</span> m = <span class="tok-func">partitionValue</span>(a, l, r, pivot);
-
-            <span class="tok-com">// 3. Сужение рабочего диапазона</span>
-            <span class="tok-kw">if</span> (m == k) {
-                <span class="tok-kw">return</span> a[m];
-            } <span class="tok-kw">else if</span> (k &lt; m) {
-                r = m - <span class="tok-num">1</span>;
+        <span class="tok-kw">while</span> (i &lt;= m &amp;&amp; j &lt;= r) {
+            <span class="tok-kw">if</span> (arr[i] &lt;= arr[j]) { <span class="tok-com">// знак &lt;= обеспечивает стабильность</span>
+                temp[k++] = arr[i++];
             } <span class="tok-kw">else</span> {
-                l = m + <span class="tok-num">1</span>;
+                temp[k++] = arr[j++];
+                invCount += (m - i + <span class="tok-num">1</span>); <span class="tok-com">// все оставшиеся в левой половине образуют инверсию</span>
             }
         }
+        <span class="tok-kw">while</span> (i &lt;= m) temp[k++] = arr[i++];
+        <span class="tok-kw">while</span> (j &lt;= r) temp[k++] = arr[j++];
+        <span class="tok-kw">for</span> (i = l; i &lt;= r; i++) arr[i] = temp[i];
 
-        <span class="tok-com">// Для остатка <= 5 сортируем вставками</span>
-        <span class="tok-func">insertionSort</span>(a, l, r);
-        <span class="tok-kw">return</span> a[k];
+        <span class="tok-kw">return</span> invCount;
     }
 
-    <span class="tok-kw">int</span> <span class="tok-func">partitionValue</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r, <span class="tok-kw">int</span> pivot) {
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = l; i &lt;= r; i++) {
-            <span class="tok-kw">if</span> (a[i] == pivot) { <span class="tok-func">swap</span>(a, i, r); <span class="tok-kw">break</span>; }
+    <span class="tok-kw">long</span> <span class="tok-func">sortAndCount</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span>[] temp, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
+        <span class="tok-kw">long</span> invCount = <span class="tok-num">0</span>;
+        <span class="tok-kw">if</span> (l &lt; r) {
+            <span class="tok-kw">int</span> m = l + (r - l) / <span class="tok-num">2</span>;
+            invCount += <span class="tok-func">sortAndCount</span>(arr, temp, l, m);
+            invCount += <span class="tok-func">sortAndCount</span>(arr, temp, m + <span class="tok-num">1</span>, r);
+            invCount += <span class="tok-func">mergeAndCount</span>(arr, temp, l, m, r);
         }
-        <span class="tok-kw">int</span> m = l;
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = l; i &lt; r; i++) {
-            <span class="tok-kw">if</span> (a[i] &lt; pivot) { <span class="tok-func">swap</span>(a, m, i); m++; }
-        }
-        <span class="tok-func">swap</span>(a, m, r);
-        <span class="tok-kw">return</span> m;
-    }
-
-    <span class="tok-kw">void</span> <span class="tok-func">insertionSort</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = l + <span class="tok-num">1</span>; i &lt;= r; i++) {
-            <span class="tok-kw">int</span> cur = a[i], j = i - <span class="tok-num">1</span>;
-            <span class="tok-kw">while</span> (j &gt;= l &amp;&amp; a[j] &gt; cur) {
-                a[j + <span class="tok-num">1</span>] = a[j];
-                j--;
-            }
-            a[j + <span class="tok-num">1</span>] = cur;
-        }
-    }
-
-    <span class="tok-kw">void</span> <span class="tok-func">swap</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> i, <span class="tok-kw">int</span> j) {
-        <span class="tok-kw">int</span> tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        <span class="tok-kw">return</span> invCount;
     }
 }</code></pre>
                     </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-select-def" class="nav-item nav-def">1. Постановка задачи</a>
-                        <a href="#sec-select-alg" class="nav-item nav-alg">2. Алгоритм с медианой</a>
-                        <a href="#sec-select-complexity" class="nav-item nav-thm">3. Оценка худшего времени $O(n)$</a>
-                        <a href="#sec-memory" class="nav-item nav-geo">4. Анализ памяти $O(\log n)$</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-mergesort" class="nav-item nav-alg">1. Merge Sort</a>
+<a href="#sec-recurrence" class="nav-item nav-proof">2. Рекуррентность</a>
+<a href="#sec-inversions" class="nav-item nav-def">3. Понятие инверсии</a>
+<a href="#sec-count-inv" class="nav-item nav-alg">4. Подсчет инверсий</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Восстановление порядка при равных ключах</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

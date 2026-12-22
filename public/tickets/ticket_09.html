@@ -1,12 +1,12 @@
-                <!-- Ticket Header Banner -->
+<!-- Ticket Header Banner -->
                 <div class="ticket-header-banner">
                     <div>
                         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
-                            Билет 09 • Коллоквиум по АиСД (1 семестр набора 2026)
+                            Билет 09 • Экзамен по АиСД
                         </div>
-                        <h1>Бинарная пирамида: Heapify и Heap Sort</h1>
+                        <h1>Метод монеток и push_back</h1>
                         <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
-                            Построение кучи за $O(n)$ (Heapify). Доказательство через сходящийся ряд. Пирамидальная сортировка (HeapSort) за $O(n \log n)$ in-place.
+                            Амортизированный анализ. Метод монеток. Применение на примере push_back в динамическом массиве.
                         </p>
                     </div>
                     <div class="ticket-badge-pill">
@@ -14,236 +14,208 @@
                         <div style="font-size: 26px; font-weight: 800; line-height: 1;">09</div>
                     </div>
                 </div>
-
-                <!-- Mobile Navigation Accordion (Visible on Mobile <= 860px) -->
-                <details class="mobile-toc-accordion">
-                    <summary>📑 Содержание билета (быстрый переход)</summary>
-                    <nav class="mobile-toc-nav">
-                        <a href="#sec-heap-review" class="nav-item nav-def">1. Определение кучи</a>
-                        <a href="#sec-heapify" class="nav-item nav-alg">2. Операция Heapify</a>
-                        <a href="#sec-heapify-thm" class="nav-item nav-thm">3. Время Heapify $O(n)$ (б/д)</a>
-                        <a href="#sec-heapsort" class="nav-item nav-thm">4. Сортировка Heap Sort</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-heapify-series-proof" class="nav-subitem nav-proof">– Доказательство $O(n)$ (Ряд)</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </details>
-
-                <!-- Main Column -->
-                <div class="ticket-main-col">
-
-                    <!-- =====================================================
-                         ЧАСТЬ I. ОСНОВНАЯ ПРОГРАММА БИЛЕТА
-                         ===================================================== -->
-
-                    <!-- 1. Определение кучи и инварианты -->
-                    <section id="sec-heap-review" class="vcard vcard-def">
-                        <span class="vcard-title-pill">[Определение] Бинарная пирамида и поддержка инварианта</span>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-amort-intro" class="nav-item nav-def">1. Понятие амортизации</a>
+<a href="#sec-coins-method" class="nav-item nav-alg">2. Метод монеток</a>
+<a href="#sec-coins-pushback" class="nav-item nav-proof">3. Правило 3 монеток</a>
+<a href="#sec-growth-strategy" class="nav-item nav-thm">4. Стратегии $+C$ vs $\times 2$</a>
+<a href="#sec-topic-0" class="nav-item nav-geo">5. Два способа вести счёт</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-amort-intro" class="vcard vcard-def">
+                        <span class="vcard-title-pill">[Определение] Амортизационный анализ (Amortized Analysis)</span>
                         <p>
-                            <strong>Бинарная пирамида (куча):</strong> Массив $A[0 \dots n-1]$, интерпретируемый как почти полное бинарное дерево, где для узла с индексом $i$:
-                        </p>
-                        $$\mathrm{parent}(i) = \left\lfloor \frac{i-1}{2} \right\rfloor, \quad \mathrm{left}(i) = 2i + 1, \quad \mathrm{right}(i) = 2i + 2$$
-                        <p style="margin-top: 8px;">
-                            Для реализации пирамидальной сортировки используется <strong>Max-Heap (куча на максимум)</strong>: для любого узла $i > 0$ выполняется $A[i] \le A[\mathrm{parent}(i)]$. Максимальный элемент всего массива находится в корне $A[0]$.
+                            В традиционном анализе оценивается худшее время выполнения <em>одиночной</em> операции. Однако в структурах данных единичная «тяжелая» операция (например, копирование всего массива) может происходить крайне редко и быть следствием накопления множества дешевых операций.
                         </p>
                         <p style="margin-top: 8px;">
-                            <strong>Процедура $\mathrm{siftDown}(i, n)$:</strong> Если элемент $A[i]$ меньше кого-то из своих сыновей, меняем его с наибольшим из сыновей и рекурсивно опускаем вниз. Время работы пропорционально высоте узла: $O(h)$.
+                            <strong>Амортизированная стоимость (Amortized Cost):</strong>
+                            Если последовательность из $m$ операций над структурой данных в худшем случае суммарно выполняется за время $T(m)$, то амортизированным временем одной операции называется величина:
                         </p>
+                        $$T_{\mathrm{amort}} = \frac{T(m)}{m}$$
+                        <div style="background: rgba(56,189,248,0.06); border-left: 3px solid #38bdf8; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
+                            <strong>Важное отличие от среднего времени:</strong> Амортизированная оценка <em>не является вероятностной</em>. Она гарантирует, что любая конкретная серия из $m$ операций в самом наихудшем сценарии займет суммарно не более $m \cdot T_{\mathrm{amort}}$ времени.
+                        </div>
                     </section>
-
-                    <!-- 2. Операция Heapify (buildHeap) -->
-                    <section id="sec-heapify" class="vcard vcard-alg">
-                        <span class="vcard-title-pill">[Алгоритм] Построение кучи снизу вверх за $O(n)$ (Heapify)</span>
+<section id="sec-coins-method" class="vcard vcard-alg">
+                        <span class="vcard-title-pill">[Метод] Бухгалтерский учет (Метод монеток / Banker's Method)</span>
                         <p>
-                            <strong>Задача:</strong> Превратить произвольный неупорядоченный массив $A[0 \dots n-1]$ в корректную Max-Heap на месте.
+                            Каждой элементарной операции присваивается фиктивная учетная стоимость в виртуальных «монетках» (credits):
                         </p>
-                        <p style="margin-top: 8px;">
-                            <strong>Идея построения кучи снизу вверх (Bottom-Up Heapify):</strong>
-                        </p>
-                        <ul style="margin-left: 20px; margin-top: 4px;">
-                            <li>Листья дерева (узлы с индексами от $\lfloor n/2 \rfloor$ до $n-1$) не имеют сыновей и уже тривиально образуют корректные одноэлементные кучи.</li>
-                            <li>Будем подниматься от последнего нелистового узла $i = \lfloor n/2 \rfloor - 1$ к корню $i = 0$ и вызывать $\mathrm{siftDown}(i)$.</li>
-                            <li><em>Инвариант:</em> Перед вызовом $\mathrm{siftDown}(i)$ оба поддерева $\mathrm{left}(i)$ и $\mathrm{right}(i)$ уже являются корректными кучами. После просеивания поддерево с корнем в $i$ становится корректной кучей.</li>
+                        <ul style="margin-left: 20px; margin-top: 6px;">
+                            <li>Пусть $c_i$ — реальная стоимость $i$-й операции (1 монета = $O(1)$ элементарных действий).</li>
+                            <li>Пусть $\hat{c}_i$ — назначенная нами учетная (амортизированная) стоимость.</li>
+                            <li>Если $\hat{c}_i > c_i$, избыток $\hat{c}_i - c_i$ помещается на банковский счет (или привязывается к конкретным элементам структуры как предоплаченный резерв).</li>
+                            <li>Если дорогая операция имеет $c_i > \hat{c}_i$, недостающая часть оплачивается накопленными монетами со счета.</li>
                         </ul>
-                    </section>
-
-                    <!-- 3. Доказательство линейности Heapify -->
-                    <section id="sec-heapify-proof" class="vcard vcard-proof">
-                        <span class="vcard-title-pill">[Теорема и Доказательство] Линейная сложность построения $O(n)$</span>
-                        <p>
-                            <strong>Теорема:</strong> Построение бинарной кучи методом $\mathrm{Heapify}$ из произвольного массива размера $n$ выполняется за время $O(n)$.
-                        </p>
                         <p style="margin-top: 8px;">
-                            <strong>Доказательство:</strong>
-                            Высота узла $h$ — это длина максимального пути от узла до листа в его поддереве.
+                            <strong>Фундаментальный инвариант банка:</strong> Баланс счета никогда не должен уходить в минус:
                         </p>
-                        <ol style="margin-left: 20px; margin-top: 6px;">
-                            <li style="margin-bottom: 6px;">
-                                В куче из $n$ элементов число узлов на высоте $h$ не превосходит $\left\lceil \frac{n}{2^{h+1}} \right\rceil$.
-                            </li>
-                            <li style="margin-bottom: 6px;">
-                                Время просеивания узла на высоте $h$ пропорционально $O(h)$ шагов.
-                            </li>
-                            <li style="margin-bottom: 6px;">
-                                Суммарное число операций:
-                                $$T(n) \le \sum_{h=0}^{\lfloor \log_2 n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil O(h) = O\left(n \sum_{h=1}^\infty \frac{h}{2^h}\right)$$
-                            </li>
-                            <li>
-                                <strong>Вычисление суммы бесконечного ряда $S = \sum_{h=1}^\infty \frac{h}{2^h}$ методом сдвига:</strong>
-                                $$S = \frac{1}{2} + \frac{2}{4} + \frac{3}{8} + \frac{4}{16} + \frac{5}{32} + \dots$$
-                                Умножим ряд на $\frac{1}{2}$:
-                                $$\frac{1}{2}S = \frac{1}{4} + \frac{2}{8} + \frac{3}{16} + \frac{4}{32} + \dots$$
-                                Вычтем второе равенство из первого:
-                                $$S - \frac{1}{2}S = \frac{1}{2} + \left(\frac{2}{4} - \frac{1}{4}\right) + \left(\frac{3}{8} - \frac{2}{8}\right) + \left(\frac{4}{16} - \frac{3}{16}\right) + \dots$$
-                                $$\frac{1}{2}S = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = \frac{1/2}{1 - 1/2} = 1 \implies S = 2$$
-                            </li>
-                        </ol>
-                        <p style="margin-top: 8px;">
-                            Подставляя сумму ряда $S = 2$:
-                            $$T(n) = O(n \cdot S) = O(2n) = O(n) \quad \blacksquare$$
+                        $$\sum_{i=1}^m \hat{c}_i - \sum_{i=1}^m c_i \ge 0 \quad \implies \quad \sum_{i=1}^m c_i \le \sum_{i=1}^m \hat{c}_i$$
+                        <p style="margin-top: 6px; font-size: 12.5px; opacity: 0.9;">
+                            Если баланс всегда $\ge 0$, то сумма назначенных учетных стоимостей служит строгой верхней гранью для суммарного реального времени!
                         </p>
                     </section>
-
-                    <!-- 4. Пирамидальная сортировка (Heap Sort) -->
-                    <section id="sec-heapsort" class="vcard vcard-thm">
-                        <span class="vcard-title-pill">[Алгоритм] Пирамидальная сортировка (Heap Sort)</span>
+<section id="sec-coins-pushback" class="vcard vcard-proof">
+                        <span class="vcard-title-pill">[Теорема и Доказательство] Амортизация push_back с удвоением (3 монетки)</span>
                         <p>
-                            Пирамидальная сортировка упорядочивает массив размера $n$ по неубыванию <strong>in-place</strong> за $O(n \log n)$:
+                            Рассмотрим динамический массив (вектор), удваивающий свою вместимость при заполнении: $N \to 2N$.
                         </p>
-                        <ol style="margin-left: 20px; margin-top: 6px;">
-                            <li style="margin-bottom: 6px;">
-                                <strong>Фаза 1 (Построение):</strong> Вызываем $\mathrm{Heapify}(A)$ для всего массива, превращая его в Max-Heap. Время: $O(n)$. В ячейке $A[0]$ находится абсолютный максимум.
-                            </li>
-                            <li style="margin-bottom: 6px;">
-                                <strong>Фаза 2 (Сортировка):</strong> Итерируемся $i$ от $n-1$ вниз до $1$:
-                                <ul>
-                                    <li>Меняем местами $A[0]$ и $A[i]$. Теперь максимальный элемент неотсортированной части встал на свое итоговое место в конец массива.</li>
-                                    <li>Уменьшаем размер кучи до $i$ (элемент $A[i]$ теперь считается зафиксированным).</li>
-                                    <li>Вызываем $\mathrm{siftDown}(0, i)$, восстанавливая свойство Max-Heap на префиксе длины $i$.</li>
+                        <p style="margin-top: 8px;">
+                            <strong>Теорема:</strong> Амортизированная стоимость операции $\mathrm{push\_back}$ при геометрическом расширении с коэффициентом 2 равна $O(1)$ (ровно <strong>3 монетки</strong>).
+                        </p>
+                        <p style="margin-top: 8px;">
+                            <strong>Доказательство методом монеток:</strong>
+                        </p>
+                        <ol style="margin-left: 20px; margin-top: 4px;">
+                            <li>Пусть запись одного элемента в массив стоит 1 монету, и копирование одного элемента на новое место при реаллокации тоже стоит 1 монету.</li>
+                            <li>За каждую операцию $\mathrm{push\_back}$ будем взимать <strong>3 монетки</strong> ($\hat{c} = 3$):
+                                <ul style="margin-left: 18px; margin-top: 4px;">
+                                    <li><strong>1-я монетка:</strong> Непосредственно оплачивает физическую запись нового элемента в ячейку массива.</li>
+                                    <li><strong>2-я монетка (депозит):</strong> Кладется на сам этот только что вставленный элемент (индекс $i$). Она будет использована в будущем для оплаты его переноса при следующем расширении.</li>
+                                    <li><strong>3-я монетка (депозит):</strong> Кладется на парный элемент из первой половины массива (индекс $i - N/2$), который уже был скопирован в прошлый раз и остался «без монет».</li>
                                 </ul>
                             </li>
-                        </ol>
-                        <p style="margin-top: 8px;">
-                            <strong>Анализ сложности:</strong>
-                            Фаза 1 требует $O(n)$. В фазе 2 выполняется $n-1$ просеиваний, каждое из которых занимает $O(\log n)$.
-                            $$T(n) = O(n) + \sum_{i=1}^{n-1} O(\log i) = O(n \log n)$$
-                            Память: $O(1)$ строго. Сортировка <strong>нестабильна</strong> (из-за далеких перестановок корня с хвостом).
-                        </p>
-                    </section>
-
-                    <!-- =====================================================
-                         ЧАСТЬ II. ДОПОЛНИТЕЛЬНЫЕ МАТЕРИАЛЫ К БИЛЕТУ
-                         ===================================================== -->
-
-                    <div id="sec-extra" class="extra-divider-banner">
-                        <div style="font-size: 11px; font-weight: 800; color: #ea580c; text-transform: uppercase; letter-spacing: 0.5px;">
-                            Часть II: Дополнительные материалы к билету
-                        </div>
-                        <div style="font-size: 16px; font-weight: 800; color: var(--text-primary); margin-top: 2px;">
-                            Summary билета и реализация HeapSort на Java++
-                        </div>
-                    </div>
-
-                    <!-- Summary билета -->
-                    <section id="sec-summary" class="vcard vcard-blitz">
-                        <span class="vcard-title-pill">★ Summary билета (ключевые факты)</span>
-                        <ul style="margin-left: 20px;">
-                            <li style="margin-bottom: 8px;">
-                                <strong>Сравнение подходов к построению кучи:</strong>
-                                <div style="overflow-x: auto; margin-top: 6px;">
-                                    <table style="width: 100%; font-size: 12px; border-collapse: collapse; text-align: left;">
-                                        <thead>
-                                            <tr style="border-bottom: 1.5px solid var(--border-color); color: var(--text-muted);">
-                                                <th style="padding: 6px 8px;">Метод</th>
-                                                <th style="padding: 6px 8px;">Порядок вызовов</th>
-                                                <th style="padding: 6px 8px;">Сложность</th>
-                                                <th style="padding: 6px 8px;">Причина различия</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">Последовательный Insert</td>
-                                                <td style="padding: 6px 8px;">Сверху вниз ($\mathrm{siftUp}$)</td>
-                                                <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                                <td style="padding: 6px 8px;">$\sim n/2$ листьев просеиваются на полную глубину $\log n$</td>
-                                            </tr>
-                                            <tr style="border-bottom: 1px solid var(--border-color);">
-                                                <td style="padding: 6px 8px; font-weight: 700;">Построение кучи снизу вверх (Heapify)</td>
-                                                <td style="padding: 6px 8px;">Снизу вверх ($\mathrm{siftDown}$)</td>
-                                                <td style="padding: 6px 8px;"><strong>$O(n)$</strong></td>
-                                                <td style="padding: 6px 8px;">Большинство узлов (листья) имеют высоту $0$ и не требуют шагов!</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+                            <li><strong>Инвариант перед реаллокацией:</strong>
+                                Перед расширением массив был заполнен на $N/2$ элементов. За время добавления второй половины из $N/2$ элементов в массив пришло:
+                                $$\frac{N}{2} \times 2 \text{ депозитные монетки} = N \text{ монет}$$
+                                Таким образом, на каждом из $N$ элементов массива лежит ровно по одной монете!
                             </li>
+                            <li><strong>Реаллокация:</strong>
+                                При заполнении выделяется массив размера $2N$. Чтобы скопировать все $N$ старых элементов на новое место, требуется ровно $N$ операций копирования.
+                                Эти операции полностью оплачиваются заготовленными $N$ монетами! Баланс в момент перекопирования становится равным 0, не уходя в минус.
+                            </li>
+                        </ol>
+                        <div style="background: rgba(34,197,94,0.06); border-left: 3px solid #4ade80; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
+                            Инвариант сохраняется на каждом цикле удвоения. Следовательно, учетная стоимость $\hat{c} = 3$ покрывает любые затраты, а амортизированное время $\mathrm{push\_back}$ строго равно $O(1)$.
+                        </div>
+                    </section>
+<section id="sec-growth-strategy" class="vcard vcard-thm">
+                        <span class="vcard-title-pill">[Анализ] Стратегии изменения емкости: $+C$ против $\times 2$</span>
+                        <p>
+                            Почему важно именно геометрическое, а не арифметическое расширение памяти?
+                        </p>
+                        <div style="margin-top: 8px;">
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: #f87171;">1. Арифметическое расширение (capacity += C)</h4>
+                            <p>
+                                При заполнении выделяется память на константу $C$ больше (например, $+1$ или $+100$). Для вставки $n$ элементов произойдет $n/C$ реаллокаций.
+                                Суммарное время копирования:
+                            </p>
+                            $$\sum_{k=1}^{n/C} (k \cdot C) = C \cdot \frac{\frac{n}{C} \cdot \left(\frac{n}{C} + 1\right)}{2} = \Theta\left(\frac{n^2}{C}\right) = \Theta(n^2)$$
+                            <p style="margin-top: 4px; font-size: 12.5px; color: #f87171;">
+                                Амортизированное время одного добавления: $\Theta(n^2) / n = \Theta(n)$ — <strong>катастрофически неэффективно!</strong>
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 12px;">
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: #4ade80;">2. Геометрическое расширение (capacity *= k, k > 1)</h4>
+                            <p>
+                                Емкость умножается на константу $k > 1$ (обычно $k = 2$, в MSVC $k = 1.5$). Число реаллокаций: $\log_k n$.
+                                Суммарное время копирования элементов:
+                            </p>
+                            $$\sum_{j=0}^{\log_2 n} 2^j = 2^{\log_2 n + 1} - 1 = 2n - 1 = \Theta(n)$$
+                            <p style="margin-top: 4px; font-size: 12.5px; color: #4ade80;">
+                                Амортизированное время: $\Theta(n) / n = O(1)$.
+                            </p>
+                        </div>
+                    </section>
+<section id="sec-topic-0" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Два способа вести счёт</span>
+<p style="margin-top:8px">Монеты можно связать с элементами динамического массива. Можно вести эквивалентный общий счёт. За каждую вставку получаем 3, тратим 1 на запись и при расширении ещё столько, сколько элементов было в массиве. Для первых вставок с нулевой начальной ёмкостью получается следующая картина.</p>
+<div class="exam-table"><table><tr><th>Размер после вставки</th><th>Ёмкость</th><th>Реальная цена</th><th>Остаток монет</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>2</td><td>2</td><td>3</td></tr>
+<tr><td>3</td><td>4</td><td>3</td><td>3</td></tr>
+<tr><td>4</td><td>4</td><td>1</td><td>5</td></tr>
+<tr><td>5</td><td>8</td><td>5</td><td>3</td></tr>
+<tr><td>6</td><td>8</td><td>1</td><td>5</td></tr>
+<tr><td>7</td><td>8</td><td>1</td><td>7</td></tr>
+<tr><td>8</td><td>8</td><td>1</td><td>9</td></tr>
+<tr><td>9</td><td>16</td><td>9</td><td>3</td></tr>
+</table></div><p style="margin-top:8px">После удвоения начиная с ёмкости 4 баланс уменьшается, но не становится отрицательным. Само равенство суммарной стоимости и выданных монет за вычетом остатка не требует предполагать случайный порядок операций.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">При вместимости 4 вставки третьего и четвёртого элементов откладывают четыре монеты. Перед записью пятого ими оплачивается перенос всех четырёх.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-summary" class="vcard vcard-blitz">
+                        <span class="vcard-title-pill">[Summary] Ключевые тезисы метода монеток</span>
+                        <ul style="margin-left: 20px; margin-top: 6px; font-size: 13px;">
+                            <li><strong>Амортизированная стоимость:</strong> Гарантированная средняя стоимость операции в худшей серии длины $m$.</li>
+                            <li><strong>Баланс монет:</strong> Сумма учетных стоимостей обязана мажорировать сумму реальных стоимостей: $\sum \hat{c}_i \ge \sum c_i$.</li>
+                            <li><strong>Правило 3 монет для push_back:</strong> 1 монета на запись, 1 монета на перенос себя в будущем, 1 монета на перенос элемента из первой половины.</li>
+                            <li><strong>Результат:</strong> За $N/2$ простых добавлений накапливается ровно $N$ монет, покрывающих перекопирование всего массива размера $N$.</li>
                         </ul>
                     </section>
-
-                    <!-- Реализация на Java++ -->
-                    <section id="sec-code">
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Что такое амортизированная оценка?</summary><p>Амортизированная оценка ограничивает суммарную стоимость последовательности операций. Вероятностных предположений о входах нет. Метод монеток назначает операциям плату, которой хватает на текущую работу и запас на будущую.</p></details><details><summary>Почему рост на одну ячейку не подходит?</summary><p>При каждом расширении с переносом копируем 1 + 2 + … + (m−1) = Θ(m²) элементов.</p></details>
+</section>
+<section id="sec-code">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                             <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">
-                                💻 Реализация Heapify и HeapSort на Java++
+                                💻 Реализация динамического вектора с амортизированным push_back на Java++
                             </span>
                         </div>
-                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">HeapSortAlgorithm</span> {
-    <span class="tok-kw">void</span> <span class="tok-func">siftDown</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> i, <span class="tok-kw">int</span> n) {
-        <span class="tok-kw">while</span> (<span class="tok-num">2</span> * i + <span class="tok-num">1</span> &lt; n) {
-            <span class="tok-kw">int</span> left = <span class="tok-num">2</span> * i + <span class="tok-num">1</span>;
-            <span class="tok-kw">int</span> right = <span class="tok-num">2</span> * i + <span class="tok-num">2</span>;
-            <span class="tok-kw">int</span> largest = left;
+                        <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">DynamicArray</span> {
+    <span class="tok-kw">private int</span>[] data;
+    <span class="tok-kw">private int</span> size;
+    <span class="tok-kw">private int</span> capacity;
 
-            <span class="tok-kw">if</span> (right &lt; n &amp;&amp; a[right] &gt; a[left]) {
-                largest = right;
-            }
-            <span class="tok-kw">if</span> (a[i] &gt;= a[largest]) {
-                <span class="tok-kw">break</span>;
-            }
-            <span class="tok-func">swap</span>(a, i, largest);
-            i = largest;
-        }
+    <span class="tok-func">DynamicArray</span>() {
+        <span class="tok-kw">this</span>.capacity = <span class="tok-num">1</span>;
+        <span class="tok-kw">this</span>.size = <span class="tok-num">0</span>;
+        <span class="tok-kw">this</span>.data = <span class="tok-kw">new int</span>[capacity];
     }
 
-    <span class="tok-com">// Построение Max-Heap за O(n)</span>
-    <span class="tok-kw">void</span> <span class="tok-func">heapify</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> n) {
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = n / <span class="tok-num">2</span> - <span class="tok-num">1</span>; i &gt;= <span class="tok-num">0</span>; i--) {
-            <span class="tok-func">siftDown</span>(a, i, n);
+    <span class="tok-com">// Амортизированная сложность: O(1)</span>
+    <span class="tok-com">// Худшая единичная операция: O(n)</span>
+    <span class="tok-kw">void</span> <span class="tok-func">push_back</span>(<span class="tok-kw">int</span> value) {
+        <span class="tok-kw">if</span> (size == capacity) {
+            <span class="tok-func">reallocate</span>(capacity * <span class="tok-num">2</span>);
         }
+        data[size] = value;
+        size++;
     }
 
-    <span class="tok-com">// Сортировка на месте за O(n log n)</span>
-    <span class="tok-kw">void</span> <span class="tok-func">heapSort</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> n) {
-        <span class="tok-func">heapify</span>(a, n); <span class="tok-com">// Фаза 1: O(n)</span>
-
-        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = n - <span class="tok-num">1</span>; i &gt; <span class="tok-num">0</span>; i--) {
-            <span class="tok-func">swap</span>(a, <span class="tok-num">0</span>, i); <span class="tok-com">// Максимум в конец</span>
-            <span class="tok-func">siftDown</span>(a, <span class="tok-num">0</span>, i); <span class="tok-com">// Восстановление кучи на префиксе i</span>
+    <span class="tok-kw">private void</span> <span class="tok-func">reallocate</span>(<span class="tok-kw">int</span> newCapacity) {
+        <span class="tok-kw">int</span>[] newData = <span class="tok-kw">new int</span>[newCapacity];
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; size; i++) {
+            newData[i] = data[i]; <span class="tok-com">// Оплачено заготовленными монетами!</span>
         }
+        <span class="tok-kw">this</span>.data = newData;
+        <span class="tok-kw">this</span>.capacity = newCapacity;
     }
 
-    <span class="tok-kw">void</span> <span class="tok-func">swap</span>(<span class="tok-kw">int</span>[] a, <span class="tok-kw">int</span> i, <span class="tok-kw">int</span> j) {
-        <span class="tok-kw">int</span> tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    <span class="tok-kw">int</span> <span class="tok-func">get</span>(<span class="tok-kw">int</span> index) {
+        <span class="tok-kw">return</span> data[index];
+    }
+
+    <span class="tok-kw">int</span> <span class="tok-func">getSize</span>() {
+        <span class="tok-kw">return</span> size;
     }
 }</code></pre>
                     </section>
-
-                </div>
-
-                <!-- Desktop Right Margin Column: Sticky TOC -->
-                <aside class="tufte-margin">
-                    <nav class="margin-nav-card">
-                        <div class="margin-nav-head">Содержание билета</div>
-                        <a href="#sec-heap-review" class="nav-item nav-def">1. Определение кучи</a>
-                        <a href="#sec-heapify" class="nav-item nav-alg">2. Heapify $O(n)$</a>
-                        <a href="#sec-heapify-proof" class="nav-item nav-proof">3. Доказательство $O(n)$</a>
-                        <a href="#sec-heapsort" class="nav-item nav-thm">4. Сортировка HeapSort</a>
-                        <div class="nav-divider"></div>
-                        <a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
-                        <a href="#sec-heapify-series-proof" class="nav-subitem nav-proof">– Доказательство $O(n)$ (Ряд)</a>
-                        <a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
-                        <a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a>
-                    </nav>
-                </aside>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-amort-intro" class="nav-item nav-def">1. Понятие амортизации</a>
+<a href="#sec-coins-method" class="nav-item nav-alg">2. Метод монеток</a>
+<a href="#sec-coins-pushback" class="nav-item nav-proof">3. Правило 3 монеток</a>
+<a href="#sec-growth-strategy" class="nav-item nav-thm">4. Стратегии $+C$ vs $\times 2$</a>
+<a href="#sec-topic-0" class="nav-item nav-geo">5. Два способа вести счёт</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

@@ -1,0 +1,142 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 33 • Экзамен по АиСД
+                        </div>
+                        <h1>Хеш-таблица на цепочках</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Хеш-функция. Коллизия. Хеш-таблица и основные операции. Хеш-таблица на цепочках (время работы б/д).
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">33</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Прямая адресация и хеширование</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. От функции к бакету</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Корректность операций и роль сравнения</a>
+<a href="#sec-topic-3" class="nav-item nav-thm">4. Загрузка и худший случай</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-collisions" class="nav-subitem nav-geo">– Принцип Дирихле и коллизии</a>
+<a href="#sec-rehash" class="nav-subitem nav-geo">– Стоимость перестройки таблицы</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Что именно считается константой</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Прямая адресация и хеширование</span>
+<p style="margin-top:8px">Рассмотрим множество возможных ключей $U$. Если ключи — целые от нуля до $u-1$, можно хранить массив из $u$ флагов. При вставке $x$ поднимаем флаг в позиции $x$, при удалении опускаем. Проверка стоит $O(1)$ в худшем случае, зато одно только обнуление массива занимает $\Theta(u)$.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] От функции к бакету</span>
+<p style="margin-top:8px">Если дана широкая целочисленная хеш-функция $H$, индекс можно получить как $h(x)=H(x)\bmod m$ с остатком от 0 до $m-1$. Список $B_j$ всех записей с индексом $j$ называется бакетом. Инвариант цепочек удобно записать так</p>
+<p style="margin-top:8px">$$B_j=\{(x,v)\mid x\text{ хранится в таблице},\ h(x)=j\}.$$</p>
+<p style="margin-top:8px">У каждой записи ровно один бакет. В словаре каждому ключу соответствует одно актуальное значение. При совпадении индексов сравниваем исходные ключи. Для строк это может занимать время, зависящее от длины строки. В стандартной оценке отдельно договариваемся, что вычисление индекса и проверка равенства стоят константу.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Корректность операций и роль сравнения</span>
+<p style="margin-top:8px">Для пустой таблицы инвариант выполнен. Поиск отсутствующего в выбранной цепочке ключа может сразу вернуть отказ, поскольку в другом списке его быть не может. Обновление меняет лишь значение, новая запись попадает именно в свой список. Удаление исключает одну найденную пару, не меняя индексов оставшихся записей. По индукции после любой последовательности действий поиск верен.</p>
+<p style="margin-top:8px">Проследим ошибку с массивом флагов при $m=5$. Сначала добавим 2 и 7, затем удалим 2. Очистка общего флага приведёт к ложному отрицательному ответу для 7. Если флаг оставить, получим ложный положительный ответ для 2. Цепочка различает эти состояния.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Загрузка и худший случай</span>
+<p style="margin-top:8px">При длине списка $L$ поиск с проверкой отсутствия делает $L$ сравнений. При гарантии, что ключ новый, вставка в голову односвязного списка возможна за $O(1)$ независимо от $L$. Для вставки с проверкой уникальности платим ещё и за поиск.</p>
+
+<p style="margin-top:8px">Коэффициент загрузки контролирует среднюю длину, но отдельно взятый список может содержать все записи. Например, все кратные $m$ при остаточном хешировании попадают в нулевой бакет. Для оценки времени фиксированного запроса понадобится модель из билета 34.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">При h(x) = x mod 5 ключи 2, 7 и 12 попадают в ячейку 2. Удаление 7 оставляет 2 и 12 доступными.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-collisions" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Принцип Дирихле и коллизии</span>
+<p style="margin-top:8px">Пусть ключи — восьмизначные номера, а в таблице всего тысяча записей. Мы резервируем сто миллионов флагов. Сжатие диапазона до $m$ ячеек экономит место, но при $|U|&gt;m$ по принципу Дирихле найдутся два различных ключа с одним адресом. Это утверждение про всё множество возможных входов. На конкретном маленьком наборе совпадений может и не оказаться.</p>
+</section>
+<section id="sec-rehash" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Стоимость перестройки таблицы</span>
+<p style="margin-top:8px">При увеличении таблицы с 5 до 10 ячеек ключ 7 должен переехать из бакета 2 в бакет 7. Простое копирование старых голов списков нарушит инвариант. Пересчитываем индексы всех записей, вставляя их без повторного поиска. Это $O(m+n)$ работы. Если расширять таблицу вдвое при достижении фиксированного порога загрузки, затраты на перестройки до размера $n$ образуют геометрическую сумму $O(n)$ при постоянной начальной ёмкости.</p>
+</section>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Что именно считается константой</span>
+<p style="margin-top:8px">Пусть ключи — строки длины до $L$. Если вычисление хеша читает все символы, то ещё до просмотра цепочки мы потратили $O(L)$. При совпадении хешей приходится проверять сами строки. Для цепочки длины $s$ верхняя граница составит $O((s+1)L)$ при $L\ge1$. Можно хранить рядом с записью полный хеш, чтобы отсеивать кандидатов, совпавших только после взятия остатка.</p>
+<p style="margin-top:8px">Например, при $m=10$ значения полного хеша 27 и 37 дают один индекс 7. По полному хешу их ещё можно различить. Если же у двух разных строк совпало и полное значение, последнее слово остаётся за сравнением ключей. Это объясняет, почему отдельно оговаривается модель стоимости операций.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Хеш-функция h отображает множество возможных ключей в индексы 0…m−1. Коллизия — совпадение h(x) и h(y) для различных ключей. Равные ключи обязаны иметь одинаковый хеш.</p>
+<p style="margin-top:8px">В каждой ячейке хранится список пар ключ–значение. Find просматривает цепочку h(x) и проверяет равенство самих ключей. Insert обновляет найденную запись или добавляет новую. Erase находит запись и исключает её из списка.</p>
+<p style="margin-top:8px">При n записях память O(m+n). При константной цене хеша и сравнения время O(1+длина цепочки), в худшем случае O(n). При простом равномерном хешировании ожидаемое время O(1+n/m). Чтобы ограничить загрузку, увеличиваем массив и заново распределяем ключи. Одна перестройка может стоить линейного времени.</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Дайте определение коллизии.</summary><p>Для разных ключей x и y выполняется h(x) = h(y).</p></details><details><summary>Почему нельзя проверять только хеш?</summary><p>Разные ключи могут иметь один индекс, поэтому совпадение индекса лишь выбирает список кандидатов.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Словарь с отдельными цепочками · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-kw">class</span> ChainMap {
+    List&lt;Entry&gt;[] buckets;
+
+    ChainMap(<span class="tok-type">int</span> m) {
+        require(m &gt; <span class="tok-num">0</span>);
+        buckets = <span class="tok-kw">new</span> List&lt;Entry&gt;[m];
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> j = <span class="tok-num">0</span>; j &lt; m; ++j)
+            buckets[j] = <span class="tok-kw">new</span> List&lt;Entry&gt;();
+    }
+
+    List&lt;Entry&gt; chain(Key x) {
+        <span class="tok-kw">return</span> buckets[floorMod(hash(x), buckets.length)];
+    }
+
+    Entry find(Key x) {
+        <span class="tok-kw">for</span> (Entry e : chain(x))
+            <span class="tok-kw">if</span> (equal(e.key, x)) <span class="tok-kw">return</span> e;
+        <span class="tok-kw">return</span> null;
+    }
+
+    <span class="tok-kw">void</span> put(Key x, <span class="tok-type">Value</span> value) {
+        Entry e = find(x);
+        <span class="tok-kw">if</span> (e == null) chain(x).pushFront(<span class="tok-kw">new</span> Entry(x, value));
+        <span class="tok-kw">else</span> e.value = value;
+    }
+
+    <span class="tok-type">bool</span> erase(Key x) {
+        List&lt;Entry&gt; b = chain(x);
+        <span class="tok-kw">for</span> (Iterator it = b.begin(); it != b.end(); ++it) {
+            <span class="tok-kw">if</span> (equal(it.get().key, x)) {
+                b.erase(it);
+                <span class="tok-kw">return</span> true;
+            }
+        }
+        <span class="tok-kw">return</span> false;
+    }
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Прямая адресация и хеширование</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. От функции к бакету</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Корректность операций и роль сравнения</a>
+<a href="#sec-topic-3" class="nav-item nav-thm">4. Загрузка и худший случай</a>
+<a href="#sec-example" class="nav-item nav-geo">5. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-collisions" class="nav-subitem nav-geo">– Принцип Дирихле и коллизии</a>
+<a href="#sec-rehash" class="nav-subitem nav-geo">– Стоимость перестройки таблицы</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Что именно считается константой</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

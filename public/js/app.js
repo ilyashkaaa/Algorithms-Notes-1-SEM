@@ -1,79 +1,20 @@
-// ==============================================================================
-// АиСД Коллоквиум — Frontend Application Logic & Modern Mobile Experience
-// ==============================================================================
-
-// 29 Tickets Full Catalog & Metadata
-const TICKETS_DATA = [
-    { id: 1,  num: "01", module: 1, title: "Сложность алгоритма, O, Θ, Ω", moduleName: "Модуль 1: Анализ, Поиск и Теория чисел" },
-    { id: 2,  num: "02", module: 1, title: "Бинарный поиск и вещественный бинпоиск", moduleName: "Модуль 1: Анализ, Поиск и Теория чисел" },
-    { id: 3,  num: "03", module: 1, title: "Префиксные суммы и обобщения", moduleName: "Модуль 1: Анализ, Поиск и Теория чисел" },
-    { id: 4,  num: "04", module: 1, title: "Факторизация, функция Эйлера, Zm", moduleName: "Модуль 1: Анализ, Поиск и Теория чисел" },
-    { id: 5,  num: "05", module: 1, title: "Классическое и линейное решето Эратосфена", moduleName: "Модуль 1: Анализ, Поиск и Теория чисел" },
-    { id: 6,  num: "06", module: 2, title: "Нижняя граница сортировок, стабильность", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 7,  num: "07", module: 2, title: "Сортировка слиянием, число инверсий", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 8,  num: "08", module: 2, title: "Бинарная пирамида: базовые операции", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 9,  num: "09", module: 2, title: "Heapify и пирамидальная сортировка", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 10, num: "10", module: 2, title: "Быстрая сортировка, Partition O(1)", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 11, num: "11", module: 2, title: "Порядковая статистика со случайным пивотом", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 12, num: "12", module: 2, title: "Алгоритм медианы медиан", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 13, num: "13", module: 2, title: "QuickSort с медианой медиан", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 14, num: "14", module: 2, title: "Порядковая статистика с медианой медиан", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 15, num: "15", module: 2, title: "Сортировка подсчетом, алгоритм LSD", moduleName: "Модуль 2: Сортировки и Пирамиды" },
-    { id: 16, num: "16", module: 3, title: "Амортизация: метод монеток, push_back", moduleName: "Модуль 3: Амортизация и Базовые контейнеры" },
-    { id: 17, num: "17", module: 3, title: "Амортизация: метод потенциалов", moduleName: "Модуль 3: Амортизация и Базовые контейнеры" },
-    { id: 18, num: "18", module: 3, title: "Линейные контейнеры, очередь со стеками", moduleName: "Модуль 3: Амортизация и Базовые контейнеры" },
-    { id: 19, num: "19", module: 4, title: "Бинарное дерево поиска (BST): Find, Insert, Erase", moduleName: "Модуль 4: Деревья поиска" },
-    { id: 20, num: "20", module: 4, title: "BST: Порядковая статистика, LowerBound", moduleName: "Модуль 4: Деревья поиска" },
-    { id: 21, num: "21", module: 4, title: "AVL-дерево: Повороты, балансировка", moduleName: "Модуль 4: Деревья поиска" },
-    { id: 22, num: "22", module: 4, title: "Декартово дерево (Treap)", moduleName: "Модуль 4: Деревья поиска" },
-    { id: 23, num: "23", module: 4, title: "Splay-дерево: zig, zig-zig, zig-zag", moduleName: "Модуль 4: Деревья поиска" },
-    { id: 24, num: "24", module: 4, title: "Splay-дерево: Split и Merge через Splay", moduleName: "Модуль 4: Деревья поиска" },
-    { id: 25, num: "25", module: 5, title: "RMQ, RSQ: online/offline, static/dynamic", moduleName: "Модуль 5: Запросы на отрезках и Неявные ключи" },
-    { id: 26, num: "26", module: 5, title: "Разреженная таблица (Sparse Table)", moduleName: "Модуль 5: Запросы на отрезках и Неявные ключи" },
-    { id: 27, num: "27", module: 5, title: "Дерево отрезков без групповых операций", moduleName: "Модуль 5: Запросы на отрезках и Неявные ключи" },
-    { id: 28, num: "28", module: 5, title: "Дерево отрезков с групповым обновлением", moduleName: "Модуль 5: Запросы на отрезках и Неявные ключи" },
-    { id: 29, num: "29", module: 5, title: "Treap по неявному ключу: разворот подотрезка", moduleName: "Модуль 5: Запросы на отрезках и Неявные ключи" }
-];
-
-// Keyword & content index for all 29 tickets (for comprehensive search)
-const TICKET_CONTENT_INDEX = {
-    1: "сложность асимптотика временная пространственная память о большое омега тета o big-o omega theta константа сравнения примеры",
-    2: "бинарный поиск бинпоиск по ответу вещественный monothonicity непрерывный монотонность точность eps",
-    3: "префиксные суммы ассоциативная операция обратимая операция группа полугруппа rsq префиксы",
-    4: "факторизация чисел функция эйлера zm вычеты кольцо малая теорема ферма теорема эйлера обратный по модулю алгоритм евклида расширенный диофантово",
-    5: "решето эратосфена простое число простые числа n log log n линейное решето минделитель минимальный простой делитель факторизация за линейное",
-    6: "сортировки нижняя граница времени сравнения n log n информационная энтропия дерево решений стабильная сортировка устойчивая инвариант",
-    7: "сортировка слиянием merge sort инверсии подсчет инверсий разделяй и властвуй рекурсия",
-    8: "бинарная пирамида двоичная куча heap свойство пирамиды siftup siftdown просеивание вверх вниз extract min max insert",
-    9: "бинарная пирамида heapify построение кучи за линейное время пирамидальная сортировка heapsort o(n)",
-    10: "быстрая сортировка quicksort partition lomuto hoare разделение на месте o(1) доппамять случайный пивот рандомизация",
-    11: "поиск порядковой статистики quickselect k-я статистика случайный пивот математическое ожидание o(n)",
-    12: "алгоритм медианы медиан bfprt деление на пятерки поиск медианы детерминированный выбор пивота время работы",
-    13: "быстрая сортировка медиана медиан quicksort худший случай гарантированное o(n log n)",
-    14: "поиск порядковой статистики медиана медиан детерминированный алгоритм o(n)",
-    15: "сортировка подсчетом counting sort стабильный вариант lsd поразрядная цифровая radix sort разряды",
-    16: "амортизированный анализ метод монеток бухгалтерский учет динамический массив push_back capacity учетная стоимость кредиты",
-    17: "амортизированный анализ метод потенциалов фи потенциал phi push_back dynamic array телескопическая сумма",
-    18: "линейные контейнеры односвязный двусвязный список стек очередь дек кольцевой буфер ring buffer очередь на двух стеках ассоциативная операция rmq",
-    19: "бинарное дерево поиска bst find insert erase удаление слияние детей поиск вставка дерево поиска",
-    20: "бинарное дерево поиска bst lowerbound порядковая статистика size размер поддерева ранг поиск элемента по номеру",
-    21: "avl дерево авл повороты балансировка теорема о высоте фибоначчи малый правый левый поворот большой поворот баланс фактора",
-    22: "декартово дерево treap дерамида кучедерево split merge bst куча heap существование единственность индукция теорема о высоте индикаторы индикаторные случайные величины случайные приоритеты java++ erasefast find lowerbound дубликаты вихрь мерсенна стековый переполнение персистентность неявный ключ rmq rsq ловушки экзаменатора инвариант max-heap",
-    23: "splay дерево сплей zig zig-zig zig-zag вращения лемма о доступе теорема о времени операции splay амортизация",
-    24: "splay дерево операции через splay split merge разрезание слияние выразимость",
-    25: "rmq rsq range minimum sum query static dynamic online offline постановки задач запросы на отрезках",
-    26: "разреженная таблица sparse table st idempotency идемпотентность o(1) на запрос степень двойки o(n log n) предподсчет",
-    27: "дерево отрезков segment tree область применимости построение изменение в точке точечный запрос сумма минимум без группового",
-    28: "дерево отрезков segment tree lazy propagation отложенная модификация групповое обновление массовые операции пуш push проталкивание",
-    29: "декартово дерево по неявному ключу implicit treap разворот подотрезка reverse перевернуть подотрезок массив супермассив size"
+let currentTicketId = 1;
+const loadedTicketsCache = Object.fromEntries(TICKETS_DATA.map(t => [t.id,t.html]));
+const TICKET_CONTENT_INDEX = Object.fromEntries(TICKETS_DATA.map(t => [
+    t.id, t.html.replace(/<[^>]*>/g, ' ').toLowerCase()
+]));
+const fallback = new Map();
+const prefs = {
+    getItem(key) { try {return localStorage.getItem(key);} catch {return fallback.get(key);} },
+    setItem(key,value) {
+        try {localStorage.setItem(key,value);} catch {fallback.set(key,value);}
+    }
 };
-
-let currentTicketId = 22;
-const loadedTicketsCache = {};
 
 // Application Bootstrap
 document.addEventListener('DOMContentLoaded', () => {
-    localStorage.removeItem('algo_ticket_font_scale');
+    TICKETS_DATA.forEach(t => refreshBadge(t.id));
+    window.addEventListener('resize', () => updateMobileTicketStrip(currentTicketId));
     document.documentElement.style.removeProperty('--ticket-font-scale');
     initTheme();
     initReadingProgress();
@@ -103,7 +44,7 @@ function initReadingProgress() {
 }
 
 // ==============================================================================
-// 2. Mobile Horizontal Ticket Strip (01..29 Quick Chips)
+// 2. Mobile Horizontal Ticket Strip (01..49 Quick Chips)
 // ==============================================================================
 function initMobileTicketStrip() {
     const strip = document.getElementById('mobileTicketStrip');
@@ -184,14 +125,14 @@ function initMobileBottomBar() {
 
 function goToAdjacentTicket(delta) {
     const nextId = currentTicketId + delta;
-    if (nextId >= 1 && nextId <= 29) {
+    if (nextId >= 1 && nextId <= TICKETS_DATA.length) {
         const dirText = delta > 0 ? `Билет ${String(nextId).padStart(2, '0')} →` : `← Билет ${String(nextId).padStart(2, '0')}`;
         showToast(dirText);
         loadTicket(nextId);
     } else if (nextId < 1) {
         showToast('Это первый билет (01)');
     } else {
-        showToast('Это последний билет (29)');
+        showToast('Это последний билет (49)');
     }
 }
 
@@ -209,7 +150,7 @@ function updateBottomBarState(ticketId) {
         prevBtn.classList.toggle('disabled', isFirst);
     }
     if (nextBtn) {
-        const isLast = ticketId >= 29;
+        const isLast = ticketId >= TICKETS_DATA.length;
         nextBtn.disabled = isLast;
         nextBtn.classList.toggle('disabled', isLast);
     }
@@ -321,7 +262,8 @@ function generateTocContent(container, ticketId) {
 
         // Determine title text and type
         const pill = sec.querySelector('.vcard-title-pill');
-        let titleText = pill ? pill.textContent.trim() : (sec.querySelector('h1, h2, h3, h4')?.textContent.trim() || `Раздел ${idx + 1}`);
+        let titleText = secId === 'sec-code' ? 'Код на Java++' :
+            secId === 'sec-extra' ? 'Часть II. Дополнительно' : pill ? pill.textContent.trim() : (sec.querySelector('h1, h2, h3, h4')?.textContent.trim() || `Раздел ${idx + 1}`);
 
         // Classify category
         let itemClass = 'item-def';
@@ -409,7 +351,7 @@ function renderGridSheet() {
 
     listBody.innerHTML = '';
 
-    // 1. Fast Number Grid (1..29)
+    // 1. Fast Number Grid (1..49)
     const gridWrap = document.createElement('div');
     gridWrap.className = 'sheet-grid-strip';
     gridWrap.id = 'sheetGridNumbers';
@@ -465,7 +407,7 @@ function filterGridSheet(query) {
         const name = row.querySelector('.sheet-ticket-name')?.textContent.toLowerCase() || '';
         const content = TICKET_CONTENT_INDEX[id] || '';
 
-        const matches = !query || num.includes(query) || name.includes(query) || content.includes(query);
+        const matches = matchesSearch(query,num,name,content);
         row.style.display = matches ? 'flex' : 'none';
     });
 
@@ -477,7 +419,7 @@ function filterGridSheet(query) {
         const ticket = TICKETS_DATA.find(t => t.id === Number(id));
         const name = ticket ? ticket.title.toLowerCase() : '';
 
-        const matches = !query || num.includes(query) || name.includes(query) || content.includes(query);
+        const matches = matchesSearch(query,num,name,content);
         chip.style.opacity = matches ? '1' : '0.25';
     });
 
@@ -622,7 +564,7 @@ function initSidebarResizer() {
     const sidebar = document.querySelector('.app-sidebar');
     if (!resizer || !sidebar) return;
 
-    const savedWidth = localStorage.getItem('algo_sidebar_width');
+    const savedWidth = prefs.getItem('algo_sidebar_width');
     if (savedWidth) {
         document.documentElement.style.setProperty('--sidebar-width', savedWidth + 'px');
     }
@@ -651,7 +593,7 @@ function initSidebarResizer() {
             document.body.style.userSelect = '';
             const widthVal = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width'), 10);
             if (widthVal) {
-                localStorage.setItem('algo_sidebar_width', widthVal);
+                prefs.setItem('algo_sidebar_width', widthVal);
             }
         }
     });
@@ -674,10 +616,16 @@ function initSearch() {
             const name = item.querySelector('.ticket-name')?.textContent.toLowerCase() || '';
             const content = TICKET_CONTENT_INDEX[ticketId] || '';
 
-            const matches = !query || num.includes(query) || name.includes(query) || content.includes(query);
+            const matches = matchesSearch(query,num,name,content);
             item.style.display = matches ? 'flex' : 'none';
         });
 
+        document.querySelectorAll('.module-header').forEach(header => {
+            let item = header.nextElementSibling;
+            while (item?.classList.contains('ticket-item') && item.style.display === 'none')
+                item = item.nextElementSibling;
+            header.hidden = !item?.classList.contains('ticket-item');
+        });
         highlightInPage(query);
     });
 }
@@ -752,7 +700,7 @@ function initTheme() {
     const themeBtn = document.getElementById('themeToggle');
     if (!themeBtn) return;
 
-    const savedTheme = localStorage.getItem('algo_theme') || 'light';
+    const savedTheme = prefs.getItem('algo_theme') || 'light';
     applyTheme(savedTheme);
 
     themeBtn.addEventListener('click', () => {
@@ -768,12 +716,12 @@ function applyTheme(theme) {
 
     if (theme === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('algo_theme', 'dark');
+        prefs.setItem('algo_theme', 'dark');
         if (icon) icon.textContent = '☀️';
         if (text) text.textContent = 'Светлая';
     } else {
         document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('algo_theme', 'light');
+        prefs.setItem('algo_theme', 'light');
         if (icon) icon.textContent = '🌙';
         if (text) text.textContent = 'Темная';
     }
@@ -795,19 +743,21 @@ function initTicketSelection() {
     // Check URL hash on page load
     const hash = window.location.hash;
     const match = hash.match(/ticket-(\d+)/);
-    const initialTicket = match ? match[1] : '22';
+    const initialTicket = match ? match[1] : '1';
     loadTicket(initialTicket);
 
     window.addEventListener('hashchange', () => {
         const h = window.location.hash;
         const m = h.match(/ticket-(\d+)/);
-        if (m) loadTicket(m[1]);
+        loadTicket(m ? m[1] : 1);
     });
 }
 
-async function loadTicket(ticketId) {
+function loadTicket(ticketId) {
+    ticketId = Number(ticketId);
+    if (!Number.isInteger(ticketId) || !loadedTicketsCache[ticketId]) ticketId = 1;
     currentTicketId = Number(ticketId);
-    const paddedId = String(ticketId).padStart(2, '0');
+
 
     // Update active states
     const items = document.querySelectorAll('.ticket-item');
@@ -821,35 +771,24 @@ async function loadTicket(ticketId) {
     const wip = document.getElementById('wip-placeholder');
     if (!container || !wip) return;
 
-    if (!loadedTicketsCache[ticketId]) {
-        try {
-            let res = await fetch(`tickets/ticket_${ticketId}.html?v=3.1`);
-            if (!res.ok) {
-                res = await fetch(`tickets/ticket_${paddedId}.html?v=3.1`);
-            }
-            if (res.ok) {
-                const html = await res.text();
-                loadedTicketsCache[ticketId] = html;
-            } else {
-                throw new Error(`Ticket ${ticketId} not found`);
-            }
-        } catch (err) {
-            container.style.display = 'none';
-            wip.style.display = 'block';
-            const item = document.querySelector(`.ticket-item[data-ticket="${ticketId}"]`);
-            const ticketTitle = item?.querySelector('.ticket-name')?.textContent || '';
-            const ticketNum = item?.querySelector('.ticket-num')?.textContent || paddedId;
-            document.getElementById('wip-title').textContent = `${ticketNum} ${ticketTitle}`;
-            window.history.replaceState(null, '', `#ticket-${ticketId}`);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-        }
-    }
-
+    if (window.MathJax?.typesetClear) MathJax.typesetClear([container,document.getElementById('sheetTocContent')]);
     wip.style.display = 'none';
     container.style.display = 'grid';
     container.innerHTML = loadedTicketsCache[ticketId];
 
+    document.title = TICKETS_DATA[ticketId-1].title + ' · АиСД';
+    container.querySelectorAll('a[href^="#sec-"]').forEach(link => {
+        link.addEventListener('click', event => {
+            event.preventDefault();
+            const target = document.getElementById(link.hash.slice(1));
+            requestAnimationFrame(() => target?.scrollIntoView({behavior:'smooth'}));
+        });
+    });
+    const marks = document.createElement('div');
+    marks.className = 'exam-line';
+    marks.id = 'marks';
+    container.querySelector('#sec-check').appendChild(marks);
+    drawMarks(ticketId);
     // Prepare independently scrollable blocks (.vcard, tables, etc.)
     prepareScrollableBlocks(container);
 
@@ -868,13 +807,15 @@ async function loadTicket(ticketId) {
     });
 
     // Re-render MathJax equations
-    if (window.MathJax && window.MathJax.typesetPromise) {
-        window.MathJax.typesetPromise([container]).then(() => {
+    if (window.MathJax?.typesetPromise) {
+        window.MathJax.startup.promise.then(() => MathJax.typesetPromise([container,document.getElementById('sheetTocContent')])).then(() => {
             enableMouseDragScroll(container);
         }).catch(() => {});
     }
 
-    window.history.replaceState(null, '', `#ticket-${ticketId}`);
+    const hash = '#ticket-' + ticketId;
+    if (location.hash !== hash)
+        history[location.hash ? 'pushState' : 'replaceState'](null, '', hash);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -955,4 +896,28 @@ function enableMouseDragScroll(container) {
             }
         }, true);
     });
+}
+
+function matchesSearch(query,num,name,content) {
+    if (/^\d+$/.test(query)) return Number(num) === Number(query);
+    return (name + ' ' + content).replaceAll('ё','е').includes(query.replaceAll('ё','е'));
+}
+const $ = selector => document.querySelector(selector);
+const key = id => 'aads-exam-2026-' + id;
+const statusOf = id => prefs.getItem(key(id));
+function drawMarks(id) {
+    $('#marks').innerHTML = ['done','review'].map((state,i) =>
+        `<button class="btn-action" data-state="${state}" aria-pressed="${statusOf(id) === state}">${i ? '↻ Повторить' : '✓ Знаю'}</button>`
+    ).join('');
+    $('#marks').onclick = e => {
+        const state = e.target.dataset.state;
+        if (!state) return;
+        prefs.setItem(key(id),statusOf(id) === state ? '' : state);
+        drawMarks(id);
+    };
+    refreshBadge(id);
+}
+function refreshBadge(id) {
+    const badge = document.querySelector(`.ticket-item[data-ticket="${id}"] .ticket-badge`);
+    badge.textContent = ({done:'✓ Знаю',review:'↻ Повторить'})[statusOf(id)] || '';
 }

@@ -1,0 +1,127 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 45 • Экзамен по АиСД
+                        </div>
+                        <h1>Принадлежность точки многоугольнику</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Геометрия. Многоугольники. Принадлежность точки. Общий случай и множество запросов для выпуклого.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">45</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Что именно должен вернуть алгоритм</a>
+<a href="#sec-topic-1" class="nav-item nav-proof">2. Чётность числа пересечений</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">3. Веер треугольников для множества запросов</a>
+<a href="#sec-example" class="nav-item nav-geo">4. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-vertices" class="nav-subitem nav-geo">– Горизонтальный луч и попадание в вершину</a>
+<a href="#sec-topic-2" class="nav-subitem nav-geo">– Проверка пересечения без деления</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Сравнение времени для многих запросов</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Что именно должен вернуть алгоритм</span>
+<p style="margin-top:8px">Удобно договориться о трёх ответах — внутри, снаружи, на границе. Пусть $[u,v]=u_xv_y-u_yv_x$. Признак принадлежности отрезку $AB$ состоит из двух условий. Косое произведение $[B-A,Q-A]$ равно нулю, а скалярное произведение $(Q-A)\cdot(Q-B)$ неположительно. Второе проверяет, что точка не ушла за концы.</p>
+<p style="margin-top:8px">Для произвольного простого многоугольника можно провести случайный луч из точки $Q$. Если он попал в вершину, выбираем другое направление. В таком варианте нужно исключить совпадение луча со стороной.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Чётность числа пересечений</span>
+<p style="margin-top:8px">Уйдём по лучу так далеко, чтобы заведомо оказаться за ограничивающим прямоугольником. В этой точке мы снаружи. Двигаясь обратно к $Q$, при каждом поперечном пересечении простой границы меняем состояние. Касание без перехода состояния не меняет. Отсюда следует тест нечётности.</p>
+<p>Проверяем каждое из $n$ рёбер один раз. Для луча, который не проходит через вершины, один запрос занимает $O(n)$ времени и $O(1)$ дополнительной памяти.</p>
+
+</section>
+
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Веер треугольников для множества запросов</span>
+<p style="margin-top:8px">Первой выбирают самую нижнюю вершину $P_0$, а среди них левую. Приведём обход к направлению против часовой стрелки. После исключения промежуточных вершин на прямых сторонах направления $P_i-P_0$ возрастают по углу и лежат в секторе ширины меньше $\pi$. Их можно сравнивать по знаку косого произведения без вычисления углов.</p>
+<p style="margin-top:8px">Диагонали из $P_0$ разбивают выпуклую фигуру на треугольники с непересекающимися внутренностями. Для точки внутри внешнего угла условия $[P_i-P_0,Q-P_0]\ge0$ образуют истинный префикс. Берём последний истинный индекс. Две угловые проверки уже выполнены, поэтому нужна лишь проверка стороны $P_iP_{i+1}$. Предварительная обработка один раз стоит $O(n)$, для $q$ запросов суммарное время $O(n+q\log n)$.</p>
+<p style="margin-top:8px">На крайних лучах проверяем длину отрезка, иначе точка за его концом могла бы быть принята за граничную. Если после нормализации осталась точка или отрезок, для них достаточно сравнения координат или проверки принадлежности отрезку.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">В квадрате (0,0), (4,0), (4,4), (0,4) точка (2,2) лежит на диагонали веера и внутри квадрата. Точка (4,2) лежит на границе.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-vertices" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Горизонтальный луч и попадание в вершину</span>
+<p>Зафиксируем луч вправо из точки $Q$. Будем учитывать только пересечения строго правее неё. Если сама точка лежит на стороне, сразу возвращаем ответ «на границе».</p><p style="margin-top:8px">Сравним концы ребра с высотой $Q_y$ строгим знаком «больше». Если оба результата совпали, ребро пропускаем. Когда луч проходит через вершину, а её соседи по разные стороны горизонтали, одна сторона учитывается и другая нет. В локальном минимуме получаем два вклада, в максимуме ноль. Оба исхода сохраняют чётность при касании. Граничную проверку делаем до фильтрации.</p>
+</section>
+<section id="sec-topic-2" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Как избежать деления</span>
+<p style="margin-top:8px">У ребра, прошедшего проверку высоты, $B_y-A_y\ne0$. Абсцисса его пересечения с горизонталью удовлетворяет формуле</p>
+<p style="margin-top:8px">$$(x_{\rm hit}-Q_x)(B_y-A_y)=[B-A,Q-A].$$</p>
+<p style="margin-top:8px">Поэтому достаточно проверить, совпадает ли знак косого произведения со знаком изменения высоты. При целочисленных координатах и достаточно широком типе вычисления точны. На одну сторону приходится константа операций, храним только счётчик чётности.</p>
+
+</section>
+<section id="sec-detail" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Сравнение времени для многих запросов</span>
+<p style="margin-top:8px">Если $n=10^5$ и поступает столько же запросов, независимый просмотр каждого ребра требует до $10^{10}$ проверок. В выпуклом случае после линейной подготовки останется порядка 17 шагов поиска на точку. Выигрыш возникает именно потому, что из выбранной вершины диагонали образуют упорядоченный веер внутри фигуры.</p>
+<p style="margin-top:8px">Для невыпуклого многоугольника часть такой диагонали может выходить наружу. Принадлежность полученному треугольнику тогда уже не гарантирует принадлежности многоугольнику. Заменять произвольную фигуру её выпуклой оболочкой тоже нельзя, иначе заполнятся все вогнутые области.</p>
+</section>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Для простого многоугольника различаем внутренность, границу и внешность. Сначала для каждого проверяемого ребра можно определить попадание на него по нулевой ориентации и координатным границам.</p>
+<p style="margin-top:8px">В общем случае пускаем луч из Q вправо. Для ребра AB считаем пересечение, если (A.y &gt; Q.y) и (B.y &gt; Q.y) различаются и абсцисса пересечения A.x + (Q.y−A.y)(B.x−A.x)/(B.y−A.y) больше Q.x. Горизонтальные рёбра пропускаем. Полуоткрытое правило исключает двойной учёт прохода через вершину. Каждый переход меняет сторону, на бесконечности мы снаружи. Нечётность означает внутренность. Цена O(n).</p>
+<p style="margin-top:8px">Для многих запросов к выпуклому многоугольнику за O(n) приводим обход к направлению против часовой стрелки и убираем промежуточные коллинеарные вершины. Из P₀ строим веер. Отсекаем точки справа от P₀P₁ или слева от P₀Pₙ₋₁. На крайних лучах проверяем отрезки. Внутри угла бинарным поиском находим последний i с orient(P₀,Pᵢ,Q) ≥ 0. Лучи упорядочены, остаётся проверить orient(Pᵢ,Pᵢ₊₁,Q). Плюс даёт внутренность, ноль границу, минус внешность. Запрос O(log n).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Как определяется принадлежность точки вне границы простому многоугольнику методом луча?</summary><p>Нечётное число пересечений луча с границей означает внутренность, чётное — внешность. Проходы через вершины учитывают по полуоткрытому правилу.</p></details><details><summary>Почему нулевая ориентация с внутренним лучом не означает границу?</summary><p>Этот луч проходит по диагонали. Проверять нужно внешнюю сторону найденного сектора.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Две проверки принадлежности · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code>Location general(<span class="tok-type">Point</span>[] p, <span class="tok-type">Point</span> q) {
+    <span class="tok-type">bool</span> odd = false;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; p.length; ++i) {
+        <span class="tok-type">Point</span> a = p[i], b = p[(i+<span class="tok-num">1</span>)%p.length];
+        <span class="tok-kw">if</span> (onSegment(a,b,q)) <span class="tok-kw">return</span> BORDER;
+        <span class="tok-kw">if</span> ((a.y &gt; q.y) == (b.y &gt; q.y)) <span class="tok-kw">continue</span>;
+        <span class="tok-kw">if</span> ((orient(a,b,q) &gt; <span class="tok-num">0</span>) == (b.y &gt; a.y)) odd = !odd;
+    }
+    <span class="tok-kw">return</span> odd ? INSIDE : OUTSIDE;
+}
+<span class="tok-com">// Нормализованный выпуклый многоугольник, n &gt;= 3</span>
+Location convex(<span class="tok-type">Point</span>[] p, <span class="tok-type">Point</span> q) {
+    <span class="tok-type">int</span> l = <span class="tok-num">1</span>, r = p.length-<span class="tok-num">1</span>;
+    <span class="tok-type">int</span> a = sign(orient(p[<span class="tok-num">0</span>],p[l],q));
+    <span class="tok-type">int</span> b = sign(orient(p[<span class="tok-num">0</span>],p[r],q));
+    <span class="tok-kw">if</span> (a &lt; <span class="tok-num">0</span> || b &gt; <span class="tok-num">0</span>) <span class="tok-kw">return</span> OUTSIDE;
+    <span class="tok-kw">if</span> (a == <span class="tok-num">0</span>) <span class="tok-kw">return</span> onSegment(p[<span class="tok-num">0</span>],p[l],q) ? BORDER : OUTSIDE;
+    <span class="tok-kw">if</span> (b == <span class="tok-num">0</span>) <span class="tok-kw">return</span> onSegment(p[<span class="tok-num">0</span>],p[r],q) ? BORDER : OUTSIDE;
+    <span class="tok-kw">while</span> (r-l &gt; <span class="tok-num">1</span>) {
+        <span class="tok-type">int</span> m = (l+r)/<span class="tok-num">2</span>;
+        <span class="tok-kw">if</span> (orient(p[<span class="tok-num">0</span>],p[m],q) &gt;= <span class="tok-num">0</span>) l = m;
+        <span class="tok-kw">else</span> r = m;
+    }
+    <span class="tok-type">int</span> s = sign(orient(p[l],p[r],q));
+    <span class="tok-kw">return</span> s &lt; <span class="tok-num">0</span> ? OUTSIDE : (s == <span class="tok-num">0</span> ? BORDER : INSIDE);
+}</code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Что именно должен вернуть алгоритм</a>
+<a href="#sec-topic-1" class="nav-item nav-proof">2. Чётность числа пересечений</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">3. Веер треугольников для множества запросов</a>
+<a href="#sec-example" class="nav-item nav-geo">4. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-vertices" class="nav-subitem nav-geo">– Горизонтальный луч и попадание в вершину</a>
+<a href="#sec-topic-2" class="nav-subitem nav-geo">– Проверка пересечения без деления</a>
+<a href="#sec-detail" class="nav-subitem nav-geo">– Сравнение времени для многих запросов</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>

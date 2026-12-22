@@ -1,0 +1,123 @@
+<!-- Ticket Header Banner -->
+                <div class="ticket-header-banner">
+                    <div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 4px;">
+                            Билет 49 • Экзамен по АиСД
+                        </div>
+                        <h1>Динамическая выпуклая оболочка</h1>
+                        <p style="font-size: 13.5px; opacity: 0.95; margin-top: 4px;">
+                            Динамическая выпуклая оболочка. Случай только с вставкой.
+                        </p>
+                    </div>
+                    <div class="ticket-badge-pill">
+                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Билет</div>
+                        <div style="font-size: 26px; font-weight: 800; line-height: 1;">49</div>
+                    </div>
+                </div>
+<details class="mobile-toc-accordion">
+<summary>📑 Содержание билета (быстрый переход)</summary>
+<nav class="mobile-toc-nav"><a href="#sec-topic-0" class="nav-item nav-def">1. Что меняется при вставке</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Локализация новой точки</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Поиск касательных удалением соседей</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Разбор последовательности вставок</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Амортизация и стоимость вывода</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></details>
+<div class="ticket-main-col">
+<section id="sec-topic-0" class="vcard vcard-def">
+<span class="vcard-title-pill">[Определение] Что меняется при вставке</span>
+<p style="margin-top:8px">Дано множество точек с операцией добавления. После каждого добавления требуется иметь актуальную выпуклую оболочку. Если заново запускать сортировку и два прохода, на $m$ последовательных вставках суммарное время может составить $\Theta(m^2\log m)$. Используем тот факт, что старое выпуклое множество при вставках только расширяется.</p>
+<p style="margin-top:8px">Будем поддерживать две цепи независимо. Верхнюю храним в сбалансированном дереве поиска с ключом $x$ и значением $y$. При движении слева направо все её повороты строго правые. У нижней цепи повороты левые. Крайние вертикальные рёбра восстанавливаются соединением концов цепей. Нужны поиск соседей, вставка, удаление и перемещение по дереву в порядке ключей.</p>
+
+</section>
+<section id="sec-topic-1" class="vcard vcard-alg">
+<span class="vcard-title-pill">[Алгоритм] Локализация новой точки</span>
+<p style="margin-top:8px">Пусть $P$ добавляется в верхнюю цепь. Если в дереве уже есть та же абсцисса с большей или равной ординатой, верхняя цепь не изменится. При более высокой новой точке заменяем старую. В остальных случаях через LowerBound находим ближайшего правого соседа $R$ и предшественника $L$. При двух соседях сравниваем высоту $P$ с хордой $LR$.</p>
+<p style="margin-top:8px">$$[R-L,P-L]=(R_x-L_x)(P_y-y_{LR}(P_x)).$$</p>
+<p style="margin-top:8px">Первый множитель положителен. Если выражение неположительно, точка не поднимает верхнюю границу. Если сосед только один, $P$ расширяет диапазон по горизонтали и должна стать новым концом. Первая точка добавляется без соседей. Те же действия для нижней цепи можно выполнить отражением $y\mapsto-y$.</p>
+
+</section>
+<section id="sec-topic-2" class="vcard vcard-proof">
+<span class="vcard-title-pill">[Обоснование] Поиск касательных удалением соседей</span>
+<p style="margin-top:8px">После вставки все старые тройки, не затронутые правкой, сохраняют знак. Слева рассматриваем $A,L,P$, где $A$ предшествует $L$. При $[L-A,P-L]\ge0$ вершина $L$ лежит на новой хорде $AP$ или под ней, поэтому удаляем её. Повторяем с новым соседом, пока не останется строгий правый поворот или не достигнем конца.</p>
+<p style="margin-top:8px">Справа рассматриваем $P,R,B$ в порядке возрастания абсциссы. Знак нежелательного поворота тот же. После удаления обеих цепочек рёбра из $P$ к оставшимся соседям являются опорными. Все отброшенные вершины лежат не выше новых рёбер. Вершина, лежащая ниже отрезка между двумя уже добавленными точками, никогда не понадобится верхней границе в будущем. Удаление её из дерева не удаляет саму точку из исходного множества.</p>
+
+</section>
+<section id="sec-topic-3" class="vcard vcard-geo">
+<span class="vcard-title-pill">[Пример] Разбор последовательности вставок</span>
+<p style="margin-top:8px">Пусть верхняя цепь дана точками $(0,0),(1,3),(2,4),(3,3),(4,0)$. Вставим $(2,8)$. Сначала заменяем старую вершину при $x=2$. На отрезке от $(0,0)$ до $(2,8)$ при $x=1$ высота равна 4, поэтому $(1,3)$ удаляется. Симметрично удаляется $(3,3)$. Нижняя огибающая остаётся отрезком между крайними точками.</p>
+<p style="margin-top:8px">Добавим теперь $(5,1)$. До этой вставки справа от неё не было ни одной точки. Новая абсцисса становится крайней сразу для обеих цепей. Именно поэтому недостаточно при каждой вставке выбирать только одну из двух огибающих.</p>
+
+</section>
+<section id="sec-topic-4" class="vcard vcard-thm">
+<span class="vcard-title-pill">[Анализ] Амортизация и стоимость вывода</span>
+<p style="margin-top:8px">Если за операцию удалено $k$ узлов, при отдельных операциях в дереве время $O((k+1)\log(m+1))$. Каждая вставленная запись оплачивает своё будущее удаление один раз. Для двух деревьев сумма всех $k$ ограничена $2m$. Деление общей оценки на $m$ даёт амортизированное логарифмическое время. Полный вывод всех $h$ вершин отдельно занимает $\Theta(h)$, его нельзя включить в логарифмическую оценку.</p>
+
+</section>
+<section id="sec-example" class="vcard vcard-geo">
+<span class="vcard-title-pill">♦ Разбор примера</span>
+<p style="margin-top:8px">Верхняя цепь (0,0), (1,2), (3,0) после добавления (2,5) теряет (1,2). На новом ребре при x = 1 высота 2.5. Нижняя цепь не меняется.</p>
+
+</section>
+<div id="sec-extra" class="extra-divider-banner">
+<div style="font-size:11px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Часть II: Дополнительные материалы к билету</div>
+<div style="font-size:16px;font-weight:800;color:var(--text-primary)">Summary билета, самопроверка и код на Java++</div>
+</div>
+<section id="sec-summary" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Summary билета</span>
+<p style="margin-top:8px">Поддерживаем выпуклую оболочку при добавлении точек без удалений. Верхнюю и нижнюю цепи храним в отдельных сбалансированных деревьях по x слева направо. Для одного x сверху оставляем наибольший y, снизу наименьший.</p>
+<p style="margin-top:8px">Для верхней цепи находим соседей L и R по абсциссе новой точки P. Если оба существуют и orient(L,R,P) ≤ 0, точка не улучшает верхнюю границу. Иначе вставляем P, заменив более низкую точку с тем же x. При выходе за диапазон добавляем новый конец.</p>
+<p style="margin-top:8px">Слева удаляем L, пока есть его предшественник A и orient(A,L,P) ≥ 0. Справа удаляем R, пока есть следующий B и orient(P,R,B) ≥ 0. Остаются только правые повороты. Для нижней цепи знаки меняются. Всегда проверяем обе цепи. При сборке соединяем крайние точки с одинаковым x вертикальными рёбрами, совпадающие концы не дублируем.</p>
+<p style="margin-top:8px">Удалённые точки лежат под новой верхней цепью или на её ребре и больше не понадобятся сверху, так как оболочка только расширяется. За m вставок в каждую цепь попадает не более m точек и удаляется не более m. При стоимости действия O(log m) получаем O(m log m) суммарно и O(log m) амортизированно. Одна вставка может убрать целую цепочку. Память O(m).</p>
+
+</section>
+<section id="sec-check" class="vcard vcard-blitz">
+<span class="vcard-title-pill">[Блиц] Вопросы для самопроверки</span>
+<details><summary>Сформулируйте задачу о динамической выпуклой оболочке из программы.</summary><p>Поддерживать выпуклую оболочку множества точек при последовательных вставках без удалений.</p></details><details><summary>Почему доказательство не переносится на удаления точек из множества?</summary><p>После удаления крайней точки ранее отброшенные точки могут снова оказаться на границе.</p></details>
+</section>
+<section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Поддержка верхней цепи и отражённой нижней · Java++ (псевдокод)</div>
+<pre class="vcard-code"><code><span class="tok-kw">void</span> upperInsert(Tree t, <span class="tok-type">Point</span> p) {
+    <span class="tok-type">Point</span> old = t.get(p.x);
+    <span class="tok-kw">if</span> (old != null) {
+        <span class="tok-kw">if</span> (old.y &gt;= p.y) <span class="tok-kw">return</span>;
+        t.erase(old.x);
+    }
+    <span class="tok-type">Point</span> l = t.strictPrev(p.x);
+    <span class="tok-type">Point</span> r = t.strictNext(p.x);
+    <span class="tok-kw">if</span> (l != null &amp;&amp; r != null &amp;&amp; orient(l,r,p) &lt;= <span class="tok-num">0</span>)
+        <span class="tok-kw">return</span>;
+    t.insert(p.x,p);
+    <span class="tok-kw">while</span> (l != null) {
+        <span class="tok-type">Point</span> a = t.strictPrev(l.x);
+        <span class="tok-kw">if</span> (a == null || orient(a,l,p) &lt; <span class="tok-num">0</span>) <span class="tok-kw">break</span>;
+        t.erase(l.x);
+        l = a;
+    }
+    <span class="tok-kw">while</span> (r != null) {
+        <span class="tok-type">Point</span> b = t.strictNext(r.x);
+        <span class="tok-kw">if</span> (b == null || orient(p,r,b) &lt; <span class="tok-num">0</span>) <span class="tok-kw">break</span>;
+        t.erase(r.x);
+        r = b;
+    }
+}
+<span class="tok-kw">void</span> add(<span class="tok-type">Point</span> p) {
+    upperInsert(upper,p);
+    upperInsert(reflectedLower, <span class="tok-type">Point</span>(p.x,-p.y));
+}
+<span class="tok-com">// При выводе нижней цепи возвращаем исходный знак y.</span></code></pre></section>
+</div>
+<aside class="tufte-margin"><nav class="margin-nav-card">
+<div class="margin-nav-head">Содержание билета</div>
+<a href="#sec-topic-0" class="nav-item nav-def">1. Что меняется при вставке</a>
+<a href="#sec-topic-1" class="nav-item nav-alg">2. Локализация новой точки</a>
+<a href="#sec-topic-2" class="nav-item nav-proof">3. Поиск касательных удалением соседей</a>
+<a href="#sec-topic-3" class="nav-item nav-geo">4. Разбор последовательности вставок</a>
+<a href="#sec-topic-4" class="nav-item nav-thm">5. Амортизация и стоимость вывода</a>
+<a href="#sec-example" class="nav-item nav-geo">6. Пример и разбор ответа</a>
+<div class="nav-divider"></div><a href="#sec-extra" class="nav-item nav-extra">Часть II: Дополнительно</a>
+<a href="#sec-summary" class="nav-subitem nav-blitz">– Summary билета</a>
+<a href="#sec-check" class="nav-subitem nav-blitz">– Самопроверка</a>
+<a href="#sec-code" class="nav-subitem nav-code">– Код на Java++</a></nav></aside>
