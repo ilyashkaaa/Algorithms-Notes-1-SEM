@@ -56,14 +56,16 @@
                         </p>
                         $$\mathrm{root} = 0, \quad \mathrm{left}(v) = 2v + 1, \quad \mathrm{right}(v) = 2v + 2$$
                         <div style="margin-top: 8px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Оценка размера массива: ровно $4n$</h4>
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Оценка размера массива: не более $4n$ (достаточно $4n$)</h4>
                             <p>
-                                Если длина массива $n$ является точной степенью двойки ($n = 2^k$), то дерево является идеальным полным двоичным деревом: в нем $n$ листьев и $n - 1$ внутренних узлов, итого $2n - 1 < 2n$ ячеек.
-                                Если $n$ не является степенью двойки, дополним $n$ до ближайшей степени двойки $2^{\lceil \log_2 n \rceil} < 2n$. Дерево над таким массивом потребует не более $2 \cdot (2n) = 4n$ ячеек. Массива размера $4n$ гарантированно хватает без динамических аллокаций.
+                                Если длина массива $n$ является точной степенью двойки ($n = 2^k$), то дерево — идеальное полное двоичное дерево: в нем $n$ листьев и $n - 1$ внутренних узлов, итого $2n - 1 &lt; 2n$ ячеек.
+                                В общем случае каждое разбиение отрезка $[tl, tr]$ делит его длину пополам (точнее, на $\lceil L/2 \rceil$ и $\lfloor L/2 \rfloor$), поэтому глубина дерева (число рёбер от корня до самого глубокого листа) не превосходит $d = \lceil \log_2 n \rceil$. При индексации $2v+1, 2v+2$ на уровне $i$ ($0 \le i \le d$) индексы вершин не превышают $2^{i+1} - 2$. Значит, максимальный индекс вершины не превосходит:
+                                $$2^{\lceil \log_2 n \rceil + 1} - 2 &lt; 2 \cdot (2n) - 2 &lt; 4n.$$
+                                Таким образом, массива размера $4n$ гарантированно хватает без дополнения до степени двойки и без динамических аллокаций (при $n \ge 1$).
                             </p>
                         </div>
                         <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Построение снизу вверх за $O(n)$:</h4>
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Построение (рекурсивный обход сверху вниз с пересчётом на возврате) за $O(n)$:</h4>
                             <p>
                                 Функция $\mathrm{build}(v, tl, tr)$:
                             </p>
@@ -110,7 +112,7 @@
                             <li><strong>Дистрибутивность модификации относительно операции запроса $op$:</strong>
                                 $$ch(op(a, b), c) = op(ch(a, c), ch(b, c))$$
                                 <em>Пример для RMQ и прибавления:</em> $\min(a + c, b + c) = \min(a, b) + c$. Благодаря этому значению узла $\min$ можно сразу прибавить $c$ без пересчета сыновей!
-                                <br><em>Пример для RSQ и прибавления:</em> $\sum_{i=1}^k (a_i + c) = \sum a_i + k \cdot c$.
+                                <br><em>Пример для RSQ и прибавления:</em> $\sum_{i=1}^k (a_i + c) = \sum a_i + k \cdot c$. Поэтому здесь модификация $ch$ действует на пары $(s, len)$ по правилу $ch((s, len), c) = (s + len \cdot c, len)$ — для неё дистрибутивность относительно сложения пар $(s_1, len_1) + (s_2, len_2) = (s_1 + s_2, len_1 + len_2)$ выполняется точно.
                             </li>
                         </ol>
                     </section>
@@ -174,8 +176,12 @@
                             </ol>
                         </div>
                         <p style="margin-top: 8px; font-size: 13px;">
-                            <strong>Точечное обновление:</strong> Является тривиальным частным случаем $\mathrm{updateRange}(pos, pos, val)$ и выполняется за то же время $O(\log n)$.
+                            <strong>Точечное обновление:</strong> Выполняется рекурсивным спуском к листу $pos$ с проталкиванием меток ($\mathrm{push}$) на каждом шаге и пересчётом агрегатов на возврате — за $O(\log n)$ (для прибавления совпадает с $\mathrm{updateRange}(pos, pos, val)$).
                         </p>
+                        <div style="background: rgba(34,197,94,0.06); border-left: 3px solid #4ade80; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
+                            <strong>Обоснование оценки $O(\log n)$ для <code>query</code> и <code>updateRange</code>:</strong>
+                            Все посещённые узлы делятся на непересекающиеся, полностью покрытые отрезком $[l, r]$ и частично покрытые (в которые рекурсия спускается дальше). На каждом уровне дерева (высота равна $\lceil \log_2 n \rceil$) отрезки узлов попарно не пересекаются, поэтому <em>частично</em> покрытыми могут быть только те узлы, которые содержат левую границу $l$ или правую границу $r$ — не более <strong>2 узлов на уровень</strong>. Каждый частично покрытый узел порождает 2 дочерних вызова, а непересекающиеся и полностью покрытые узлы завершаются сразу за $O(1)$ (с возможным $\mathrm{push}$ за $O(1)$). Следовательно, суммарно посещается не более $O(\log n)$ узлов.
+                        </div>
                     </section>
 <section id="sec-topic-0" class="vcard vcard-proof">
 <span class="vcard-title-pill">[Обоснование] Изменение в точке при наличии отложенной метки</span>
@@ -206,7 +212,7 @@
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                     <td style="padding: 6px 8px;"><strong>Build</strong></td>
                                     <td style="padding: 6px 8px;">$O(n)$</td>
-                                    <td style="padding: 6px 8px;">Инициализация tree и зануление lazy</td>
+                                    <td style="padding: 6px 8px;">Инициализация tree и заполнение lazy нейтральным элементом $e_{ch}$</td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                     <td style="padding: 6px 8px;"><strong>Range Update</strong></td>
@@ -220,7 +226,7 @@
                                 </tr>
                                 <tr>
                                     <td style="padding: 6px 8px;"><strong>Память</strong></td>
-                                    <td style="padding: 6px 8px;">$2 \times 4n = 8n$</td>
+                                    <td style="padding: 6px 8px;">$2 \times 4n = 8n = O(n)$</td>
                                     <td style="padding: 6px 8px;">Массивы tree[4n] и lazy[4n]</td>
                                 </tr>
                             </tbody>
@@ -244,6 +250,7 @@
 
     <span class="tok-func">LazySegmentTreeRMQ</span>(<span class="tok-kw">int</span>[] a) {
         <span class="tok-kw">this</span>.n = a.length;
+        <span class="tok-kw">if</span> (n == <span class="tok-num">0</span>) <span class="tok-kw">return</span>;
         <span class="tok-kw">this</span>.tree = <span class="tok-kw">new int</span>[<span class="tok-num">4</span> * n];
         <span class="tok-kw">this</span>.lazy = <span class="tok-kw">new int</span>[<span class="tok-num">4</span> * n];
         <span class="tok-func">build</span>(a, <span class="tok-num">0</span>, <span class="tok-num">0</span>, n - <span class="tok-num">1</span>);
@@ -287,6 +294,25 @@
         <span class="tok-kw">int</span> tm = (tl + tr) / <span class="tok-num">2</span>;
         <span class="tok-func">updateRec</span>(<span class="tok-num">2</span> * v + <span class="tok-num">1</span>, tl, tm, l, r, val);
         <span class="tok-func">updateRec</span>(<span class="tok-num">2</span> * v + <span class="tok-num">2</span>, tm + <span class="tok-num">1</span>, tr, l, r, val);
+        tree[v] = <span class="tok-type">Math</span>.<span class="tok-func">min</span>(tree[<span class="tok-num">2</span> * v + <span class="tok-num">1</span>], tree[<span class="tok-num">2</span> * v + <span class="tok-num">2</span>]);
+    }
+
+    <span class="tok-com">// Замена значения в точке A[pos] = newVal за O(log n)</span>
+    <span class="tok-kw">void</span> <span class="tok-func">updatePoint</span>(<span class="tok-kw">int</span> pos, <span class="tok-kw">int</span> newVal) {
+        <span class="tok-kw">if</span> (n == <span class="tok-num">0</span>) <span class="tok-kw">return</span>;
+        <span class="tok-func">updatePointRec</span>(<span class="tok-num">0</span>, <span class="tok-num">0</span>, n - <span class="tok-num">1</span>, pos, newVal);
+    }
+
+    <span class="tok-kw">private void</span> <span class="tok-func">updatePointRec</span>(<span class="tok-kw">int</span> v, <span class="tok-kw">int</span> tl, <span class="tok-kw">int</span> tr, <span class="tok-kw">int</span> pos, <span class="tok-kw">int</span> newVal) {
+        <span class="tok-kw">if</span> (tl == tr) {
+            tree[v] = newVal;
+            lazy[v] = <span class="tok-num">0</span>;
+            <span class="tok-kw">return</span>;
+        }
+        <span class="tok-func">push</span>(v);
+        <span class="tok-kw">int</span> tm = (tl + tr) / <span class="tok-num">2</span>;
+        <span class="tok-kw">if</span> (pos &lt;= tm) <span class="tok-func">updatePointRec</span>(<span class="tok-num">2</span> * v + <span class="tok-num">1</span>, tl, tm, pos, newVal);
+        <span class="tok-kw">else</span> <span class="tok-func">updatePointRec</span>(<span class="tok-num">2</span> * v + <span class="tok-num">2</span>, tm + <span class="tok-num">1</span>, tr, pos, newVal);
         tree[v] = <span class="tok-type">Math</span>.<span class="tok-func">min</span>(tree[<span class="tok-num">2</span> * v + <span class="tok-num">1</span>], tree[<span class="tok-num">2</span> * v + <span class="tok-num">2</span>]);
     }
 

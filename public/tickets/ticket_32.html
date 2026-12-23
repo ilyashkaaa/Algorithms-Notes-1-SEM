@@ -72,7 +72,7 @@
                         <div style="margin-top: 12px;">
                             <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">2. Слияние: $\mathrm{Merge}(T_1, T_2) \to T$</h4>
                             <p>
-                                Склеивает массив $T_1$ и массив $T_2$ (все элементы $T_1$ chronologically предшествуют элементам $T_2$):
+                                Склеивает массив $T_1$ и массив $T_2$ (все элементы $T_1$ позиционно предшествуют элементам $T_2$):
                             </p>
                             <ul style="margin-left: 20px; margin-top: 4px;">
                                 <li>Если одно из деревьев пусто — возвращаем второе.</li>
@@ -83,7 +83,7 @@
                                 </li>
                             </ul>
                             <p style="margin-top: 6px; font-size: 12.5px;">
-                                Время работы $\mathrm{Split}$ и $\mathrm{Merge}$: строго <strong>$O(\log n)$</strong> в среднем благодаря свойствам декартова дерева.
+                                Время работы $\mathrm{Split}$ и $\mathrm{Merge}$: <strong>$O(\log n)$ в среднем</strong> благодаря случайным приоритетам декартова дерева (в худшем случае $O(n)$).
                             </p>
                         </div>
                     </section>
@@ -112,7 +112,7 @@
                             </ol>
                         </div>
                         <div style="background: rgba(34,197,94,0.06); border-left: 3px solid #4ade80; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 12.5px;">
-                            Вся операция разворота состоит из 2 вызовов $\mathrm{Split}$, одной битовой операции в корне и 2 вызовов $\mathrm{Merge}$. Сложность: строго <strong>$O(\log n)$</strong>!
+                            Вся операция разворота состоит из 2 вызовов $\mathrm{Split}$, одной битовой операции в корне и 2 вызовов $\mathrm{Merge}$. Сложность: <strong>$O(\log n)$ в среднем</strong> (в худшем случае $O(n)$).
                         </div>
                     </section>
 <section id="sec-lazy-reverse" class="vcard vcard-proof">
@@ -146,7 +146,7 @@
                     </section>
 <section id="sec-example" class="vcard vcard-geo">
 <span class="vcard-title-pill">♦ Разбор примера</span>
-<p style="margin-top:8px">У ABCDEF разрезы для [1,5) дают A | BCDE | F. Меняем направление среднего дерева и получаем AEDCBF.</p>
+<p style="margin-top:8px">У ABCDEF (индексы 0…5) разрезы для отрезка [1, 4] дают A | BCDE | F. Меняем направление среднего дерева и получаем AEDCBF.</p>
 
 </section>
 <div id="sec-extra" class="extra-divider-banner">
@@ -167,27 +167,27 @@
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                     <td style="padding: 6px 8px;"><strong>Доступ по индексу $A[i]$</strong></td>
                                     <td style="padding: 6px 8px;">$O(1)$</td>
-                                    <td style="padding: 6px 8px;">$O(\log n)$</td>
+                                    <td style="padding: 6px 8px;">$O(\log n)$ в среднем</td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                     <td style="padding: 6px 8px;"><strong>Вставка элемента в середину</strong></td>
                                     <td style="padding: 6px 8px;">$O(n)$</td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$</strong></td>
+                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$ в среднем</strong></td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                     <td style="padding: 6px 8px;"><strong>Удаление элемента из середины</strong></td>
                                     <td style="padding: 6px 8px;">$O(n)$</td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$</strong></td>
+                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$ в среднем</strong></td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                     <td style="padding: 6px 8px;"><strong>Разворот подотрезка reverse(l, r)</strong></td>
                                     <td style="padding: 6px 8px;">$O(n)$</td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$</strong></td>
+                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$ в среднем</strong></td>
                                 </tr>
                                 <tr>
                                     <td style="padding: 6px 8px;"><strong>Перемещение блока в начало/конец</strong></td>
                                     <td style="padding: 6px 8px;">$O(n)$</td>
-                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$</strong></td>
+                                    <td style="padding: 6px 8px;"><strong style="color: #4ade80;">$O(\log n)$ в среднем</strong></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -237,7 +237,7 @@
         }
     }
 
-    <span class="tok-com">// Слияние двух подмассивов за O(log n)</span>
+    <span class="tok-com">// Слияние двух подмассивов за O(log n) в среднем</span>
     <span class="tok-kw">private</span> <span class="tok-type">Node</span> <span class="tok-func">merge</span>(<span class="tok-type">Node</span> t1, <span class="tok-type">Node</span> t2) {
         <span class="tok-func">push</span>(t1);
         <span class="tok-func">push</span>(t2);
@@ -255,7 +255,7 @@
         }
     }
 
-    <span class="tok-com">// Разрезание на первые k элементов и остальные за O(log n)</span>
+    <span class="tok-com">// Разрезание на первые k элементов и остальные за O(log n) в среднем</span>
     <span class="tok-kw">private</span> <span class="tok-type">Node</span>[] <span class="tok-func">split</span>(<span class="tok-type">Node</span> t, <span class="tok-kw">int</span> k) {
         <span class="tok-kw">if</span> (t == <span class="tok-kw">null</span>) <span class="tok-kw">return new</span> <span class="tok-type">Node</span>[] { <span class="tok-kw">null</span>, <span class="tok-kw">null</span> };
         <span class="tok-func">push</span>(t);
@@ -274,7 +274,7 @@
         }
     }
 
-    <span class="tok-com">// Разворот подотрезка [l, r] за O(log n)</span>
+    <span class="tok-com">// Разворот подотрезка [l, r] за O(log n) в среднем</span>
     <span class="tok-kw">void</span> <span class="tok-func">reverse</span>(<span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
         <span class="tok-type">Node</span>[] p1 = <span class="tok-func">split</span>(root, r + <span class="tok-num">1</span>);   <span class="tok-com">// p1[0] = [0..r], p1[1] = [r+1..n-1]</span>
         <span class="tok-type">Node</span>[] p2 = <span class="tok-func">split</span>(p1[<span class="tok-num">0</span>], l);       <span class="tok-com">// p2[0] = [0..l-1], p2[1] = [l..r]</span>

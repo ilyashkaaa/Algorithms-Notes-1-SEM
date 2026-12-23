@@ -43,7 +43,7 @@
 <section id="sec-lower-bound" class="vcard vcard-thm">
                         <span class="vcard-title-pill">[Теорема] Нижняя граница времени сортировки сравнениями</span>
                         <p>
-                            Любой детерминированный или рандомизированный алгоритм сортировки $n$ элементов, основанный исключительно на сравнениях, в худшем случае требует не менее $\Omega(n \log n)$ операций сравнения:
+                            Любой детерминированный алгоритм сортировки $n$ элементов, основанный исключительно на сравнениях, в худшем случае требует не менее $\Omega(n \log n)$ операций сравнения (для рандомизированных алгоритмов аналогичная оценка на худший случай следует из фиксации случайных бит; оценка на матожидание требует принципа Яо):
                         </p>
                         $$T(n) = \Omega(n \log n)$$
                     </section>
@@ -53,7 +53,7 @@
                         <p>
                             Сортировка называется <strong>стабильной</strong> (<em>stable</em>), если она сохраняет относительный порядок следования элементов с одинаковыми ключами:
                         </p>
-                        $$i < j \quad \text{и} \quad \mathrm{key}(a_i) == \mathrm{key}(a_j) \implies \text{в отсортированном массиве элемент } a_i \text{ предшествует } a_j$$
+                        $$i &lt; j \quad \text{и} \quad \mathrm{key}(a_i) = \mathrm{key}(a_j) \implies \text{в отсортированном массиве элемент } a_i \text{ предшествует } a_j$$
 
                         <p style="margin-top: 8px;">
                             <strong>Зачем нужна стабильность?</strong>
@@ -68,7 +68,7 @@
                         </p>
                         <ul style="margin-left: 20px; margin-top: 4px;">
                             <li><strong>Стабильные:</strong> Merge Sort (при $\le$), Insertion Sort, Bubble Sort, Counting Sort (с префиксными суммами и проходом справа налево).</li>
-                            <li><strong>Нестабильные:</strong> QuickSort (далекие `swap` через пивот), HeapSort (переброска корня в конец массива), Selection Sort.</li>
+                            <li><strong>Нестабильные:</strong> QuickSort (далекие <code>swap</code> через пивот), HeapSort (переброска корня в конец массива), Selection Sort.</li>
                         </ul>
                     </section>
 <section id="sec-example" class="vcard vcard-geo">
@@ -116,7 +116,7 @@
                             $$2^h \ge L \ge n! \implies h \ge \log_2(n!)$$
                         </p>
                         <p style="margin-top: 8px;">
-                            <strong>Шаг 4 (Оценка $\log_2(n!)$ снизу):</strong>
+                            <strong>Шаг 4 (Оценка $\log_2(n!)$ снизу при $n \ge 2$):</strong>
                             $$\log_2(n!) = \sum_{i=1}^n \log_2 i \ge \sum_{i=\lceil n/2 \rceil}^n \log_2 i \ge \sum_{i=\lceil n/2 \rceil}^n \log_2\left(\frac{n}{2}\right) \ge \frac{n}{2} (\log_2 n - 1) = \frac{n}{2} \log_2 n - \frac{n}{2}$$
                             Следовательно, $h \ge \frac{1}{2} n \log_2 n - O(n) = \Omega(n \log n)$.
                         </p>
@@ -156,7 +156,7 @@
                                                 <td style="padding: 6px 8px; font-weight: 700;">QuickSort</td>
                                                 <td style="padding: 6px 8px;">$O(n^2)$</td>
                                                 <td style="padding: 6px 8px;">$O(n \log n)$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$ стек</td>
+                                                <td style="padding: 6px 8px;">$O(\log n)$ стек (рекурсия в меньшую часть)</td>
                                                 <td style="padding: 6px 8px; color: #ef4444; font-weight: 700;">Нестабильна</td>
                                             </tr>
                                             <tr style="border-bottom: 1px solid var(--border-color);">
@@ -170,7 +170,7 @@
                                                 <td style="padding: 6px 8px; font-weight: 700;">Counting Sort</td>
                                                 <td style="padding: 6px 8px;">$O(n + k)$</td>
                                                 <td style="padding: 6px 8px;">$O(n + k)$</td>
-                                                <td style="padding: 6px 8px;">$O(k)$</td>
+                                                <td style="padding: 6px 8px;">$O(n + k)$</td>
                                                 <td style="padding: 6px 8px; color: #10b981; font-weight: 700;">Стабильна</td>
                                             </tr>
                                         </tbody>

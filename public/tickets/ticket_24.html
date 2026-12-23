@@ -39,7 +39,7 @@
                         </p>
                         <p style="margin-top: 8px;">
                             <strong>Симметричный обход (In-order traversal):</strong>
-                            Рекурсивный обход поддеревьев в порядке $\mathrm{Left} \to \mathrm{Node} \to \mathrm{Right}$ посещает ключи дерева в строго неубывающем отсортированном порядке за линейное время $\Theta(n)$.
+                            Рекурсивный обход поддеревьев в порядке $\mathrm{Left} \to \mathrm{Node} \to \mathrm{Right}$ посещает ключи дерева в неубывающем отсортированном порядке (или строго возрастающем при уникальных ключах) за линейное время $\Theta(n)$.
                         </p>
                     </section>
 <section id="sec-tree-aug" class="vcard vcard-def">
@@ -62,11 +62,11 @@
                         </p>
                         <ol style="margin-left: 20px; margin-top: 6px;">
                             <li>Вычисляем размер левого поддерева: $L = \mathrm{size}(x.\mathrm{left})$.
-                                Величина $L$ в точности равна количеству элементов в дереве $x$, которые строго меньше $x.\mathrm{key}$.
+                                Величина $L$ равна числу элементов левее $x$ в симметричном обходе (строго меньших $x.\mathrm{key}$ при уникальных ключах, либо $\le x.\mathrm{key}$, если дубликаты хранятся слева).
                             </li>
                             <li><strong>Ветвление:</strong>
                                 <ul style="margin-left: 18px; margin-top: 4px;">
-                                    <li><strong>Если $k < L$:</strong> Искомый элемент строго меньше $x.\mathrm{key}$ и лежит в левом поддереве.
+                                    <li><strong>Если $k &lt; L$:</strong> Искомый элемент лежит в левом поддереве (строго меньше $x.\mathrm{key}$ при уникальных ключах).
                                         Рекурсивно спускаемся влево с тем же $k$:
                                         $$\mathrm{getKth}(x.\mathrm{left}, k)$$
                                     </li>
@@ -125,7 +125,7 @@
                     </section>
 <section id="sec-example" class="vcard vcard-geo">
 <span class="vcard-title-pill">♦ Разбор примера</span>
-<p style="margin-top:8px">Для ключей [2,5,7,9] и корня 5 левый размер 1. Ранг 2 означает ранг 0 справа, то есть 7. LowerBound(6) тоже равен 7, LowerBound(10) отсутствует.</p>
+<p style="margin-top:8px">Для ключей [2,5,7,9] и корня 5 левый размер 1. 2-я (с 0) порядковая статистика соответствует 0-й справа, то есть 7. LowerBound(6) тоже равен 7, LowerBound(10) отсутствует.</p>
 
 </section>
 <div id="sec-extra" class="extra-divider-banner">

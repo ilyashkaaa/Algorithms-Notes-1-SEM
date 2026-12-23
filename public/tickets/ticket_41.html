@@ -41,7 +41,7 @@
 </section>
 <section id="sec-topic-1" class="vcard vcard-alg">
 <span class="vcard-title-pill">[Алгоритм] Переход с добавлением предмета</span>
-<p style="margin-top:8px">В отличие от таблицы по вместимости маска фиксирует весь выбранный набор. Пусть $w(S)$ — суммарный вес. Храним $D[S]=\sum_{i\in S}c_i$, если $w(S)\le W$, и $-\infty$ в противном случае. Пустое множество даёт $w(\varnothing)=D[\varnothing]=0$. Начинаем перебор с нулевой маски, иначе не появятся одноэлементные состояния.</p>
+<p style="margin-top:8px">В отличие от таблицы по вместимости маска фиксирует весь выбранный набор. Предполагаем неотрицательные веса $w_i \ge 0$ и $W \ge 0$ (иначе пропускать недопустимые состояния в прямом ДП нельзя — понадобится проход по всем маскам, как в Summary). Пусть $w(S)$ — суммарный вес. Храним $D[S]=\sum_{i\in S}c_i$, если $w(S)\le W$, и $-\infty$ в противном случае. Пустое множество даёт $w(\varnothing)=D[\varnothing]=0$. Начинаем перебор с нулевой маски, иначе не появятся одноэлементные состояния.</p>
 <p style="margin-top:8px">Из допустимого $S$ пробуем каждый $i\notin S$. Новая маска $T=S\cup\{i\}$ получает $D[S]+c_i$, если $w(S)+w_i\le W$. При превышении вместимости переход пропускаем. Записывать $D[S]$ как цену $T$ нельзя, поскольку в $T$ предмет уже выбран. Для хранения варианта «не брать» достаточно оставить саму ячейку $S$.</p>
 
 </section>
@@ -109,7 +109,7 @@
         <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; n; ++i) {
             <span class="tok-type">int</span> bit = <span class="tok-num">1</span> &lt;&lt; i;
             <span class="tok-kw">if</span> ((s &amp; bit) != <span class="tok-num">0</span>) <span class="tok-kw">continue</span>;
-            <span class="tok-kw">if</span> (weight[s] + a[i].w &gt; W) <span class="tok-kw">continue</span>;
+            <span class="tok-kw">if</span> (a[i].w &gt; W - weight[s]) <span class="tok-kw">continue</span>;
             <span class="tok-type">int</span> t = s | bit;
             weight[t] = weight[s] + a[i].w;
             d[t] = d[s] + a[i].c;

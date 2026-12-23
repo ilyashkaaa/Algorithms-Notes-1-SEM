@@ -145,6 +145,7 @@
                         <div style="margin-bottom: 12px;">
                             <strong>1. Вставка $\mathrm{Insert}(x, y)$:</strong>
                             <ol style="margin-left: 20px; margin-top: 4px;">
+                                <li>Сначала проверяем, нет ли ключа $x$ в дереве: если $\mathrm{Find}(T, x) = \mathrm{true}$, завершаем работу (ключи уникальны, иначе нарушится предусловие $\mathrm{Merge}$).</li>
                                 <li>Расщепляем дерево по ключу: $\langle T_1, T_2 \rangle = \mathrm{Split}(T, x)$.</li>
                                 <li>Создаем новый узел $M = \mathrm{new\ Node}(x, y)$.</li>
                                 <li>Сливаем части обратно: $T = \mathrm{Merge}(\mathrm{Merge}(T_1, M), T_2)$. Время: $O(h)$.</li>
@@ -154,9 +155,9 @@
                         <div style="margin-bottom: 12px;">
                             <strong>2. Удаление $\mathrm{Erase}(x)$ — Способ I (через два Split и один Merge):</strong>
                             <ol style="margin-left: 20px; margin-top: 4px;">
-                                <li>Выделяем поддерево ключа $x$: $\langle T_{12}, T_3 \rangle = \mathrm{Split}(T, x)$, затем $\langle T_1, T_2 \rangle = \mathrm{Split}(T_{12}, x - 1)$.</li>
-                                <li>В $T_2$ остался ровно узел с ключом $x$ (если он присутствовал). Освобождаем память $T_2$.</li>
-                                <li>Сливаем оставшиеся части: $T = \mathrm{Merge}(T_1, T_3)$. Время: $O(h)$.</li>
+                                <li>Разрезаем дерево по $x$: $\langle T_{12}, T_3 \rangle = \mathrm{Split}(T, x)$, где в $T_{12}$ лежат все ключи $\le x$.</li>
+                                <li>Затем отделяем строго меньшие ключи: $\langle T_1, T_2 \rangle = \mathrm{SplitLess}(T_{12}, x)$ (возвращает $&lt; x$ и $\ge x$; вариант $\mathrm{Split}(T_{12}, x - 1)$ работает только для ограниченных целых ключей и может переполниться на <code>INT_MIN</code>). Альтернатива из лекции — удалить самый правый узел $T_{12}$, если его ключ равен $x$.</li>
+                                <li>В $T_2$ остался ровно узел с ключом $x$ (если он присутствовал). Освобождаем память $T_2$ и сливаем оставшиеся части: $T = \mathrm{Merge}(T_1, T_3)$. Время: $O(h)$.</li>
                             </ol>
                         </div>
 
@@ -177,7 +178,7 @@
                         <div>
                             <strong>5. $k$-я порядковая статистика и номер ключа:</strong>
                             <p style="margin-top: 4px;">
-                                Поддерживая в каждом узле поле $size = 1 + size(left) + size(right)$, можно за $O(h)$ найти $k$-й по величине элемент:
+                                Поддерживая в каждом узле поле $size = 1 + size(left) + size(right)$, можно за $O(h)$ найти $k$-й по величине элемент (1-индексация: $1 \le k \le n$):
                             </p>
                             <ul style="margin-left: 20px; margin-top: 4px;">
                                 <li>Если $k \le size(left) \implies$ рекурсивно переходим в $left$.</li>
@@ -263,19 +264,19 @@
                                                 <td style="padding: 6px 8px; font-weight: 600;">$\mathrm{Insert}(x, y)$</td>
                                                 <td style="padding: 6px 8px;">$O(\log n)$</td>
                                                 <td style="padding: 6px 8px;">$O(n)$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$ стек</td>
+                                                <td style="padding: 6px 8px;">$O(\log n)$ стек в среднем</td>
                                             </tr>
                                             <tr style="border-bottom: 1px solid var(--border-color);">
                                                 <td style="padding: 6px 8px; font-weight: 600;">$\mathrm{Erase}(x)$</td>
                                                 <td style="padding: 6px 8px;">$O(\log n)$</td>
                                                 <td style="padding: 6px 8px;">$O(n)$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$ стек</td>
+                                                <td style="padding: 6px 8px;">$O(\log n)$ стек в среднем</td>
                                             </tr>
                                             <tr style="border-bottom: 1px solid var(--border-color);">
                                                 <td style="padding: 6px 8px; font-weight: 600;">$\mathrm{Split}(T, x) \ / \ \mathrm{Merge}(T_1, T_2)$</td>
                                                 <td style="padding: 6px 8px;">$O(\log n)$</td>
                                                 <td style="padding: 6px 8px;">$O(n)$</td>
-                                                <td style="padding: 6px 8px;">$O(\log n)$ стек</td>
+                                                <td style="padding: 6px 8px;">$O(\log n)$ стек в среднем</td>
                                             </tr>
                                             <tr style="border-bottom: 1px solid var(--border-color);">
                                                 <td style="padding: 6px 8px; font-weight: 600;">$k$-я статистика</td>
@@ -296,7 +297,7 @@
                             <li>
                                 <strong>Ключевые инварианты:</strong>
                                 <ol style="margin-left: 20px; margin-top: 4px;">
-                                    <li><em>BST по ключам $x$:</em> Для каждого узла $v$: $\forall u \in v.left \implies u.x \le v.x$, $\forall w \in v.right \implies w.x > v.x$.</li>
+                                    <li><em>BST по ключам $x$ (уникальные ключи):</em> Для каждого узла $v$: $\forall u \in v.left \implies u.x &lt; v.x$, $\forall w \in v.right \implies w.x &gt; v.x$.</li>
                                     <li><em>Max-Heap по приоритетам $y$:</em> Для каждого узла $v$: $v.y \ge v.left.y$ и $v.y \ge v.right.y$.</li>
                                 </ol>
                             </li>

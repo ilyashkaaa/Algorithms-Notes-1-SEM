@@ -113,7 +113,7 @@
 
                         <p><strong>Пример 1: Доказать, что $f(n) = n = O(n^2)$.</strong></p>
                         <p style="font-size: 13.5px; margin-top: 4px;">
-                            Пусть $f(n) = n$, а $g(n) = n^2$. Выберем константы <strong>$C = 1$</strong> и <strong>$N_0 = 2$</strong>.
+                            Пусть $f(n) = n$, а $g(n) = n^2$. Выберем константы <strong>$C = 1$</strong> и <strong>$N_0 = 1$</strong>.
                             Тогда для всех $n > N_0$ (то есть $n \ge 2$):
                             $$f(n) = n \le 1 \cdot n^2 = C \cdot g(n)$$
                             Неравенство $n \le n^2$ верно для всех $n \ge 2$, следовательно, по определению $n = O(n^2)$.
@@ -130,9 +130,9 @@
 
                         <p><strong>Пример 3 (Подбор констант для $\Theta$): Доказать, что $3n^2 + 5n = \Theta(n^2)$.</strong></p>
                         <p style="font-size: 13.5px; margin-top: 4px;">
-                            При $n \ge 1$:
+                            При $n \ge 1$ (то есть $n > 0$):
                             $$3n^2 \le 3n^2 + 5n \le 3n^2 + 5n^2 = 8n^2$$
-                            Положив $C_1 = 3, C_2 = 8, N_0 = 1$, получаем $C_1 n^2 \le 3n^2 + 5n \le C_2 n^2$, откуда $3n^2 + 5n = \Theta(n^2)$.
+                            Положив $C_1 = 3, C_2 = 8, N_0 = 0$, получаем при всех $n > N_0$ неравенство $C_1 n^2 \le 3n^2 + 5n \le C_2 n^2$, откуда $3n^2 + 5n = \Theta(n^2)$.
                         </p>
                     </section>
 <section id="sec-example" class="vcard vcard-geo">
@@ -183,7 +183,7 @@
                                 </div>
                             </li>
                             <li>
-                                <strong>Основание логарифма:</strong> Внутри $O(\log_a n)$ основание не пишется, так как по формуле перехода $\log_a n = \frac{\log_b n}{\log_b a} = C \cdot \log_b n$. Все логарифмы отличаются лишь постоянным множителем.
+                                <strong>Основание логарифма:</strong> Внутри $O(\log_a n)$ (для $a, b > 1$) основание не пишется, так как по формуле перехода $\log_a n = \frac{\log_b n}{\log_b a} = C \cdot \log_b n$ с константой $C = \frac{1}{\log_b a} > 0$. Все логарифмы отличаются лишь положительным постоянным множителем.
                             </li>
                         </ul>
                     </section>
@@ -197,7 +197,7 @@
                                 💻 Примеры анализа сложности фрагментов кода на Java++
                             </span>
                         </div>
-                        <pre class="vcard-code"><code><span class="tok-com">// 1. O(1) - константное время: доступ по индексу и элементарные операции</span>
+                        <pre class="vcard-code"><code><span class="tok-com">// 1. O(1) - константное время: доступ по индексу (предусловие: n &gt; 0)</span>
 <span class="tok-kw">int</span> <span class="tok-func">getMiddle</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> n) {
     <span class="tok-kw">return</span> arr[n / <span class="tok-num">2</span>]; <span class="tok-com">// 1 операция обращения к памяти</span>
 }

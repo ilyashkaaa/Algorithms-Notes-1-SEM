@@ -99,6 +99,7 @@
 <span class="tok-com">// Минимальное время для двух станков.</span>
 <span class="tok-com">// Предполагается, что верхняя оценка помещается в long.</span>
 <span class="tok-type">long</span> production(<span class="tok-type">long</span> a, <span class="tok-type">long</span> b, <span class="tok-type">long</span> need) {
+    require(a &gt; <span class="tok-num">0</span> &amp;&amp; b &gt; <span class="tok-num">0</span> &amp;&amp; need &gt;= <span class="tok-num">0</span>);
     <span class="tok-kw">if</span> (need == <span class="tok-num">0</span>) <span class="tok-kw">return</span> <span class="tok-num">0</span>;
     <span class="tok-type">long</span> l = <span class="tok-num">0</span>, r = min(a,b)*need;
     <span class="tok-kw">while</span> (r-l &gt; <span class="tok-num">1</span>) {

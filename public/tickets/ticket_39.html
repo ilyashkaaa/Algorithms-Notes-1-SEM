@@ -60,7 +60,7 @@
 <tr><td>1</td><td>0</td><td>330</td><td>250</td><td>580</td></tr>
 <tr><td>2</td><td>150</td><td>180</td><td>75</td><td>405</td></tr>
 <tr><td>3</td><td>330</td><td>0</td><td>300</td><td>630</td></tr>
-</table></div><p style="margin-top:8px">Победила расстановка $(A_1A_2)(A_3A_4)$. Точное число рассмотренных разрезов для произвольного $n$ равно $\sum_{s=2}^n(n-s+1)(s-1)=(n^3-n)/6$. Для восстановления потребуется посетить $2n-1$ вершин дерева результата.</p>
+</table></div><p style="margin-top:8px">Победила расстановка $(A_1A_2)(A_3A_4)$. Точное число рассмотренных разрезов для произвольного $n$ равно $\sum_{s=2}^n(n-s+1)(s-1)=(n^3-n)/6$, поэтому итоговая сложность составляет $O(n^3)$ по времени и $O(n^2)$ по памяти. Для восстановления потребуется посетить $2n-1$ вершин дерева результата.</p>
 
 </section>
 <section id="sec-example" class="vcard vcard-geo">
@@ -91,6 +91,7 @@
 <section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Заполнение по длине и вывод скобок · Java++ (псевдокод)</div>
 <pre class="vcard-code"><code><span class="tok-type">long</span> matrixChain(<span class="tok-type">long</span>[] p) {
     <span class="tok-type">int</span> n = p.length - <span class="tok-num">1</span>;
+    <span class="tok-kw">if</span> (n &lt;= <span class="tok-num">0</span>) <span class="tok-kw">return</span> <span class="tok-num">0</span>;
     <span class="tok-type">long</span>[][] d = zeros(n+<span class="tok-num">1</span>, n+<span class="tok-num">1</span>);
     <span class="tok-type">int</span>[][] cut = zeros(n+<span class="tok-num">1</span>, n+<span class="tok-num">1</span>);
     <span class="tok-kw">for</span> (<span class="tok-type">int</span> len = <span class="tok-num">2</span>; len &lt;= n; ++len) {

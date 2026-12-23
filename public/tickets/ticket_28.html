@@ -86,7 +86,7 @@
                         <ul style="margin-left: 20px; margin-top: 6px;">
                             <li><strong>Обратимость (Группа):</strong> Сложение обратимо ($+ \to -$).
                                 <br>Благодаря этому для статического RSQ работают <strong>префиксные суммы</strong>:
-                                $$\mathrm{sum}(l, r) = \mathrm{pref}[r] - \mathrm{pref}[l - 1] \implies O(1) \text{ времени и } O(n) \text{ памяти}$$
+                                $$\mathrm{sum}(l, r) = \mathrm{pref}[r + 1] - \mathrm{pref}[l] \quad (\text{при } \mathrm{pref}[0] = 0) \implies O(1) \text{ времени и } O(n) \text{ памяти}$$
                                 Но операция взятия минимума $\min(a, b)$ <strong>необратима</strong>! Если из множества $\{3, 7, 5\}$ убрать 3, зная только минимум 3, восстановить новый минимум невозможно. Поэтому префиксные суммы не применимы для RMQ.
                             </li>
                             <li><strong>Идемпотентность (Idempotency):</strong>
@@ -96,9 +96,9 @@
                                 $$\min(A \cup B) = \min(\min(A), \min(B))$$
                                 Именно на этом свойстве строится <strong>Sparse Table (Разреженная таблица)</strong>, отвечающая на статический RMQ за строго <strong>$O(1)$</strong>!
                             </li>
-                            <li><strong>Ассоциативность (Полугруппа):</strong>
-                                $(a \circ b) \circ c = a \circ (b \circ c)$. Не требует ни обратимости, ни идемпотентности.
-                                Поддерживается универсальной структурой — <strong>Деревом отрезков (Segment Tree)</strong> за $O(\log n)$.
+                            <li><strong>Ассоциативность + нейтральный элемент (Моноид):</strong>
+                                $(a \circ b) \circ c = a \circ (b \circ c)$ и существует нейтральный элемент $e$. Не требует ни обратимости, ни идемпотентности.
+                                Поддерживается универсальной структурой — <strong>Деревом отрезков (Segment Tree)</strong> за $O(\log n)$ (нейтральный элемент нужен для возврата при пустом пересечении).
                             </li>
                         </ul>
                     </section>
@@ -143,7 +143,7 @@
                                     <td style="padding: 6px 6px;">$O(n \log n)$</td>
                                     <td style="padding: 6px 6px;">$O(n \log n)$</td>
                                     <td style="padding: 6px 6px;"><strong style="color: #4ade80;">$O(1)$</strong></td>
-                                    <td style="padding: 6px 6px;">$O(n \log n)$</td>
+                                    <td style="padding: 6px 6px;">$O(n)$ (пересчёт затронутых ячеек)</td>
                                     <td style="padding: 6px 6px;">—</td>
                                     <td style="padding: 6px 6px;">Статический RMQ, GCD</td>
                                 </tr>
@@ -154,15 +154,15 @@
                                     <td style="padding: 6px 6px;">$O(\log n)$</td>
                                     <td style="padding: 6px 6px;">$O(\log n)$</td>
                                     <td style="padding: 6px 6px;"><strong style="color: #4ade80;">$O(\log n)$ (Lazy)</strong></td>
-                                    <td style="padding: 6px 6px;">Универсально: любые полугруппы</td>
+                                    <td style="padding: 6px 6px;">Универсально: любые моноиды</td>
                                 </tr>
                                 <tr>
                                     <td style="padding: 6px 6px;"><strong>Неявный Treap</strong></td>
                                     <td style="padding: 6px 6px;">$O(n)$</td>
                                     <td style="padding: 6px 6px;">$O(n)$</td>
-                                    <td style="padding: 6px 6px;">$O(\log n)$</td>
-                                    <td style="padding: 6px 6px;">$O(\log n)$</td>
-                                    <td style="padding: 6px 6px;">$O(\log n)$</td>
+                                    <td style="padding: 6px 6px;">$O(\log n)$ в среднем</td>
+                                    <td style="padding: 6px 6px;">$O(\log n)$ в среднем</td>
+                                    <td style="padding: 6px 6px;">$O(\log n)$ в среднем</td>
                                     <td style="padding: 6px 6px;">Вставка/вырезание/reverse подотрезка</td>
                                 </tr>
                             </tbody>

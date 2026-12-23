@@ -53,14 +53,14 @@
                         </p>
                         $$\mathrm{root} = 0, \quad \mathrm{left}(v) = 2v + 1, \quad \mathrm{right}(v) = 2v + 2$$
                         <div style="margin-top: 8px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Оценка размера массива: ровно $4n$</h4>
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Оценка размера массива: не более $4n$ (достаточно $4n$)</h4>
                             <p>
                                 Если длина массива $n$ является точной степенью двойки ($n = 2^k$), то дерево является идеальным полным двоичным деревом: в нем $n$ листьев и $n - 1$ внутренних узлов, итого $2n - 1 < 2n$ ячеек.
                                 Если $n$ не является степенью двойки, дополним $n$ до ближайшей степени двойки $2^{\lceil \log_2 n \rceil} < 2n$. Дерево над таким массивом потребует не более $2 \cdot (2n) = 4n$ ячеек. Массива размера $4n$ гарантированно хватает без динамических аллокаций.
                             </p>
                         </div>
                         <div style="margin-top: 10px;">
-                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Построение снизу вверх за $O(n)$:</h4>
+                            <h4 style="margin: 0 0 4px; font-size: 13.5px; color: var(--accent-color);">Рекурсивный обход сверху вниз с пересчётом на возврате за $O(n)$:</h4>
                             <p>
                                 Функция $\mathrm{build}(v, tl, tr)$:
                             </p>
@@ -71,7 +71,7 @@
                                 </li>
                             </ul>
                             <p style="margin-top: 6px; font-size: 12.5px;">
-                                Так как каждый узел посещается один раз за $O(1)$, а число узлов $< 4n$, время построения строго равно <strong>$O(n)$</strong>.
+                                Так как каждый узел посещается один раз за $O(1)$, а число посещаемых узлов ровно $2n - 1$ (при максимальном индексе $&lt; 4n$), время построения строго равно <strong>$O(n)$</strong>.
                             </p>
                         </div>
                     </section>
@@ -111,7 +111,7 @@
                     </section>
 <section id="sec-example" class="vcard vcard-geo">
 <span class="vcard-title-pill">♦ Разбор примера</span>
-<p style="margin-top:8px">При n = 8 запрос [1,7) разбивается на [1,2), [2,4), [4,6), [6,7). Для суммы складываем четыре значения, для минимума берём меньшее.</p>
+<p style="margin-top:8px">При n = 8 запрос на отрезке [1,6] (полуинтервале [1,7)) разбивается на [1,1], [2,3], [4,5], [6,6]. Для суммы складываем четыре значения, для минимума берём меньшее.</p>
 
 </section>
 <div id="sec-extra" class="extra-divider-banner">
@@ -170,6 +170,7 @@
     <span class="tok-func">SegmentTree</span>(<span class="tok-kw">int</span>[] a) {
         <span class="tok-kw">this</span>.n = a.length;
         <span class="tok-kw">this</span>.tree = <span class="tok-kw">new int</span>[<span class="tok-num">4</span> * n];
+        <span class="tok-kw">if</span> (n == <span class="tok-num">0</span>) <span class="tok-kw">return</span>;
         <span class="tok-func">build</span>(a, <span class="tok-num">0</span>, <span class="tok-num">0</span>, n - <span class="tok-num">1</span>);
     }
 

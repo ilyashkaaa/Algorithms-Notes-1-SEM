@@ -91,8 +91,9 @@
 <pre class="vcard-code"><code>Result boundary(<span class="tok-type">double</span> l, <span class="tok-type">double</span> r, <span class="tok-type">double</span> eps) {
     require(l &lt; r &amp;&amp; eps &gt; <span class="tok-num">0</span>);
     require(!ok(l) &amp;&amp; ok(r));
-    <span class="tok-kw">while</span> (r - l &gt; eps) {
-        <span class="tok-type">double</span> m = l + (r-l)/<span class="tok-num">2</span>;
+    <span class="tok-com">// Деление на 2 предотвращает переполнение double при больших |l|, |r|</span>
+    <span class="tok-kw">while</span> (r / <span class="tok-num">2</span> - l / <span class="tok-num">2</span> &gt; eps / <span class="tok-num">2</span>) {
+        <span class="tok-type">double</span> m = l / <span class="tok-num">2</span> + r / <span class="tok-num">2</span>;
         <span class="tok-kw">if</span> (m == l || m == r)
             <span class="tok-kw">return</span> Result(l, r, false);
         <span class="tok-kw">if</span> (ok(m)) r = m;

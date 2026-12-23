@@ -73,7 +73,7 @@
                             <li>Перебираем простые числа $p \in \mathrm{primes}$ такие, что $p \le lp[i]$ и $p \cdot i \le n$:
                                 <ul>
                                     <li>Помечаем составное число: $lp[p \cdot i] = p$.</li>
-                                    <li><strong>Ключевая точка останова:</strong> Если $p == lp[i]$, немедленно прерываем внутренний цикл (`break`)!</li>
+                                    <li><strong>Ключевая точка останова:</strong> Если $p == lp[i]$, немедленно прерываем внутренний цикл (<code>break</code>)!</li>
                                 </ul>
                             </li>
                         </ol>
@@ -88,21 +88,22 @@
                         </p>
                         <ol style="margin-left: 20px; margin-top: 6px;">
                             <li style="margin-bottom: 6px;">
-                                Пусть $x$ — произвольное составное число $\le n$, и пусть $p = lp[x]$ — его наименьший простой делитель. Представим $x = p \cdot i$.
+                                Докажем корректность <strong>сильной индукцией по $x \ge 2$</strong> (предположим, что для всех $k &lt; x$ значение $lp[k]$ уже найдено верно, а все простые числа $&lt; x$ уже добавлены в $\mathrm{primes}$ к началу итерации $i = x$).
+                                Если $x$ простое, оно не может быть помечено как $p \cdot i$ ($p \ge 2, i \ge 2$), поэтому к моменту $i = x$ выполнено $lp[x] = 0$, и алгоритм запишет $lp[x] = x$ и добавит $x$ в $\mathrm{primes}$.
                             </li>
                             <li style="margin-bottom: 6px;">
-                                Так как $p$ — наименьший простой делитель числа $x$, а $i = x / p$, то все простые делители числа $i$ не меньше $p$, то есть $p \le lp[i]$.
+                                Пусть $x \le n$ составное, $p = lp[x]$ — его наименьший простой делитель, и $i = x / p$. Так как $2 \le p \le \sqrt{x} \le x / p = i &lt; x$, по предположению индукции к шагу $i$ внешнего цикла значение $lp[i]$ уже вычислено верно, а простое число $p$ (так как $p \le i$) уже содержится в $\mathrm{primes}$.
                             </li>
                             <li style="margin-bottom: 6px;">
-                                Следовательно, на шаге внешнего цикла, равном $i$, число $p$ обязательно встретится во внутреннем цикле (так как $p \le lp[i]$), и число $x = p \cdot i$ будет помечено: $lp[x] = p$.
+                                Поскольку $p$ — наименьший простой делитель числа $x = p \cdot i$, все простые делители $i$ не меньше $p$, то есть $p \le lp[i]$. Значит, на шаге $i$ внутренний цикл дойдёт до $p$ (не оборвавшись раньше и при $p \cdot i = x \le n$) и выполнит $lp[x] = p$.
                             </li>
                             <li>
-                                <strong>Зачем нужен `break` при $p == lp[i]$?</strong>
+                                <strong>Зачем нужен <code>break</code> при $p == lp[i]$?</strong>
                                 <br>Если бы мы продолжили цикл для следующего простого $p' > p = lp[i]$, то для составного числа $y = p' \cdot i$ наименьшим простым делителем уже <em>не являлось бы</em> $p'$, поскольку $y$ делится на $lp[i] = p < p'$. Число $y$ обязано быть вычеркнуто позже своим истинным минимальным делителем $p$.
                             </li>
                         </ol>
                         <p style="margin-top: 8px;">
-                            <strong>Оценка времени:</strong> Каждое составное число $x \in [2, n]$ помечается <strong>ровно один раз</strong> через пару $(p, i) = (lp[x], x / lp[x])$. Таким образом, тело внутреннего цикла выполняется не более $n$ раз.
+                            <strong>Оценка времени:</strong> Каждое составное число $x \in [2, n]$ помечается <strong>ровно один раз</strong> через пару $(p, i) = (lp[x], x / lp[x])$, поэтому шаг присваивания <code>lp[p * i] = p</code> выполняется строго меньше $n$ раз. С учётом завершающего <code>break</code> (не более одного раза на каждое $i \le n$) общее число проверок во внутреннем цикле строго меньше $2n = O(n)$.
                             $$\text{Время работы: } T(n) = \Theta(n), \quad \text{Память: } O(n)$$
                         </p>
                     </section>
@@ -163,7 +164,7 @@ $$T_{\rm marks}(n)\le n\sum_{p\le n,\ p\text{ простое}}\frac1p=O(n\log\lo
                                             <tr style="border-bottom: 1px solid var(--border-color);">
                                                 <td style="padding: 6px 8px; font-weight: 700;">Линейное решето</td>
                                                 <td style="padding: 6px 8px;">$O(n)$ строго</td>
-                                                <td style="padding: 6px 8px;">$4n$ байт (массив `int lp[]`)</td>
+                                                <td style="padding: 6px 8px;">$O(n)$ (массив <code>int lp[]</code> на $4n$ байт + список <code>primes</code>)</td>
                                                 <td style="padding: 6px 8px;"><strong>Ровно 1 раз</strong> (делителем $lp[x]$)</td>
                                                 <td style="padding: 6px 8px;">Факторизация за $O(\log x)$, вычисление $\varphi(x), \mu(x)$</td>
                                             </tr>
@@ -211,12 +212,13 @@ $$T_{\rm marks}(n)\le n\sum_{p\le n,\ p\text{ простое}}\frac1p=O(n\log\lo
 <span class="tok-kw">boolean</span>[] <span class="tok-func">classicSieve</span>(<span class="tok-kw">int</span> n) {
     <span class="tok-kw">boolean</span>[] isPrime = <span class="tok-kw">new</span> <span class="tok-kw">boolean</span>[n + <span class="tok-num">1</span>];
     <span class="tok-type">Arrays</span>.<span class="tok-func">fill</span>(isPrime, <span class="tok-kw">true</span>);
-    isPrime[<span class="tok-num">0</span>] = isPrime[<span class="tok-num">1</span>] = <span class="tok-kw">false</span>;
+    <span class="tok-kw">if</span> (n &gt;= <span class="tok-num">0</span>) isPrime[<span class="tok-num">0</span>] = <span class="tok-kw">false</span>;
+    <span class="tok-kw">if</span> (n &gt;= <span class="tok-num">1</span>) isPrime[<span class="tok-num">1</span>] = <span class="tok-kw">false</span>;
 
-    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> p = <span class="tok-num">2</span>; p * p &lt;= n; p++) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> p = <span class="tok-num">2</span>; p &lt;= n / p; p++) {
         <span class="tok-kw">if</span> (isPrime[p]) {
-            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = p * p; i &lt;= n; i += p) {
-                isPrime[i] = <span class="tok-kw">false</span>;
+            <span class="tok-kw">for</span> (<span class="tok-kw">long</span> i = (<span class="tok-kw">long</span>)p * p; i &lt;= n; i += p) {
+                isPrime[(<span class="tok-kw">int</span>)i] = <span class="tok-kw">false</span>;
             }
         }
     }

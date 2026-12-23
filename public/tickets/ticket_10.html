@@ -104,7 +104,7 @@
                         </div>
 
                         <div style="margin-top: 12px;">
-                            <h4 style="margin: 0 0 6px; font-size: 14px; color: var(--accent-color);">Случай 2: Реаллокация требуется ($s = c$)</h4>
+                            <h4 style="margin: 0 0 6px; font-size: 14px; color: var(--accent-color);">Случай 2: Реаллокация требуется ($s = c \ge 1$)</h4>
                             <p>
                                 Физическое время: перекопирование $s$ старых элементов и запись 1 нового элемента: $t_i = s + 1$.
                                 Новое состояние: $s' = s + 1$, $c' = 2c = 2s$.
@@ -176,18 +176,23 @@
                             </span>
                         </div>
                         <pre class="vcard-code"><code><span class="tok-kw">class</span> <span class="tok-type">PotentialVector</span> {
-    <span class="tok-kw">private int</span>[] data = <span class="tok-kw">new int</span>[<span class="tok-num">1</span>];
+    <span class="tok-kw">private int</span>[] data = <span class="tok-kw">new int</span>[<span class="tok-num">0</span>];
     <span class="tok-kw">private int</span> size = <span class="tok-num">0</span>;
-    <span class="tok-kw">private int</span> capacity = <span class="tok-num">1</span>;
+    <span class="tok-kw">private int</span> capacity = <span class="tok-num">0</span>;
 
-    <span class="tok-com">// Функция потенциала: Phi = 2 * size - capacity</span>
+    <span class="tok-com">// Кусочный потенциал (всегда &gt;= 0, для push_back и pop_back со сжатием при c/4):</span>
+    <span class="tok-com">// для одних push_back достаточно Phi = 2 * size - capacity</span>
     <span class="tok-kw">int</span> <span class="tok-func">getPotential</span>() {
-        <span class="tok-kw">return</span> <span class="tok-num">2</span> * size - capacity;
+        <span class="tok-kw">if</span> (capacity == <span class="tok-num">0</span>) <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+        <span class="tok-kw">if</span> (<span class="tok-num">2</span> * size &gt;= capacity) {
+            <span class="tok-kw">return</span> <span class="tok-num">2</span> * size - capacity;
+        }
+        <span class="tok-kw">return</span> capacity / <span class="tok-num">2</span> - size;
     }
 
     <span class="tok-kw">void</span> <span class="tok-func">push_back</span>(<span class="tok-kw">int</span> x) {
         <span class="tok-kw">if</span> (size == capacity) {
-            <span class="tok-kw">int</span> newCapacity = capacity * <span class="tok-num">2</span>;
+            <span class="tok-kw">int</span> newCapacity = (capacity == <span class="tok-num">0</span>) ? <span class="tok-num">1</span> : capacity * <span class="tok-num">2</span>;
             <span class="tok-kw">int</span>[] newData = <span class="tok-kw">new int</span>[newCapacity];
             <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; size; i++) {
                 newData[i] = data[i];
@@ -199,11 +204,15 @@
         size++;
     }
 
-    <span class="tok-com">// Удаление с гистерезисом (сжатие только при size <= capacity / 4)</span>
+    <span class="tok-com">// Удаление с гистерезисом (сжатие при size &lt;= capacity / 4, а при size == 0 — к 0)</span>
     <span class="tok-kw">int</span> <span class="tok-func">pop_back</span>() {
+        <span class="tok-kw">if</span> (size == <span class="tok-num">0</span>) <span class="tok-kw">throw new</span> <span class="tok-type">IllegalStateException</span>();
         <span class="tok-kw">int</span> val = data[size - <span class="tok-num">1</span>];
         size--;
-        <span class="tok-kw">if</span> (size &gt; <span class="tok-num">0</span> &amp;&amp; size &lt;= capacity / <span class="tok-num">4</span>) {
+        <span class="tok-kw">if</span> (size == <span class="tok-num">0</span>) {
+            data = <span class="tok-kw">new int</span>[<span class="tok-num">0</span>];
+            capacity = <span class="tok-num">0</span>;
+        } <span class="tok-kw">else if</span> (size &lt;= capacity / <span class="tok-num">4</span>) {
             <span class="tok-kw">int</span> newCapacity = capacity / <span class="tok-num">2</span>;
             <span class="tok-kw">int</span>[] newData = <span class="tok-kw">new int</span>[newCapacity];
             <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; size; i++) {

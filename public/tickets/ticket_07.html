@@ -67,7 +67,7 @@
 </section>
 <section id="sec-topic-1" class="vcard vcard-thm">
 <span class="vcard-title-pill">[Анализ] Когда кольцо вычетов является полем</span>
-<p style="margin-top:8px">Кольцо вычетов является полем тогда и только тогда, когда каждый ненулевой элемент обратим. При простом $p$ любой представитель от 1 до $p-1$ взаимно прост с $p$. При составном $m=uv$, где $1&lt;u,v&lt;m$, ненулевые вычеты $u,v$ дают нулевое произведение. Обратного к $u$ нет, иначе умножение на него дало бы $v=0$.</p>
+<p style="margin-top:8px">Кольцо вычетов $\mathbb{Z}_m$ ($m \ge 2$, чтобы выполнялось $1 \ne 0$) является полем тогда и только тогда, когда каждый ненулевой элемент обратим. При простом $p$ любой представитель от 1 до $p-1$ взаимно прост с $p$. При составном $m=uv$, где $1&lt;u,v&lt;m$, ненулевые вычеты $u,v$ дают нулевое произведение. Обратного к $u$ нет, иначе умножение на него дало бы $v=0$.</p>
 <p style="margin-top:8px">В частности, сокращение на ненулевой множитель не всегда законно. В $\mathbb Z_6$ верно $2\cdot1\equiv2\cdot4$, хотя 1 и 4 различны. Сокращать можно на обратимый множитель. При простом модуле равенство $a^p\equiv a$ верно и для кратных $p$, но форму $a^{p-1}\equiv1$ в этом случае применять нельзя.</p>
 
 </section>
@@ -86,16 +86,17 @@
 
                         <p><strong>Метод 2: Расширенный алгоритм Евклида (вывод формулы):</strong></p>
                         <p style="font-size: 13.5px; margin-top: 4px;">
-                            Рассмотрим уравнение $a x + b y = \gcd(a, b)$. Пусть найдено решение $(x_1, y_1)$ для пары $(b \bmod a, a)$.<br>
-                            Так как $b \bmod a = b - \lfloor b/a \rfloor \cdot a$, подставим это в уравнение:
-                            $$\left(b - \left\lfloor \frac{b}{a} \right\rfloor \cdot a\right) x_1 + a y_1 = \gcd(a, b)$$
+                            Рассмотрим уравнение $a x + b y = \gcd(a, b)$ для целых $a, b \ge 0$. В базе при $b = 0$ имеем $g = a$, $x = 1$, $y = 0$.
+                            Если $b &gt; 0$, пусть рекурсивно найдено решение $(x_1, y_1)$ для пары $(b, a \bmod b)$.<br>
+                            Так как $a \bmod b = a - \lfloor a/b \rfloor \cdot b$, подставим это в уравнение $b x_1 + (a \bmod b) y_1 = \gcd(a, b)$:
+                            $$b x_1 + \left(a - \left\lfloor \frac{a}{b} \right\rfloor \cdot b\right) y_1 = \gcd(a, b)$$
                             Группируя слагаемые при $a$ и $b$:
-                            $$a \left(y_1 - \left\lfloor \frac{b}{a} \right\rfloor x_1\right) + b x_1 = \gcd(a, b)$$
-                            Откуда получаем рекуррентный переход:
-                            $$\begin{cases} x = y_1 - \left\lfloor \frac{b}{a} \right\rfloor x_1 \\ y = x_1 \end{cases}$$
+                            $$a y_1 + b \left(x_1 - \left\lfloor \frac{a}{b} \right\rfloor y_1\right) = \gcd(a, b)$$
+                            Откуда получаем рекуррентный переход (совпадающий с кодом ниже):
+                            $$\begin{cases} x = y_1 \\ y = x_1 - \left\lfloor \frac{a}{b} \right\rfloor y_1 \end{cases}$$
                         </p>
                         <p style="font-size: 13.5px; margin-top: 8px;">
-                            <strong>Поиск обратного в $\mathbb{Z}_m$:</strong> Рассмотрим уравнение $a x + m y = 1$. Взяв обе части по модулю $m$, получаем $a x \equiv 1 \pmod m \implies x = a^{-1}$. Поиск обратного элемента в $\mathbb{Z}_m$ выполняется за $O(\log m)$ без знания $\varphi(m)$ и факторизации.
+                            <strong>Поиск обратного в $\mathbb{Z}_m$:</strong> При $m \ge 2$ и $\gcd(a, m) = 1$ сначала приводим $a$ к диапазону $[0, m - 1]$ и решаем уравнение $a x + m y = 1$. Взяв обе части по модулю $m$, получаем $a x \equiv 1 \pmod m \implies a^{-1} \equiv x \pmod m$. Поиск обратного элемента в $\mathbb{Z}_m$ выполняется за $O(\log m)$ без знания $\varphi(m)$ и факторизации.
                         </p>
                     </section>
 <section id="sec-example" class="vcard vcard-geo">
@@ -126,8 +127,9 @@
                         </div>
                         <pre class="vcard-code"><code><span class="tok-com">// 1. Функция Эйлера за O(sqrt(n))</span>
 <span class="tok-kw">long</span> <span class="tok-func">phi</span>(<span class="tok-kw">long</span> n) {
+    <span class="tok-kw">if</span> (n &lt;= <span class="tok-num">0</span>) <span class="tok-kw">throw new</span> <span class="tok-type">IllegalArgumentException</span>();
     <span class="tok-kw">long</span> result = n;
-    <span class="tok-kw">for</span> (<span class="tok-kw">long</span> p = <span class="tok-num">2</span>; p * p &lt;= n; p++) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">long</span> p = <span class="tok-num">2</span>; p &lt;= n / p; p++) {
         <span class="tok-kw">if</span> (n % p == <span class="tok-num">0</span>) {
             <span class="tok-kw">while</span> (n % p == <span class="tok-num">0</span>) n /= p;
             result -= result / p; <span class="tok-com">// result * (1 - 1/p)</span>
@@ -140,9 +142,11 @@
 }
 
 <span class="tok-com">// 2. Быстрое бинарное возведение в степень (a^b % mod) за O(log b)</span>
+<span class="tok-com">// Для 64-битного long без __int128 требуется mod &lt;= 3_037_000_499 (иначе умножение по модулю)</span>
 <span class="tok-kw">long</span> <span class="tok-func">binPow</span>(<span class="tok-kw">long</span> a, <span class="tok-kw">long</span> b, <span class="tok-kw">long</span> mod) {
-    <span class="tok-kw">long</span> res = <span class="tok-num">1</span>;
-    a %= mod;
+    <span class="tok-kw">if</span> (mod &lt;= <span class="tok-num">0</span> || b &lt; <span class="tok-num">0</span>) <span class="tok-kw">throw new</span> <span class="tok-type">IllegalArgumentException</span>();
+    <span class="tok-kw">long</span> res = <span class="tok-num">1</span> % mod;
+    a = (a % mod + mod) % mod;
     <span class="tok-kw">while</span> (b &gt; <span class="tok-num">0</span>) {
         <span class="tok-kw">if</span> ((b &amp; <span class="tok-num">1</span>) != <span class="tok-num">0</span>) res = (res * a) % mod;
         a = (a * a) % mod;
@@ -151,7 +155,7 @@
     <span class="tok-kw">return</span> res;
 }
 
-<span class="tok-com">// 3. Расширенный алгоритм Евклида: возвращает gcd(a, b) и заполняет x, y</span>
+<span class="tok-com">// 3. Расширенный алгоритм Евклида (a, b &gt;= 0): возвращает gcd(a, b) и заполняет x, y</span>
 <span class="tok-kw">long</span> <span class="tok-func">extGcd</span>(<span class="tok-kw">long</span> a, <span class="tok-kw">long</span> b, <span class="tok-kw">long</span>[] xy) {
     <span class="tok-kw">if</span> (b == <span class="tok-num">0</span>) {
         xy[<span class="tok-num">0</span>] = <span class="tok-num">1</span>; xy[<span class="tok-num">1</span>] = <span class="tok-num">0</span>;
@@ -164,8 +168,10 @@
     <span class="tok-kw">return</span> g;
 }
 
-<span class="tok-com">// Обратный по произвольному модулю m</span>
+<span class="tok-com">// Обратный по произвольному модулю m &gt;= 2</span>
 <span class="tok-kw">long</span> <span class="tok-func">modInverse</span>(<span class="tok-kw">long</span> a, <span class="tok-kw">long</span> m) {
+    <span class="tok-kw">if</span> (m &lt; <span class="tok-num">2</span>) <span class="tok-kw">throw new</span> <span class="tok-type">IllegalArgumentException</span>();
+    a = (a % m + m) % m;
     <span class="tok-kw">long</span>[] xy = <span class="tok-kw">new</span> <span class="tok-kw">long</span>[<span class="tok-num">2</span>];
     <span class="tok-kw">long</span> g = <span class="tok-func">extGcd</span>(a, m, xy);
     <span class="tok-kw">if</span> (g != <span class="tok-num">1</span>) <span class="tok-kw">return</span> -<span class="tok-num">1</span>; <span class="tok-com">// обратного не существует!</span>

@@ -72,8 +72,8 @@
 <section id="sec-summary" class="vcard vcard-blitz">
 <span class="vcard-title-pill">[Блиц] Summary билета</span>
 <p style="margin-top:8px">Для a ≥ 0, b &gt; 0 запишем a = qb + r, где 0 ≤ r &lt; b. Общие делители a,b и b,r совпадают, так как r = a − qb и a = qb + r. Поэтому НОД(a,b) = НОД(b,r), а НОД(a,0) = a.</p>
-<p style="margin-top:8px">Расширенная версия возвращает g,x,y с ax + by = g. В базе берём (a,1,0). Если рекурсия дала bu + rv = g, то после подстановки получаем av + b(u − qv) = g.</p>
-<p style="margin-top:8px">Для m ≥ 2 обратный существует ровно при g = НОД(a,m) = 1. Необходимость следует из ax − km = 1, достаточность даёт найденный коэффициент x. Нормируем x по модулю m. За два деления второй аргумент падает как минимум вдвое, поскольку при r &gt; b/2 следующий остаток b − r &lt; b/2. Для приведённого a время и стек O(log m).</p>
+<p style="margin-top:8px">Расширенная версия возвращает g,x,y с ax + by = g. В базе при a = 0 берём (b,0,1). Если рекурсия на (b mod a, a) дала (g, x₁, y₁), то после подстановки b mod a = b − ⌊b/a⌋·a получаем g = a(y₁ − ⌊b/a⌋·x₁) + bx₁, то есть возвращаем (g, y₁ − ⌊b/a⌋·x₁, x₁).</p>
+<p style="margin-top:8px">Для m ≥ 2 обратный существует ровно при g = НОД(a,m) = 1. Необходимость следует из ax − km = 1, достаточность даёт найденный коэффициент x. Нормируем x по модулю m. За два деления второй аргумент в <code>gcd(a,b)</code> (и первый аргумент в <code>extended(a,b)</code>) падает как минимум вдвое, поскольку при r &gt; b/2 следующий остаток b − r &lt; b/2. Для приведённого a время и стек O(log m).</p>
 
 </section>
 <section id="sec-check" class="vcard vcard-blitz">
@@ -82,13 +82,15 @@
 </section>
 <section id="sec-code"><div style="font-size:13px;font-weight:700;margin-bottom:6px">💻 Обе версии Евклида и проверка обратимости · Java++ (псевдокод)</div>
 <pre class="vcard-code"><code><span class="tok-type">long</span> gcd(<span class="tok-type">long</span> a, <span class="tok-type">long</span> b) {
+    a = abs(a); b = abs(b);
     <span class="tok-kw">while</span> (b != <span class="tok-num">0</span>) {
         a %= b;
         swap(a,b);
     }
     <span class="tok-kw">return</span> a;
 }
-Triple extended(<span class="tok-type">long</span> a, <span class="tok-type">long</span> b) {
+Triple extended(<span class="tok-type">long</span> a, <span class="tok-type">long</span> b) { <span class="tok-com">// a, b &gt;= 0</span>
+    require(a &gt;= <span class="tok-num">0</span> &amp;&amp; b &gt;= <span class="tok-num">0</span>);
     <span class="tok-kw">if</span> (a == <span class="tok-num">0</span>) <span class="tok-kw">return</span> Triple(b,<span class="tok-num">0</span>,<span class="tok-num">1</span>);
     Triple t = extended(b % a, a);
     <span class="tok-kw">return</span> Triple(t.g, t.y - (b/a)*t.x, t.x);
